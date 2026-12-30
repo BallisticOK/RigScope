@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+﻿import { useState, useEffect, type FormEvent } from "react";
 import { Gauge } from "lucide-react";
 
 type Item = {
@@ -6,17 +6,58 @@ type Item = {
   preset: string;
   state: "queued" | "ready" | "failed" | "unknown";
   updated: number;
-  prediction: { low?: number; high?: number; limit?: string };
+  previous?: {
+    prediction: { low: number; high: number };
+    updated: number;
+  } | null;
+  prediction: {
+    low?: number;
+    high?: number;
+    limit?: string;
+    cpu?: number[];
+    gpu?: number[];
+    revision?: number;
+    reused?: string[];
+  };
 };
-type Feed = { enabled: boolean; items: Item[] };
+type Reference = {
+  game: number;
+  cpu: string;
+  gpu: string;
+  memory: string;
+  resolution: string;
+  preset: string;
+  fps: number;
+  method: string;
+  published: string;
+  source: string;
+};
+export type Reviewed = {
+  id: number;
+  details: Reference;
+  withdrawn: number | null;
+  created: number;
+};
+type Feed = { enabled: boolean; matches?: Reference[]; items: Item[] };
 type Props = {
   version: number;
+  cpu: string;
+  gpu: string;
+  memory: string;
   resolution: string;
   games: { id: number; title: string }[];
   request: (path: string, body?: object) => Promise<Feed & { queued: number }>;
 };
 
-export function Forecast({ version, resolution, games, request }: Props) {
+export function Forecast({
+  version,
+  cpu,
+  gpu,
+  memory,
+  resolution,
+  games,
+  request,
+}: Props) {
   const [feed, setFeed] = useState<Feed>();
   const [selection, select] = useState(0);
   const [preset, change] = useState("High");
@@ -55,7 +96,7 @@ export function Forecast({ version, resolution, games, request }: Props) {
       });
       if (!reply.queued)
         show(
-          "No new requests. Saved estimates are reused. Failed requests can be retried after a minute.",
+          "No new requests. Matching tests and saved estimates take priority. Failed requests can be retried after a minute.",
         );
       reload((n) => n + 1);
     } catch (e) {
@@ -65,12 +106,23 @@ export function Forecast({ version, resolution, games, request }: Props) {
     }
   }
   if (!feed && !notice) return null;
-  if (feed && !feed.enabled && !feed.items.length) return null;
+  const references = feed?.matches ?? [];
+  if (feed && !feed.enabled && !feed.items.length && !references.length)
+    return null;
   const results = new Map(
     feed?.items.filter((r) => r.preset === preset).map((r) => [r.game, r]),
   );
+  const matched = references.filter(
+    (r) => r.preset === preset && (!selection || selection === r.game),
+  );
+  const matchedGames = games.filter((g) =>
+    matched.some((r) => r.game === g.id),
+  );
   const visible = games.filter(
-    (g) => (!selection || selection === g.id) && results.has(g.id),
+    (g) =>
+      (!selection || selection === g.id) &&
+      results.has(g.id) &&
+      !matchedGames.includes(g),
   );
   const waiting = visible.filter(
     (g) => results.get(g.id)?.state === "queued",
@@ -80,13 +132,17 @@ export function Forecast({ version, resolution, games, request }: Props) {
       <div className="row">
         <h2>
           <Gauge />
-          AI performance estimates
+          Performance forecast
         </h2>
         <small>{resolution} · Native</small>
       </div>
       <p>
-        Estimated average FPS with ray tracing, upscaling and frame generation
-        off. Low confidence · AI predictions without verified benchmark sources.
+        {cpu} · {gpu} · {memory}
+      </p>
+      <p>
+        Average FPS at native resolution with ray tracing, upscaling and frame
+        generation off. Reviewed tests take priority. AI ranges have low
+        confidence and can vary by scene, patch and driver.
       </p>
       <div className="forecastControls">
         <label>
@@ -142,6 +198,14 @@ export function Forecast({ version, resolution, games, request }: Props) {
           </p>
         )}
       </div>
+      {matchedGames.map((g) => (
+        <ReferenceCard
+          key={g.id}
+          name={g.title}
+          refs={matched.filter((r) => r.game === g.id)}
+          prior={results.get(g.id)}
+        />
+      ))}
       <div className="forecastList">
         {visible.map((g) => {
           const item = results.get(g.id)!;
@@ -150,10 +214,43 @@ export function Forecast({ version, resolution, games, request }: Props) {
             <div className="line row" key={g.id}>
               <div className="gameInfo">
                 <strong>{g.title}</strong>
-                {item.state === "ready" && (
+                {item.previous && (
+                  <small>
+                    Previous estimate · {item.previous.prediction.low}–
+                    {item.previous.prediction.high} FPS ·{" "}
+                    {new Date(
+                      item.previous.updated * 1000,
+                    ).toLocaleDateString()}
+                  </small>
+                )}
+                {item.state === "ready" && v.cpu && v.gpu && (
+                  <details>
+                    <summary>AI estimate · CPU and GPU breakdown</summary>
+                    <p>
+                      CPU and RAM ceiling: {v.cpu.join("–")} FPS
+                      <br />
+                      GPU ceiling: {v.gpu.join("–")} FPS
+                    </p>
+                    <p>
+                      The lower ceiling limits the estimate. Overlapping ranges
+                      make the bottleneck uncertain. These are model estimates
+                      of average FPS, not measured lows.
+                    </p>
+                    {v.reused?.length && (
+                      <p>
+                        Reused {v.reused.join(" and ").toUpperCase()} estimates
+                        from matching hardware in your history.
+                      </p>
+                    )}
+                  </details>
+                )}
+                {item.state === "ready" && !v.cpu && (
+                  <small>Legacy AI range · request again to update</small>
+                )}
+                {item.state === "ready" && v.cpu && (
                   <small>
                     {v.limit === "Mixed"
-                      ? "Mixed limits"
+                      ? "Uncertain limit"
                       : "Likely limit · " + v.limit}{" "}
                     · {new Date(item.updated * 1000).toLocaleDateString()}
                   </small>
@@ -176,6 +273,204 @@ export function Forecast({ version, resolution, games, request }: Props) {
           );
         })}
       </div>
+    </section>
+  );
+}
+
+function ReferenceCard({
+  name,
+  refs,
+  prior,
+}: {
+  name: string;
+  refs: Reference[];
+  prior?: Item;
+}) {
+  const scores = refs.map((r) => r.fps).sort((a, b) => a - b);
+  const median =
+    (scores[Math.floor((scores.length - 1) / 2)] +
+      scores[Math.floor(scores.length / 2)]) /
+    2;
+  const v = prior?.prediction;
+  return (
+    <div className="line reference">
+      <div className="row">
+        <strong>{name}</strong>
+        <b>{Number(median.toFixed(1))} FPS</b>
+      </div>
+      <small>
+        Matching hardware ·{" "}
+        {refs.length === 1
+          ? "One reviewed result"
+          : refs.length + " reviewed results · median"}
+      </small>
+      <details>
+        <summary>Test details and sources</summary>
+        <p>
+          Results apply to the cited tests. Drivers, patches and scenes can
+          differ on your PC.
+        </p>
+        {refs.map((r) => (
+          <p key={r.source}>
+            <a href={r.source} target="_blank" rel="noopener noreferrer">
+              {new URL(r.source).hostname} ↗
+            </a>{" "}
+            · {r.published} · {r.fps} FPS
+            <br />
+            {r.cpu} · {r.gpu} · {r.memory} · {r.resolution} · {r.preset}
+            <br />
+            {r.method}
+          </p>
+        ))}
+        {v?.low && v.high && (
+          <p>
+            Stored AI estimate {v.low}–{v.high} FPS · midpoint differs from the
+            reviewed result by{" "}
+            {Math.abs((((v.low + v.high) / 2 - median) / median) * 100).toFixed(
+              1,
+            )}
+            %.
+          </p>
+        )}
+      </details>
+    </div>
+  );
+}
+
+export function BenchmarkAdmin({
+  games,
+  records,
+  request,
+  reload,
+}: {
+  games: Props["games"];
+  records: Reviewed[];
+  request: (path: string, body: object) => Promise<unknown>;
+  reload: () => Promise<void>;
+}) {
+  const [notice, tell] = useState("");
+  const [busy, wait] = useState(false);
+  async function act(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    wait(true);
+    tell("");
+    try {
+      await request(
+        "admin/benchmarks" + (form.dataset.action ?? ""),
+        Object.fromEntries(new FormData(form)),
+      );
+      form.reset();
+      await reload();
+      tell(
+        form.dataset.action
+          ? "Source withdrawn. Review history retained."
+          : "Published a matching benchmark.",
+      );
+    } catch (e) {
+      tell((e as Error).message);
+    } finally {
+      wait(false);
+    }
+  }
+  return (
+    <section className="reference">
+      <h2>Benchmark sources</h2>
+      <p>
+        Publish measured averages for global games. Check the hardware, preset,
+        test method and source before adding a result. Only matching builds see
+        it.
+      </p>
+      <details>
+        <summary>Add a reviewed benchmark</summary>
+        <form onSubmit={act}>
+          <label>
+            Global game
+            <select required name="game">
+              {games.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.title}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="fields">
+            {[
+              ["cpu", "CPU", "Intel Core i7-6700"],
+              ["gpu", "GPU and VRAM", "RTX 2060 6GB"],
+              ["memory", "RAM and channels", "16GB DDR4 · 2×8GB dual-channel"],
+              ["resolution", "Resolution", "1920×1080"],
+            ].map(([field, label, example]) => (
+              <label key={field}>
+                {label}
+                <input required name={field} placeholder={example} />
+              </label>
+            ))}
+            <label>
+              Preset
+              <select name="preset" defaultValue="High">
+                {["Low", "Medium", "High", "Ultra"].map((p) => (
+                  <option key={p}>{p}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Average FPS
+              <input
+                required
+                name="fps"
+                type="number"
+                min="0.1"
+                max="2000"
+                step="any"
+              />
+            </label>
+            <label>
+              Source URL
+              <input required name="source" type="url" placeholder="https://" />
+            </label>
+            <label>
+              Published
+              <input name="published" required type="date" />
+            </label>
+          </div>
+          <label>
+            Test scene, patch and method
+            <input required name="method" maxLength={160} />
+          </label>
+          <label className="row">
+            <input required name="native" type="checkbox" value="confirmed" />I
+            verified this measured result at native resolution with RT,
+            upscaling and frame generation off.
+          </label>
+          <button className="primary" disabled={busy}>
+            Publish benchmark
+          </button>
+        </form>
+      </details>
+      <p role="status">{notice}</p>
+      {records.map(({ id, details: r, withdrawn }) => (
+        <details key={id}>
+          <summary>
+            {games.find((g) => g.id === r.game)?.title} · {r.preset} · {r.fps}{" "}
+            FPS {withdrawn ? "· Withdrawn" : ""}
+          </summary>
+          <p>
+            {r.cpu} · {r.gpu} · {r.memory} · {r.resolution}
+          </p>
+          <a href={r.source} target="_blank" rel="noopener noreferrer">
+            {r.source}
+          </a>
+          <p>
+            {r.published} · {r.method}
+          </p>
+          {!withdrawn && (
+            <form onSubmit={act} data-action={"/" + id + "/withdraw"}>
+              <button disabled={busy}>Withdraw from forecasts</button>
+            </form>
+          )}
+        </details>
+      ))}
     </section>
   );
 }

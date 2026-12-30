@@ -175,8 +175,8 @@ def test_estimate_queue(client, monkeypatch):
             "pcs",
             name="private name",
             notes="private notes",
-            cpu="i7",
-            gpu="RTX",
+            cpu="Intel Core i7-6700",
+            gpu="NVIDIA GeForce RTX 2060 6GB",
             resolution="1080p",
             storage="disk",
             memory="16GB",
@@ -192,7 +192,7 @@ def test_estimate_queue(client, monkeypatch):
     monkeypatch.setenv("LLM_API_KEY", secrets.token_hex())
     assert post("estimates", version=version).json() == {"queued": 2}
     assert post("estimates", version=version).json() == {"queued": 0}
-    reply = {"0": {"low": 30, "high": 50, "limit": "GPU"}, "1": None}
+    reply = {"0": {"cpu": [60, 80], "gpu": [30, 50]}, "1": None}
 
     expected_preset = "High"
 
@@ -201,8 +201,8 @@ def test_estimate_queue(client, monkeypatch):
         sent = json.loads(opts["json"]["messages"][1]["content"])
         assert sent == {
             "hardware": {
-                "cpu": "i7",
-                "gpu": "RTX",
+                "cpu": "Intel Core i7-6700",
+                "gpu": "NVIDIA GeForce RTX 2060 6GB",
                 "memory": "16GB",
                 "resolution": "1080p",
             },
@@ -224,12 +224,12 @@ def test_estimate_queue(client, monkeypatch):
     assert post("estimates", version=version, game=game).json() == {"queued": 0}
     assert post("estimates", version=version, preset="Ultra").is_success
     expected_preset = "Ultra"
-    reply["0"]["high"] = 3
+    reply["0"]["gpu"][1] = 3
     assert asyncio.run(predictions.process_batch())
     assert all(
         r["state"] == "failed"
         for r in client.get(path).json()["items"]
-        if r["preset"] == "Ultra"
+        if r["preset"] == "Ultra" and r["game"] == game
     )
     other = register("neighbour")
     assert client.get(path).status_code == 404
@@ -401,3 +401,174 @@ def test_authenticator(client, monkeypatch):
     assert post("account/mfa/disable", current=password, factor=rotated[0]).is_success
     assert not dashboard().json()["mfa"]
     assert login().is_success
+
+
+def test_benchmark_evidence(client, monkeypatch):
+    import asyncio
+
+    import predictions
+
+    def post(path, **body):
+        return client.post("/api/" + path, json=body)
+
+    def add(**changes):
+        v = post("pcs", **{**build, **changes}).json()["version"]
+        return v
+
+    def feed(v):
+        return client.get(f"/api/estimates/{v}").json()
+
+    assert post(
+        "auth/register", username="curator", password=secrets.token_hex()
+    ).is_success
+    with db.engine.begin() as c:
+        c.execute(db.users.update().values(admin=True))
+    game = post("admin/games", title="Game").json()
+    build = {
+        "cpu": "Intel Core i7-6700",
+        "gpu": "NVIDIA GeForce RTX 2060 6GB",
+        "memory": "16GB DDR4",
+        "resolution": "1920x1080",
+        "name": "PC",
+        "status": "Current",
+        "motherboard": "board",
+        "storage": "SSD",
+    }
+    ref = {
+        "cpu": "i7-6700",
+        "gpu": "RTX 2060 6 GB",
+        "memory": "16 GB DDR4",
+        "resolution": "1080p",
+        "preset": "High",
+        "game": game,
+        "source": "https://example.org/test",
+        "method": "Synthetic fixture",
+        "published": "2024-01-01",
+        "fps": 55,
+        "native": "confirmed",
+    }
+    path = "admin/benchmarks"
+    assert post(path, **ref).is_success
+    assert post(path, **ref).status_code == 409
+    assert post(path, **{**ref, "native": "no"}).status_code == 422
+    assert post(path, **{**ref, "source": "http://example.org"}).status_code == 422
+    v = add()
+    assert len(feed(v)["matches"]) == 1
+    for change in (
+        {"cpu": "i7-6700K"},
+        {"gpu": "RTX 2060 SUPER 8GB"},
+        {"gpu": "RTX 2060 Laptop 6GB"},
+        {"memory": "32 GB DDR4"},
+        {"resolution": "1440p"},
+    ):
+        assert not feed(add(**change))["matches"]
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1")
+    monkeypatch.setenv("LLM_API_KEY", secrets.token_hex())
+    assert post("estimates", version=add(cpu="i7")).status_code == 422
+    assert post("estimates", version=v).json() == {"queued": 0}
+    assert post("estimates", version=v, preset="Low").json() == {"queued": 1}
+    assert post(path + "/1/withdraw").is_success
+    assert not feed(v)["matches"]
+    assert post("estimates", version=v).json() == {"queued": 1}
+
+    async def predict(spec, titles, preset, model):
+        return {"0": predictions.Prediction(cpu=cpu, gpu=gpu).combine()}
+
+    monkeypatch.setattr(predictions, "predict", predict)
+    cpu, gpu = [70, 90], [35, 50]
+    for _ in range(2):
+        assert asyncio.run(predictions.process_batch())
+    with db.engine.begin() as c:
+        c.execute(
+            db.estimates.update()
+            .where(db.estimates.c.version == v, db.estimates.c.preset == "High")
+            .values(prediction={"low": 10, "high": 20, "limit": "GPU"})
+        )
+    assert post("estimates", version=v).json() == {"queued": 1}
+    assert asyncio.run(predictions.process_batch())
+    assert (
+        next(r for r in feed(v)["items"] if r["preset"] == "High")["previous"][
+            "prediction"
+        ]["low"]
+        == 10
+    )
+    newer = add(gpu="RTX 4080 16GB")
+    cpu, gpu = [40, 50], [120, 160]
+    assert post("estimates", version=newer).is_success
+    assert asyncio.run(predictions.process_batch())
+    result = feed(newer)["items"][0]["prediction"]
+    assert [result["low"], result["high"], result["limit"]] == [70, 90, "CPU"]
+    assert result["reused"] == ["cpu"]
+    assert post(
+        "auth/register", username="member", password=secrets.token_hex()
+    ).is_success
+    assert post(path, **ref).status_code == 403
+    assert post(path + "/1/withdraw").status_code == 403
+    assert not client.get("/api/dashboard").json()["benchmarks"]
+    separate = add(gpu="RTX 4080 16GB")
+    assert post("estimates", version=separate).is_success
+    assert asyncio.run(predictions.process_batch())
+    assert feed(separate)["items"][0]["prediction"]["cpu"] == cpu
+
+
+def test_intersecting_limits():
+    from predictions import Prediction
+
+    result = Prediction(cpu=[40, 80], gpu=[50, 70]).combine()
+    assert [result["low"], result["high"], result["limit"]] == [40, 70, "Mixed"]
+    with pytest.raises(ValueError):
+        Prediction(cpu=[100, 80], gpu=[50, 70]).combine()
+
+
+def test_admin_access_audit(client):
+    def post(path, **body):
+        return client.post("/api/" + path, json=body)
+
+    def dash():
+        return client.get("/api/dashboard").json()
+
+    owner = {"username": "owner", "password": secrets.token_hex()}
+    member = {"username": "other", "password": secrets.token_hex()}
+    assert post("auth/register", **owner).is_success
+    with db.engine.begin() as c:
+        c.execute(db.users.update().values(admin=True))
+    client.cookies.clear()
+    assert post("auth/register", **member).is_success
+    member_token = client.cookies.get(main.cookie)
+    recovery = post("account/recovery", current=member["password"]).json()["code"]
+    assert dash()["members"] == dash()["audit"] == []
+    assert post("admin/users/1/suspend", current=member["password"]).status_code == 403
+    client.cookies.clear()
+    assert post("auth/login", **owner).is_success
+    assert post("admin/users/1/demote", current=owner["password"]).status_code == 409
+    assert post("admin/users/2/promote", current=member["password"]).status_code == 403
+    for action in ("promote", "demote", "suspend"):
+        assert post("admin/users/2/" + action, current=owner["password"]).is_success
+    assert [r["event"] for r in dash()["audit"]] == [
+        "user.suspend",
+        "user.demote",
+        "user.promote",
+    ]
+    assert all(
+        set(m) == {"id", "username", "self", "suspended", "admin"}
+        for m in dash()["members"]
+    )
+    client.cookies.clear()
+    client.cookies.set(main.cookie, member_token, domain="testserver.local", path="/")
+    assert client.get("/api/dashboard").status_code == 401
+    assert post("auth/login", **member).status_code == 403
+    assert (
+        post(
+            "account/reset",
+            username="other",
+            code=recovery,
+            password=secrets.token_hex(),
+        ).status_code
+        == 403
+    )
+    client.cookies.clear()
+    assert post("auth/login", **owner).is_success
+    main.limit.reset()
+    assert post("admin/users/2/restore", current=owner["password"]).is_success
+    assert post("auth/login", **member).is_success
+    assert dash()["audit"] == [] and not dash()["admin"]

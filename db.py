@@ -22,6 +22,7 @@ def ref(name, target):
 
 users = table(
     "users",
+    field("suspended", s.Boolean, server_default=s.false()),
     field("admin", s.Boolean, server_default=s.false()),
     field("username", unique=True),
     field("password"),
@@ -76,6 +77,27 @@ estimates = table(
     field("updated", s.BigInteger),
     field("model"),
     field("prediction", s.JSON),
+    s.Column("previous", s.JSON),
     s.UniqueConstraint("version", "game", "preset"),
     s.Index("ix_estimates_queue", "state", "updated"),
+)
+
+benchmarks = table(
+    "benchmarks",
+    ref("game", "games"),
+    ref("reviewer", "users"),
+    field("signature", index=True),
+    field("details", s.JSON),
+    field("created", s.BigInteger),
+    s.Column("active_key", s.String, unique=True),
+    s.Column("withdrawn", s.BigInteger),
+    s.Column("withdrawn_by", s.ForeignKey("users.id")),
+)
+
+audit = table(
+    "audit",
+    ref("actor", "users"),
+    field("event"),
+    field("target", s.Integer),
+    field("created", s.BigInteger),
 )

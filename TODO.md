@@ -14,12 +14,14 @@ A checked box describes a working feature. Open boxes include unfinished portion
 - [x] Import 57 titles with HTTPS links in six categories. Skip repeat imports.
 - [x] Change passwords, reset with a saved single-use code, list active sessions and revoke individual sessions.
 - [x] Enroll a time-based authenticator, verify sign-in and recovery, and issue single-use backup codes.
-- [ ] Add role management, sharing permissions and audit history.
+- [x] Manage member and admin roles, suspend and restore accounts and record administrative actions.
+- [ ] Add sharing permissions and shared PC access management.
 - [ ] Complete onboarding, profile preferences and account deletion with explicit confirmation.
 - [ ] Structure CPU, GPU, VRAM, RAM modules, drives, motherboard, OS, display, cooling, power and clock settings. Preserve historical snapshots.
 - [ ] Replace the three-model starter set with searchable hardware specifications, aliases and deduplication. Add hardware administration.
 - [ ] Add game metadata editing, artwork, platforms, store IDs, aliases and duplicate merging that preserves results.
-- [ ] Add user management, source moderation, job controls and system settings to Admin.
+- [x] Publish or withdraw reviewed native benchmarks with source URL, date, hardware, preset and test notes.
+- [ ] Add source reliability flags, job controls and system settings to Admin.
 - [ ] Document versioned API contracts, validation errors, permissions, limits and pagination. Add integration tests for external clients.
 - [ ] Complete deployment examples, environment template, proxy configuration, registration controls and operator documentation.
 
@@ -84,15 +86,15 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [6. Hardware database](#6-hardware-database) | 20 | 0 |
 | [7. Game database and universal game URL importer](#7-game-database-and-universal-game-url-importer) | 29 | 0 |
 | [8. Automated benchmark research engine](#8-automated-benchmark-research-engine) | 41 | 0 |
-| [9. FPS estimation engine](#9-fps-estimation-engine) | 24 | 12 |
+| [9. FPS estimation engine](#9-fps-estimation-engine) | 20 | 16 |
 | [10. Advanced dashboard](#10-advanced-dashboard) | 28 | 4 |
 | [11. Advanced graphs and visualisations](#11-advanced-graphs-and-visualisations) | 22 | 0 |
-| [12. Admin dashboard](#12-admin-dashboard) | 36 | 1 |
+| [12. Admin dashboard](#12-admin-dashboard) | 30 | 7 |
 | [13. Automated research and weekly updates](#13-automated-research-and-weekly-updates) | 22 | 0 |
 | [14. AI-assisted research](#14-ai-assisted-research) | 10 | 5 |
 | [15. Search and filtering](#15-search-and-filtering) | 18 | 0 |
 | [16. Export and import](#16-export-and-import) | 8 | 0 |
-| [17. API](#17-api) | 11 | 5 |
+| [17. API](#17-api) | 10 | 6 |
 | [18. Docker and Dockge deployment](#18-docker-and-dockge-deployment) | 19 | 17 |
 | [19. Security and reliability](#19-security-and-reliability) | 11 | 4 |
 | [20. Performance and scalability](#20-performance-and-scalability) | 12 | 0 |
@@ -467,14 +469,14 @@ Records can be entered manually. Automated source discovery and verification are
 
 ## 9. FPS estimation engine
 
-The optional AI path accepts the saved CPU, GPU, memory and resolution with a preset. Its ranges are unverified. Evidence retrieval, calibrated confidence, percentile lows and validation against real tests remain open.
+Matching admin-reviewed tests take precedence. The AI fallback estimates separate CPU and GPU ceilings for the selected game, memory, resolution and preset. Automated evidence retrieval, calibrated confidence, percentile lows and independent accuracy validation remain open.
 
 - [ ] Build a modular performance estimation engine. <!-- plan:365 -->
 
 **Estimation inputs** <!-- plan:367 -->
 
-- [ ] CPU performance. <!-- plan:368 -->
-- [ ] GPU performance. <!-- plan:369 -->
+- [x] CPU performance. <!-- plan:368 -->
+- [x] GPU performance. <!-- plan:369 -->
 - [ ] VRAM capacity. <!-- plan:370 -->
 - [x] System RAM. <!-- plan:371 -->
 - [ ] RAM configuration. <!-- plan:372 -->
@@ -483,8 +485,8 @@ The optional AI path accepts the saved CPU, GPU, memory and resolution with a pr
 - [x] Resolution. <!-- plan:375 -->
 - [ ] Upscaling technologies. <!-- plan:376 -->
 - [ ] Ray tracing. <!-- plan:377 -->
-- [ ] CPU bottlenecks. <!-- plan:378 -->
-- [ ] GPU bottlenecks. <!-- plan:379 -->
+- [x] CPU bottlenecks. <!-- plan:378 -->
+- [x] GPU bottlenecks. <!-- plan:379 -->
 - [ ] Storage where relevant. <!-- plan:380 -->
 
 **Supported display modes** <!-- plan:382 -->
@@ -604,7 +606,7 @@ The optional AI path accepts the saved CPU, GPU, memory and resolution with a pr
 
 ## 12. Admin dashboard
 
-The live Admin page covers games and approvals. Other modules remain open.
+Admin includes game approvals, account roles and suspension, recent actions, and reviewed benchmark sources. Research jobs, hardware and system settings remain open.
 
 - [ ] Build a comprehensive administrator interface. <!-- plan:498 -->
 
@@ -629,7 +631,7 @@ The live Admin page covers games and approvals. Other modules remain open.
 
 **Benchmark sources** <!-- plan:517 -->
 
-- [ ] View sources. <!-- plan:518 -->
+- [x] View sources. <!-- plan:518 -->
 - [ ] Verify sources. <!-- plan:519 -->
 - [ ] Flag unreliable sources. <!-- plan:520 -->
 - [ ] Correct benchmark records. <!-- plan:521 -->
@@ -647,10 +649,10 @@ The live Admin page covers games and approvals. Other modules remain open.
 
 **Users** <!-- plan:533 -->
 
-- [ ] View users. <!-- plan:534 -->
-- [ ] Manage accounts. <!-- plan:535 -->
-- [ ] Suspend accounts. <!-- plan:536 -->
-- [ ] Manage permissions. <!-- plan:537 -->
+- [x] View users. <!-- plan:534 -->
+- [x] Manage accounts. <!-- plan:535 -->
+- [x] Suspend accounts. <!-- plan:536 -->
+- [x] Manage administrator and member permissions. <!-- plan:537 -->
 - [ ] View shared PC access. <!-- plan:538 -->
 
 **System** <!-- plan:540 -->
@@ -662,7 +664,7 @@ The live Admin page covers games and approvals. Other modules remain open.
 - [ ] Storage usage. <!-- plan:545 -->
 - [ ] Scheduled tasks. <!-- plan:546 -->
 - [ ] Application logs. <!-- plan:547 -->
-- [ ] Include audit logs for important administrator actions. <!-- plan:549 -->
+- [x] Include audit logs for important administrator actions. <!-- plan:549 -->
 
 <!-- plan:553 -->
 
@@ -739,7 +741,7 @@ The server operator can configure an HTTPS endpoint and model through the enviro
 - [ ] GPUs. <!-- plan:624 -->
 - [ ] PCs. <!-- plan:625 -->
 - [ ] Benchmark records. <!-- plan:626 -->
-- [ ] Users (admin only). <!-- plan:627 -->
+- [ ] Integrate the admin username search into global search. <!-- plan:627 -->
 
 **Provide advanced filters** <!-- plan:629 -->
 
@@ -788,7 +790,7 @@ The server operator can configure an HTTPS endpoint and model through the enviro
 
 **Provide endpoints for** <!-- plan:674 -->
 
-- [ ] Complete user management endpoints beyond login and profile editing. <!-- plan:675 -->
+- [x] Complete user management endpoints beyond login and profile editing. <!-- plan:675 -->
 - [x] Create PCs and save new configuration versions. <!-- plan:676 -->
 - [ ] Hardware. <!-- plan:677 -->
 - [x] Add games, import a JSON catalogue and moderate global publication. <!-- plan:678 -->

@@ -16,7 +16,7 @@ import {
   HardDrive,
 } from "lucide-react";
 import "./style.css";
-import { Forecast } from "./Forecast";
+import { Forecast, BenchmarkAdmin, type Reviewed } from "./Forecast";
 import { Gpu } from "./Gpu";
 
 const sample = {
@@ -70,7 +70,23 @@ function GameInfo({ game: g }: { game: Game }) {
     </div>
   );
 }
+type Member = {
+  id: number;
+  username: string;
+  admin: boolean;
+  suspended: boolean;
+  self: boolean;
+};
 type Dashboard = {
+  members: Member[];
+  audit: {
+    id: number;
+    username: string;
+    event: string;
+    target: number;
+    created: number;
+  }[];
+  benchmarks: Reviewed[];
   mfa: boolean;
   mfaAvailable: boolean;
   sessions: { id: number; device: string; expires: number; current: boolean }[];
@@ -475,6 +491,139 @@ function AccountSecurity({
     </div>
   );
 }
+function AccessPanel({
+  data,
+  request,
+  reload,
+}: {
+  data: Dashboard;
+  request: SecurityRequest;
+  reload: () => Promise<void>;
+}) {
+  const [query, search] = useState("");
+  const [choice, choose] = useState<{ user: Member; action: string }>();
+  const [notice, tell] = useState("");
+  const [busy, wait] = useState(false);
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!choice) return;
+    wait(true);
+    tell("");
+    try {
+      await request(
+        "admin/users/" + choice.user.id + "/" + choice.action,
+        Object.fromEntries(new FormData(e.currentTarget)),
+      );
+      choose(undefined);
+      tell("Account access updated.");
+      await reload();
+    } catch (e) {
+      tell((e as Error).message);
+    } finally {
+      wait(false);
+    }
+  }
+  return (
+    <section className="reference">
+      <h2>Accounts and activity</h2>
+      <details>
+        <summary>Manage users ({data.members.length})</summary>
+        <input
+          type="search"
+          aria-label="Search usernames"
+          placeholder="Search usernames"
+          value={query}
+          onChange={(e) => search(e.target.value)}
+        />
+        {data.members
+          .filter((m) => m.username.includes(query.trim().toLowerCase()))
+          .map((user) => (
+            <div key={user.id} className="line">
+              <div className="row">
+                <div>
+                  <strong>
+                    {user.username} {user.self ? "· You" : ""}
+                  </strong>
+                  <br />
+                  <small>
+                    #{user.id} · {user.admin ? "Admin" : "Member"}{" "}
+                    {user.suspended ? "· Suspended" : ""}
+                  </small>
+                </div>
+                {!user.self && (
+                  <div className="row">
+                    {(user.suspended
+                      ? ["restore"]
+                      : [user.admin ? "demote" : "promote", "suspend"]
+                    ).map((action) => (
+                      <button
+                        key={action}
+                        disabled={busy}
+                        onClick={() => {
+                          choose({ user, action });
+                          tell("");
+                        }}
+                      >
+                        {action[0].toUpperCase() + action.slice(1)}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {choice?.user.id === user.id && (
+                <form key={choice.action} onSubmit={submit}>
+                  <p>
+                    Confirm that you want to {choice.action}{" "}
+                    <strong>{user.username}</strong>. This ends their active
+                    sessions.{" "}
+                    {choice.action === "promote" &&
+                      "Admins can manage accounts and publish games and benchmarks."}
+                  </p>
+                  <label>
+                    Your current password
+                    <input
+                      name="current"
+                      type="password"
+                      required
+                      autoComplete="current-password"
+                    />
+                  </label>
+                  {data.mfa && <FactorField />}
+                  <div className="row">
+                    <button className="primary" disabled={busy}>
+                      Confirm {choice.action}
+                    </button>
+                    <button
+                      disabled={busy}
+                      type="button"
+                      onClick={() => choose(undefined)}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                  {notice && <p role="alert">{notice}</p>}
+                </form>
+              )}
+            </div>
+          ))}
+        {!choice && notice && <p role="status">{notice}</p>}
+      </details>
+      <details>
+        <summary>Recent admin actions</summary>
+        {!data.audit.length && <p>No recorded actions yet.</p>}
+        {data.audit.map((a) => (
+          <div key={a.id} className="row line">
+            <strong>
+              {a.username} · {a.event} #{a.target}
+            </strong>
+            <small>{new Date(a.created * 1000).toLocaleString()}</small>
+          </div>
+        ))}
+      </details>
+    </section>
+  );
+}
+
 function App() {
   const [challenge, askFactor] = useState(false);
   const [reset, recover] = useState(false);
@@ -821,6 +970,9 @@ function App() {
                   <Forecast
                     key={current.id}
                     version={current.id}
+                    cpu={spec.cpu}
+                    gpu={spec.gpu}
+                    memory={spec.memory}
                     resolution={spec.resolution}
                     games={data.games}
                     request={request}
@@ -880,6 +1032,17 @@ function App() {
             ))}
           {tab === 4 && data.admin && (
             <>
+              <AccessPanel
+                data={data}
+                request={request}
+                reload={async () => set(await request("dashboard"))}
+              />
+              <BenchmarkAdmin
+                games={data.games.filter((g) => g.status === "global")}
+                records={data.benchmarks}
+                request={request}
+                reload={async () => set(await request("dashboard"))}
+              />
               <section>
                 <div className="row">
                   <h2>Global library</h2>

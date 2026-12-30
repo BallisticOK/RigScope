@@ -1,7 +1,10 @@
 import hashlib
+import json
 import os
+import re
 import secrets
 import time
+from datetime import UTC, date, datetime
 from typing import Annotated, Literal
 
 import sqlalchemy as s
@@ -25,6 +28,8 @@ from slowapi.util import get_remote_address
 import factors
 import predictions
 from db import (
+    audit,
+    benchmarks,
     engine,
     estimates,
     games,
@@ -92,7 +97,10 @@ DB = Annotated[s.Connection, Depends(connection, scope="function")]
 
 def identity(request: Request, c: DB):
     uid = c.scalar(
-        s.select(sessions.c.owner).where(
+        s.select(sessions.c.owner)
+        .join(users)
+        .where(
+            users.c.suspended.is_(False),
             sessions.c.digest == digest(request.cookies.get(cookie, "")),
             sessions.c.expires > time.time(),
         )
@@ -144,6 +152,8 @@ def authenticate(
             hasher.verify(account.password if account else dummy, password)
         except VerifyMismatchError:
             raise HTTPException(401, "Invalid credentials")
+        if account.suspended:
+            raise HTTPException(403, "Account suspended")
         factors.check(c, account, data.factor)
         uid = account.id
     return issue_session(request, response, c, uid)
@@ -324,6 +334,7 @@ def reset_password(request: Request, response: Response, c: DB, data: Recovery):
         users.select()
         .where(
             users.c.username == data.username.lower(),
+            users.c.suspended.is_(False),
             users.c.recovery_digest == digest(data.code.get_secret_value().strip()),
             users.c.recovery_until > time.time(),
         )
@@ -415,6 +426,53 @@ def administrator(c: DB, u: User):
 Admin = Annotated[int, Depends(administrator)]
 
 
+def log_action(c, u, event, target):
+    c.execute(
+        audit.insert().values(
+            actor=u, event=event, target=target, created=int(time.time())
+        )
+    )
+
+
+@app.post("/api/admin/users/{target}/{action}")
+@limit.limit("5/minute")
+def manage_user(
+    request: Request,
+    target: int,
+    action: Literal["promote", "demote", "suspend", "restore"],
+    data: CurrentPassword,
+    c: DB,
+    u: Admin,
+):
+    if target == u:
+        raise HTTPException(409, "You cannot modify your own access")
+    locked = c.execute(
+        users.select()
+        .where(users.c.id.in_([u, target]))
+        .order_by(users.c.id)
+        .with_for_update()
+    ).all()
+    if len(locked) != 2:
+        raise HTTPException(404, "Account unavailable")
+    actor = verify_current(c, u, data, request)
+    if not actor.admin or actor.suspended:
+        raise HTTPException(403, "Administrator required")
+    factors.check(c, actor, data.factor)
+    member = next(r for r in locked if r.id == target)
+    if action in ("suspend", "restore"):
+        if member.suspended == (action == "suspend"):
+            raise HTTPException(409, "Account status already changed")
+        change = {"suspended": action == "suspend"}
+    else:
+        if member.admin == (action == "promote") or member.suspended:
+            raise HTTPException(409, "Refresh the account list before changing access")
+        change = {"admin": action == "promote"}
+    c.execute(users.update().where(users.c.id == target).values(**change))
+    c.execute(sessions.delete().where(sessions.c.owner == target))
+    log_action(c, u, "user." + action, target)
+    return {"ok": True}
+
+
 def key(title):
     return " ".join(title.casefold().split())
 
@@ -443,7 +501,9 @@ def add_game(data: Game, c: DB, u: User):
 
 @app.post("/api/admin/games")
 def publish_game(data: Game, c: DB, u: Admin):
-    return create_game(c, u, data, True)
+    gid = create_game(c, u, data, True)
+    log_action(c, u, "game.publish", gid)
+    return gid
 
 
 @app.post("/api/admin/import")
@@ -457,7 +517,8 @@ def import_games(
     for item in data:
         k = key(item.title)
         if k not in existing:
-            create_game(c, u, item, True)
+            gid = create_game(c, u, item, True)
+            log_action(c, u, "game.import", gid)
             existing.add(k)
             added += 1
     return {"added": added, "skipped": len(data) - added}
@@ -483,6 +544,7 @@ def review(gid: int, action: Literal["approve", "decline"], c: DB, u: Admin):
         raise HTTPException(409, "Already published. Keep this copy private.")
     if not changed.rowcount:
         raise HTTPException(409, "Already reviewed")
+    log_action(c, u, "game." + action, gid)
     return {"ok": True}
 
 
@@ -521,6 +583,41 @@ def dashboard(c: DB, u: User, request: Request):
     admin = is_admin(c, u)
     return {
         "admin": admin,
+        "members": rows(
+            s.select(
+                users.c.id,
+                users.c.username,
+                users.c.admin,
+                users.c.suspended,
+                (users.c.id == u).label("self"),
+            ).order_by(users.c.username)
+        )
+        if admin
+        else [],
+        "audit": rows(
+            s.select(
+                audit.c.id,
+                users.c.username,
+                audit.c.event,
+                audit.c.target,
+                audit.c.created,
+            )
+            .join(users)
+            .order_by(audit.c.id.desc())
+            .limit(100)
+        )
+        if admin
+        else [],
+        "benchmarks": rows(
+            s.select(
+                benchmarks.c.id,
+                benchmarks.c.details,
+                benchmarks.c.created,
+                benchmarks.c.withdrawn,
+            ).order_by(benchmarks.c.id.desc())
+        )
+        if admin
+        else [],
         "mfa": c.scalar(s.select(users.c.mfa.is_not(None)).where(users.c.id == u)),
         "mfaAvailable": bool(os.getenv("MFA_KEY")),
         "recoveryUntil": c.scalar(
@@ -562,33 +659,139 @@ def dashboard(c: DB, u: User, request: Request):
     }
 
 
+Preset = Literal["Low", "Medium", "High", "Ultra"]
+
+
+def signature(spec):
+    return digest(json.dumps(predictions.hardware_key(spec)))
+
+
+def validate_spec(spec):
+    for field in ("cpu", "gpu"):
+        if not re.search(r"\d{3,}|\bm[1-9]\b", spec[field], re.IGNORECASE):
+            raise HTTPException(
+                422,
+                "Edit the PC and enter the full " + field.upper() + " model number.",
+            )
+    if not re.search(r"\d", spec["memory"]) or not re.search(r"\d", spec["resolution"]):
+        raise HTTPException(
+            422, "Enter the RAM capacity and display resolution in your PC profile."
+        )
+
+
+class Reference(BaseModel):
+    game: int
+    cpu: Text
+    gpu: Text
+    memory: Text
+    resolution: Text
+    preset: Preset
+    fps: float = Field(gt=0, le=2000)
+    source: HttpUrl
+    published: date
+    method: Text
+    native: Literal["confirmed"]
+
+
+@app.post("/api/admin/benchmarks")
+def publish_reference(data: Reference, c: DB, u: Admin):
+    if not c.scalar(
+        s.select(games.c.id).where(games.c.id == data.game, games.c.status == "global")
+    ):
+        raise HTTPException(404, "Choose a global game")
+    if (
+        data.published > datetime.now(UTC).date()
+        or data.source.scheme != "https"
+        or data.source.username
+        or data.source.password
+    ):
+        raise HTTPException(422, "Check the source URL and publication date")
+    details = data.model_dump(mode="json")
+    validate_spec(details)
+    sig = signature(details)
+    unique = digest(
+        json.dumps([data.game, sig, data.preset, str(data.source).split("#")[0]])
+    )
+    try:
+        inserted = c.execute(
+            benchmarks.insert().values(
+                game=data.game,
+                reviewer=u,
+                signature=sig,
+                details=details,
+                active_key=unique,
+                created=int(time.time()),
+            )
+        )
+    except s.exc.IntegrityError:
+        raise HTTPException(
+            409, "This source already covers that game and configuration"
+        )
+    log_action(c, u, "benchmark.publish", inserted.inserted_primary_key[0])
+    return {"ok": True}
+
+
+@app.post("/api/admin/benchmarks/{bid}/withdraw")
+def withdraw_reference(bid: int, c: DB, u: Admin):
+    changed = c.execute(
+        benchmarks.update()
+        .where(benchmarks.c.id == bid, benchmarks.c.active_key.is_not(None))
+        .values(active_key=None, withdrawn=int(time.time()), withdrawn_by=u)
+    )
+    if not changed.rowcount:
+        raise HTTPException(404, "Active source unavailable")
+    log_action(c, u, "benchmark.withdraw", bid)
+    return {"ok": True}
+
+
+def matches(c, spec):
+    return [
+        r.details
+        for r in c.execute(
+            s.select(benchmarks.c.details)
+            .where(
+                benchmarks.c.signature == signature(spec),
+                benchmarks.c.active_key.is_not(None),
+            )
+            .order_by(benchmarks.c.created.desc())
+        )
+    ]
+
+
 class EstimateRequest(BaseModel):
     version: int
     game: int | None = None
-    preset: Literal["Low", "Medium", "High", "Ultra"] = "High"
+    preset: Preset = "High"
 
 
 def owned(version, u, c):
-    if not c.scalar(
-        s.select(versions.c.id)
+    spec = c.scalar(
+        s.select(versions.c.spec)
         .join(pcs)
         .where(versions.c.id == version, pcs.c.owner == u)
-    ):
+    )
+    if not spec:
         raise HTTPException(404, "Build unavailable")
+    return spec
 
 
 @app.get("/api/estimates/{version}")
 def estimates_for(version: int, c: DB, u: User):
-    owned(version, u, c)
+    spec = owned(version, u, c)
     rows = c.execute(
         estimates.select().where(estimates.c.version == version)
     ).mappings()
-    return {"enabled": predictions.enabled(), "items": [dict(row) for row in rows]}
+    return {
+        "enabled": predictions.enabled(),
+        "items": [dict(row) for row in rows],
+        "matches": matches(c, spec),
+    }
 
 
 @app.post("/api/estimates")
 def estimate(data: EstimateRequest, c: DB, u: User):
-    owned(data.version, u, c)
+    spec = owned(data.version, u, c)
+    validate_spec(spec)
     if not predictions.enabled():
         raise HTTPException(503, "AI estimates are disabled")
     # Serialize quota checks per account on PostgreSQL.
@@ -600,6 +803,9 @@ def estimate(data: EstimateRequest, c: DB, u: User):
     ids = set(c.scalars(target))
     if not ids:
         raise HTTPException(404, "Game unavailable")
+    ids.difference_update(
+        r["game"] for r in matches(c, spec) if r["preset"] == data.preset
+    )
     existing = c.execute(
         estimates.select().where(
             estimates.c.version == data.version,
@@ -610,8 +816,10 @@ def estimate(data: EstimateRequest, c: DB, u: User):
     retry = []
     for row in existing:
         ids.discard(row.game)
-        if row.state == "failed" and row.updated <= t - 60:
-            retry.append(row.id)
+        if (row.state == "failed" and row.updated <= t - 60) or (
+            row.state in ("ready", "unknown") and row.prediction.get("revision") != 2
+        ):
+            retry.append(row)
     count = len(ids) + len(retry)
     if count:
         recent = c.scalar(
@@ -631,9 +839,16 @@ def estimate(data: EstimateRequest, c: DB, u: User):
             "model": os.getenv("LLM_MODEL") or "auto",
             "prediction": {},
         }
-        if retry:
+        for row in retry:
+            changes = values.copy()
+            if row.state == "ready":
+                changes["previous"] = {
+                    "prediction": row.prediction,
+                    "updated": row.updated,
+                    "model": row.model,
+                }
             c.execute(
-                estimates.update().where(estimates.c.id.in_(retry)).values(**values)
+                estimates.update().where(estimates.c.id == row.id).values(**changes)
             )
         if ids:
             c.execute(

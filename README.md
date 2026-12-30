@@ -72,6 +72,16 @@ To load the optional starter library, send the JSON array from [catalog.json](ca
 
 Back up the database before upgrading. The catalogue migration is forward-only. Restore the previous database and matching application version together if rollback is needed.
 
+## Accounts and activity
+
+In **Admin → Manage users**, search for a login name. Promoting, demoting, suspending or restoring another account requires your password and, if enrolled, a fresh second factor. Access changes sign out the affected user. Suspension blocks login and password recovery until restoration. Self-modification through these controls is disabled. Recent admin actions show the latest 100 recorded account, game and benchmark changes. The log starts at this migration.
+
+## Reviewed benchmark sources
+
+Use **Admin → Benchmark sources** to enter a published, measured average for a global game. Verify the source and record its publication date, test scene, patch, CPU, GPU including VRAM, memory, resolution and preset. Only native tests with ray tracing, upscaling and frame generation off qualify. RigScope stores the link without fetching it. Withdraw bad records and submit corrections to preserve the original review history.
+
+Matching uses the global game ID, CPU model, GPU variant, memory description, resolution and preset. Some vendor prefixes, whitespace and common resolution aliases are normalised. Include laptop and VRAM suffixes. Unspecified details, patches, scenes, cooling, power limits and driver differences can affect comparisons. Matching tests appear automatically on Overview even without AI. A single result is shown as published and multiple matches use the median. Links and individual results remain visible. No public benchmark dataset is bundled.
+
 ## Optional AI performance estimates
 
 With a saved PC and at least one game, open **Overview ? AI performance estimates**. Choose a game or the whole library, select Low, Medium, High or Ultra, and request estimates. Each request uses the selected version's resolution at native rendering with ray tracing, upscaling and frame generation disabled. No user measurement is required.
@@ -88,6 +98,8 @@ Keep credentials out of source control and browser code. Use a dedicated key wit
 
 The provider receives titles, CPU, GPU, memory, resolution and preset. These fields can contain free text. Avoid personal information in them. The provider may route requests to other models. Account details, notes, PC names and previous measurements are excluded.
 
-A single Uvicorn process runs one background consumer. Jobs persist in the database and continue after the page closes. Requests group up to six titles per provider call. Each account can queue up to 240 game estimates in an hour. The same PC version, game and preset reuse the saved answer. Retry failed calls after a minute. A new PC version gets its own estimates. Use a single app process until distributed job claiming is implemented.
+A single Uvicorn process runs one background consumer. Jobs persist in the database and continue after the page closes. Requests group up to six titles per provider call. Each account can queue up to 240 game estimates in an hour. The same PC version, game and preset reuse the saved answer. Request estimates again to update legacy ranges and retain their prior values. Retry failed calls after a minute. A new PC version gets its own estimates. Use a single app process until distributed job claiming is implemented.
+
+The model estimates the CPU and RAM ceiling assuming a fast GPU, and the GPU ceiling assuming a fast CPU. For each endpoint RigScope takes the lower of those two estimates. Overlap makes the limiting component uncertain. Within an account, a matching component can reuse its prior estimate for the same game, preset, memory, resolution and model route. The method does not simulate interactions or establish a statistical confidence interval.
 
 The range describes estimated average FPS. The endpoints of the range are not percentile lows. The likely limiting component is an AI inference. These low-confidence predictions have no verified citations or live benchmark lookup. The app shows insufficient data when the provider returns null and rejects malformed batches. Model errors remain possible. Estimates stay separate from the manual journal.

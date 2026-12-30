@@ -32,7 +32,14 @@ test("save and reopen build", async ({ page }) => {
                 preset: "High",
                 state: "ready",
                 updated: 1700000000,
-                prediction: { low: 30, high: 50, limit: "GPU" },
+                prediction: {
+                  low: 30,
+                  high: 50,
+                  limit: "GPU",
+                  cpu: [65, 80],
+                  gpu: [30, 50],
+                  revision: 2,
+                },
               },
             ]
           : [],
@@ -50,10 +57,12 @@ test("save and reopen build", async ({ page }) => {
   });
   await page.reload();
   await page.getByRole("button", { name: "Estimate library" }).click();
-  await expect(page.getByText("30–50 FPS")).toBeVisible();
+  await expect(page.getByText("30–50 FPS", { exact: true })).toBeVisible();
   await expect(page.getByText("42 FPS")).toBeVisible();
+  await page.getByText(/CPU and GPU breakdown/).click();
+  await expect(page.getByText(/CPU and RAM ceiling/)).toBeVisible();
   await page.setViewportSize({ width: 375, height: 812 });
-  await expect(page.getByText("30–50 FPS")).toBeVisible();
+  await expect(page.getByText("30–50 FPS", { exact: true })).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(375);

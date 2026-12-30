@@ -534,3 +534,28 @@ nav {
   font-size: 15px;
   margin: 6px 0;
 }
+.reference,
+.forecast {
+  overflow-wrap: anywhere;
+}
+.reference a,
+.reference summary,
+.forecast summary {
+  color: var(--mint);
+  cursor: pointer;
+}
+.reference summary,
+.forecast summary {
+  padding: 7px 0;
+  font-size: 14px;
+}
+.reference input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--mint);
+}
+.reference .line {
+  display: block;
+}
+.forecast .gameInfo small {
+  font-size: 11px;
+}
