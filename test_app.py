@@ -88,3 +88,70 @@ def test_limits(client):
         )
         assert "short" not in response.text
     assert response.status_code == 429
+
+
+def test_publication_and_private_results(client):
+    import json
+    from pathlib import Path
+
+    def post(path, body=None):
+        return client.post("/api/" + path, json=body or {})
+
+    def load():
+        return client.get("/api/dashboard").json()
+
+    alice = {"username": "alice", "password": secrets.token_hex()}
+    assert post("auth/register", alice).is_success
+    game = post("games", {"title": "Sample", "status": "global"}).json()
+    second = post("games", {"title": "Hidden"}).json()
+    assert load()["games"][0]["status"] == "pending"
+    assert (
+        post("games", {"title": "Invalid", "url": "javascript:alert(1)"}).status_code
+        == 422
+    )
+    approve = f"admin/games/{game}/approve"
+    assert post(approve).status_code == 403
+    assert post("admin/games", {"title": "Bad"}).status_code == 403
+    batch = json.loads(Path("catalog.json").read_text(encoding="utf8"))
+    assert post("admin/import", batch).status_code == 403
+    build = dict.fromkeys(
+        ["name", "cpu", "gpu", "memory", "motherboard", "resolution", "storage"], "a"
+    )
+    build["status"] = "Current"
+    result = {
+        "version": post("pcs", build).json()["version"],
+        "game": game,
+        "fps": 50,
+        "preset": "Low",
+        "source": "private",
+        "kind": "Estimate",
+    }
+    assert post("results", result).is_success
+    assert post(
+        "auth/register", {"username": "reviewer", "password": secrets.token_hex()}
+    ).is_success
+    assert not load()["games"] and not load()["pending"]
+    with db.engine.begin() as c:
+        c.execute(
+            db.users.update()
+            .where(db.users.c.username == "reviewer")
+            .values(admin=True)
+        )
+    assert len(load()["pending"]) == 2
+    assert post(approve).is_success
+    assert post(f"admin/games/{second}/decline").is_success
+    assert not load()["results"] and not load()["pending"]
+    assert post("admin/games", {"title": " sample "}).status_code == 409
+    assert post("admin/games", {"title": "New"}).is_success
+    assert post("admin/import", batch).json()["added"] == 57
+    assert post("admin/import", batch).json()["skipped"] == 57
+    assert post(
+        "auth/register", {"username": "third", "password": secrets.token_hex()}
+    ).is_success
+    assert len(load()["games"]) == 59 and not load()["results"]
+    result["version"] = post("pcs", build).json()["version"]
+    assert post("results", {**result, "game": second}).status_code == 404
+    assert post("results", result).is_success
+    assert post("auth/login", alice).is_success
+    assert len(load()["results"]) == 1
+    assert len(load()["games"]) == 60

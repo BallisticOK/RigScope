@@ -21,7 +21,11 @@ def ref(name, target):
 
 
 users = table(
-    "users", field("username", unique=True), field("password"), field("display")
+    "users",
+    field("admin", s.Boolean, server_default=s.false()),
+    field("username", unique=True),
+    field("password"),
+    field("display"),
 )
 sessions = table(
     "sessions",
@@ -37,7 +41,15 @@ versions = table(
     field("created", s.DateTime(timezone=True), server_default=s.func.now()),
 )
 games = table(
-    "games", ref("owner", "users"), field("title"), s.UniqueConstraint("owner", "title")
+    "games",
+    ref("owner", "users"),
+    field("title"),
+    field("url", server_default=""),
+    field("category", server_default=""),
+    field("status", server_default="private"),
+    s.Column("global_key", s.String),
+    s.Index("uq_games_global_key", "global_key", unique=True),
+    s.UniqueConstraint("owner", "title"),
 )
 results = table(
     "results",

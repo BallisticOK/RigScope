@@ -10,7 +10,14 @@ from argon2.exceptions import VerifyMismatchError
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, SecretStr, StringConstraints
+from pydantic import (
+    BaseModel,
+    Field,
+    HttpUrl,
+    SecretStr,
+    StringConstraints,
+    field_validator,
+)
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
@@ -182,16 +189,106 @@ def save(data: Build, c: DB, u: User, pc: int | None = None):
 
 class Game(BaseModel):
     title: Text
+    url: str = Field(default="", max_length=2048)
+    category: str = Field(default="", max_length=100)
+
+    @field_validator("url")
+    @classmethod
+    def safe_url(cls, value):
+        if not value:
+            return ""
+        url = HttpUrl(value)
+        if url.scheme != "https" or url.username or url.password:
+            raise ValueError("Use HTTPS without credentials")
+        return str(url)
+
+
+def visible_games(u):
+    return s.or_(games.c.owner == u, games.c.status == "global")
+
+
+def is_admin(c, u):
+    return bool(c.scalar(s.select(users.c.admin).where(users.c.id == u)))
+
+
+def administrator(c: DB, u: User):
+    if not is_admin(c, u):
+        raise HTTPException(403, "Administrator required")
+    return u
+
+
+Admin = Annotated[int, Depends(administrator)]
+
+
+def key(title):
+    return " ".join(title.casefold().split())
+
+
+def create_game(c, u, data, publish=False):
+    k = key(data.title)
+    if c.scalar(s.select(games.c.id).where(games.c.global_key == k)):
+        raise HTTPException(409, "Already in the global library")
+    try:
+        return c.execute(
+            games.insert().values(
+                owner=u,
+                **data.model_dump(),
+                status="global" if publish else "pending",
+                global_key=k if publish else None,
+            )
+        ).inserted_primary_key[0]
+    except s.exc.IntegrityError:
+        raise HTTPException(409, "Game already saved")
 
 
 @app.post("/api/games")
 def add_game(data: Game, c: DB, u: User):
+    return create_game(c, u, data)
+
+
+@app.post("/api/admin/games")
+def publish_game(data: Game, c: DB, u: Admin):
+    return create_game(c, u, data, True)
+
+
+@app.post("/api/admin/import")
+def import_games(
+    data: Annotated[list[Game], Field(min_length=1, max_length=200)], c: DB, u: Admin
+):
+    existing = set(
+        c.scalars(s.select(games.c.global_key).where(games.c.global_key.is_not(None)))
+    )
+    added = 0
+    for item in data:
+        k = key(item.title)
+        if k not in existing:
+            create_game(c, u, item, True)
+            existing.add(k)
+            added += 1
+    return {"added": added, "skipped": len(data) - added}
+
+
+@app.post("/api/admin/games/{gid}/{action}")
+def review(gid: int, action: Literal["approve", "decline"], c: DB, u: Admin):
+    pending = (games.c.id == gid) & (games.c.status == "pending")
+    title = c.scalar(s.select(games.c.title).where(pending))
+    if not title:
+        raise HTTPException(404, "No pending submission")
+    approve = action == "approve"
     try:
-        return c.execute(
-            games.insert().values(owner=u, title=data.title)
-        ).inserted_primary_key[0]
+        changed = c.execute(
+            games.update()
+            .where(pending)
+            .values(
+                status="global" if approve else "private",
+                global_key=key(title) if approve else None,
+            )
+        )
     except s.exc.IntegrityError:
-        raise HTTPException(409, "Game already saved")
+        raise HTTPException(409, "Already published. Keep this copy private.")
+    if not changed.rowcount:
+        raise HTTPException(409, "Already reviewed")
+    return {"ok": True}
 
 
 class Result(BaseModel):
@@ -210,7 +307,7 @@ def record(data: Result, c: DB, u: User):
         .join(pcs)
         .where(versions.c.id == data.version, pcs.c.owner == u)
     ) or not c.scalar(
-        s.select(games.c.id).where(games.c.id == data.game, games.c.owner == u)
+        s.select(games.c.id).where(games.c.id == data.game, visible_games(u))
     ):
         raise HTTPException(404)
     return c.execute(results.insert().values(**data.model_dump())).inserted_primary_key[
@@ -223,7 +320,17 @@ def dashboard(c: DB, u: User):
     def rows(query):
         return [dict(row) for row in c.execute(query).mappings()]
 
+    game_fields = s.select(
+        games.c.id, games.c.title, games.c.status, games.c.url, games.c.category
+    )
+    admin = is_admin(c, u)
     return {
+        "admin": admin,
+        "pending": rows(
+            game_fields.where(games.c.status == "pending").order_by(games.c.id)
+        )
+        if admin
+        else [],
         "display": c.scalar(s.select(users.c.display).where(users.c.id == u)),
         "versions": rows(
             versions.select()
@@ -231,11 +338,12 @@ def dashboard(c: DB, u: User):
             .where(pcs.c.owner == u)
             .order_by(versions.c.id.desc())
         ),
-        "games": rows(games.select().where(games.c.owner == u).order_by(games.c.title)),
+        "games": rows(game_fields.where(visible_games(u)).order_by(games.c.title)),
         "results": rows(
             results.select()
-            .join(games)
-            .where(games.c.owner == u)
+            .join(versions, results.c.version == versions.c.id)
+            .join(pcs, versions.c.pc == pcs.c.id)
+            .where(pcs.c.owner == u)
             .order_by(results.c.id.desc())
         ),
         "hardware": rows(hardware.select()),

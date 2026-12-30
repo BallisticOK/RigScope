@@ -1,6 +1,7 @@
 ﻿import { useState, useEffect, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  ShieldCheck,
   CodeXml,
   ArrowUpRight,
   Search,
@@ -38,10 +39,42 @@ type Snapshot = {
   spec: typeof sample;
   created: string;
 };
+type Game = {
+  id: number;
+  title: string;
+  url: string;
+  category: string;
+  status: "global" | "pending" | "private";
+};
+function GameInfo({ game: g }: { game: Game }) {
+  return (
+    <div className="gameInfo">
+      <strong>
+        {g.url ? (
+          <a href={g.url} target="_blank" rel="noopener noreferrer">
+            {g.title} <ArrowUpRight size={14} />
+          </a>
+        ) : (
+          g.title
+        )}
+      </strong>
+      <small>
+        {g.status === "global"
+          ? "Global"
+          : g.status === "pending"
+            ? "Private · awaiting review"
+            : "Private"}
+        {g.category && " · " + g.category}
+      </small>
+    </div>
+  );
+}
 type Dashboard = {
+  admin: boolean;
+  pending: Game[];
   display: string;
   versions: Snapshot[];
-  games: { id: number; title: string }[];
+  games: Game[];
   hardware: { model: string; category: string }[];
   results: {
     id: number;
@@ -78,10 +111,11 @@ const source = (
     <ArrowUpRight size={15} />
   </a>
 );
-const tabs = ["Overview", "Game library", "Build history", "Profile"];
-const icons = [Monitor, Gamepad2, History, User];
+const tabs = ["Overview", "Game library", "Build history", "Profile", "Admin"];
+const icons = [Monitor, Gamepad2, History, User, ShieldCheck];
 function App() {
   const [filter, filterBy] = useState("All");
+  const [scope, setScope] = useState("All");
   const [query, search] = useState("");
   const [data, set] = useState<Dashboard | null>(),
     [error, warn] = useState(""),
@@ -224,6 +258,13 @@ function App() {
         </section>
       </main>
     );
+  const library = data.games.filter(
+    (g) =>
+      (scope === "All" || (scope === "Global") === (g.status === "global")) &&
+      (g.title + " " + g.category)
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
   const latest = data.versions.filter(
     (v, i, a) => a.findIndex((x) => x.pc === v.pc) === i,
   );
@@ -250,7 +291,7 @@ function App() {
       <aside>
         {logo}
         <nav>
-          {tabs.map((t, i) => {
+          {tabs.slice(0, data.admin ? 5 : 4).map((t, i) => {
             const Icon = icons[i];
             return (
               <button
@@ -400,10 +441,67 @@ function App() {
                 </section>
               </>
             ))}
+          {tab === 4 && data.admin && (
+            <>
+              <section>
+                <div className="row">
+                  <h2>Global library</h2>
+                  {add("Publish game")}
+                </div>
+                <p>
+                  {data.games.filter((g) => g.status === "global").length}{" "}
+                  published games · Visible to all members
+                </p>
+              </section>
+              <section>
+                <h2>Review submissions ({data.pending.length})</h2>
+                <p>
+                  Approval shares the title, category and link. Benchmark
+                  records stay private.
+                </p>
+                {!data.pending.length && <p>No games waiting for review.</p>}
+                {data.pending.map((g) => (
+                  <div key={g.id} className="line row">
+                    <div className="gameInfo">
+                      <GameInfo game={g} />
+                      <small>{g.url}</small>
+                    </div>
+                    <div className="row">
+                      {["decline", "approve"].map((action) => (
+                        <form
+                          key={action}
+                          onSubmit={submit}
+                          data-path={"admin/games/" + g.id + "/" + action}
+                        >
+                          <button
+                            disabled={busy}
+                            className={action === "approve" ? "primary" : ""}
+                          >
+                            {action === "approve" ? "Approve" : "Keep private"}
+                          </button>
+                        </form>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </section>
+            </>
+          )}
           {tab === 1 && (
             <section>
               <div className="row">
-                {data.games.length} games{add("Add game")}
+                {library.length} games{add("Add game")}
+              </div>
+              <div className="filters">
+                {["All", "Global", "Private"].map((f) => (
+                  <button
+                    key={f}
+                    aria-pressed={scope === f}
+                    onClick={() => setScope(f)}
+                  >
+                    {f}
+                  </button>
+                ))}
               </div>
               <label className="search">
                 <Search size={17} />
@@ -414,19 +512,15 @@ function App() {
                   onChange={(e) => search(e.target.value)}
                 />
               </label>
-              {data.games
-                .filter((g) =>
-                  g.title.toLowerCase().includes(query.trim().toLowerCase()),
-                )
-                .map((g) => (
-                  <div className="line row" key={g.id}>
-                    {g.title}
-                    <small>
-                      {data.results.filter((r) => r.game === g.id).length}{" "}
-                      results
-                    </small>
-                  </div>
-                ))}
+              {!library.length && <p>No games match this view.</p>}
+              {library.map((g) => (
+                <div className="line row" key={g.id}>
+                  <GameInfo game={g} />
+                  <small>
+                    {data.results.filter((r) => r.game === g.id).length} results
+                  </small>
+                </div>
+              ))}
             </section>
           )}
           {tab === 2 && (
@@ -489,26 +583,48 @@ function App() {
           </div>
           <form
             data-path={
-              modal === "Add game"
-                ? "games"
-                : modal === "Log result"
-                  ? "results"
-                  : modal === "Upgrade PC"
-                    ? "pcs?pc=" + current!.pc
-                    : "pcs"
+              modal === "Publish game"
+                ? "admin/games"
+                : modal === "Add game"
+                  ? "games"
+                  : modal === "Log result"
+                    ? "results"
+                    : modal === "Upgrade PC"
+                      ? "pcs?pc=" + current!.pc
+                      : "pcs"
             }
             onSubmit={submit}
           >
-            {modal === "Add game" ? (
-              <label>
-                Game title
-                <input list="titles" required name="title" />
-                <datalist id="titles">
-                  {suggestions.map((t) => (
-                    <option key={t}>{t}</option>
-                  ))}
-                </datalist>
-              </label>
+            {modal === "Add game" || modal === "Publish game" ? (
+              <>
+                <p>
+                  {modal === "Publish game"
+                    ? "Publish immediately for all members."
+                    : "Only you can use this game until an admin approves it. Its title, category and link go to the admin for review."}
+                </p>
+                <label>
+                  Game title
+                  <input list="titles" required name="title" />
+                  <datalist id="titles">
+                    {suggestions.map((t) => (
+                      <option key={t}>{t}</option>
+                    ))}
+                  </datalist>
+                </label>
+                <label>
+                  Category (optional)
+                  <input name="category" maxLength={100} />
+                </label>
+                <label>
+                  Official or store link (optional)
+                  <input
+                    type="url"
+                    name="url"
+                    placeholder="https://"
+                    maxLength={2048}
+                  />
+                </label>
+              </>
             ) : modal === "Log result" ? (
               <>
                 <label>
@@ -589,7 +705,7 @@ function App() {
               </>
             )}
             {message}
-            {send("Save")}
+            {send(modal === "Publish game" ? "Publish for everyone" : "Save")}
           </form>
         </dialog>
       )}

@@ -439,3 +439,22 @@ dialog::backdrop {
     font-size: 18px;
   }
 }
+.gameInfo {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.gameInfo small {
+  display: block;
+  margin-top: 5px;
+}
+.gameInfo a {
+  color: inherit;
+  text-decoration: none;
+}
+.gameInfo a:hover {
+  text-decoration: underline;
+}
+nav {
+  flex-wrap: wrap;
+}
