@@ -1,0 +1,24 @@
+import { test, expect } from "@playwright/test";
+import { randomUUID } from "node:crypto";
+test("save and reopen build", async ({ page }) => {
+  await page.goto("http://127.0.0.1:8764");
+  await page.getByText("Create account").click();
+  await page.getByLabel("Username").fill(randomUUID().slice(0, 16));
+  await page.getByLabel("Password").fill(randomUUID());
+  await page.getByRole("button", { name: "Create account" }).click();
+  await page.getByText("Add PC").first().click();
+  await page.getByText("Use Main Gaming PC preset").click();
+  await page.getByText("Save", { exact: true }).click();
+  await expect(page.getByText("Intel Core i7-6700")).toBeVisible();
+  await page.getByText("Add game").click();
+  await page.getByLabel("Game title").fill("Rust");
+  await page.getByText("Save", { exact: true }).click();
+  await page.getByText("Log result").click();
+  await page.getByLabel("Average FPS").fill("42");
+  await page.getByLabel("Graphics preset").fill("High");
+  await page.getByLabel("Source or test method").fill("test only");
+  await page.getByText("Save", { exact: true }).click();
+  await expect(page.getByText("42 FPS")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/Estimate · High/)).toBeVisible();
+});

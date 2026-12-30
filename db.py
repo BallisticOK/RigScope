@@ -1,0 +1,52 @@
+import os
+
+import sqlalchemy as s
+
+engine = s.create_engine(
+    os.getenv("DATABASE_URL", "sqlite:///rigscope.db"), pool_pre_ping=True
+)
+metadata = s.MetaData()
+
+
+def table(name, *fields):
+    return s.Table(name, metadata, s.Column("id", s.Integer, primary_key=True), *fields)
+
+
+def field(name, t=s.String, **kw):
+    return s.Column(name, t, nullable=False, **kw)
+
+
+def ref(name, target):
+    return field(name, s.ForeignKey(target + ".id"), index=True)
+
+
+users = table(
+    "users", field("username", unique=True), field("password"), field("display")
+)
+sessions = table(
+    "sessions",
+    ref("owner", "users"),
+    field("digest", unique=True),
+    field("expires", s.BigInteger),
+)
+pcs = table("pcs", ref("owner", "users"))
+versions = table(
+    "versions",
+    ref("pc", "pcs"),
+    field("spec", s.JSON),
+    field("created", s.DateTime(timezone=True), server_default=s.func.now()),
+)
+games = table(
+    "games", ref("owner", "users"), field("title"), s.UniqueConstraint("owner", "title")
+)
+results = table(
+    "results",
+    ref("version", "versions"),
+    ref("game", "games"),
+    field("fps", s.Float),
+    field("preset"),
+    field("source"),
+    field("kind"),
+    field("created", s.DateTime(timezone=True), server_default=s.func.now()),
+)
+hardware = table("hardware", field("category"), field("model", unique=True))
