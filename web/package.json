@@ -9,7 +9,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  ",
   "type": "module",
   "dependencies": {
     "lucide-react": "^1.97.0",
