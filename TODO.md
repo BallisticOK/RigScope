@@ -12,7 +12,8 @@ A checked box describes a working feature. Open boxes include unfinished portion
 - [x] Add personal games, search by title or category and filter by visibility.
 - [x] Let admins publish games directly, approve submissions or keep them private. Never publish the submitter's results.
 - [x] Import 57 titles with HTTPS links in six categories. Skip repeat imports.
-- [ ] Add password changes, recovery, MFA, session inventory, role management, sharing permissions and audit history.
+- [x] Change passwords, reset with a saved single-use code, list active sessions and revoke individual sessions.
+- [ ] Add MFA, role management, sharing permissions and audit history.
 - [ ] Complete onboarding, profile preferences and account deletion with explicit confirmation.
 - [ ] Structure CPU, GPU, VRAM, RAM modules, drives, motherboard, OS, display, cooling, power and clock settings. Preserve historical snapshots.
 - [ ] Replace the three-model starter set with searchable hardware specifications, aliases and deduplication. Add hardware administration.
@@ -77,7 +78,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [1. Main concept](#1-main-concept) | 16 | 4 |
 | [2. Technology stack](#2-technology-stack) | 8 | 12 |
 | [3. Design and appearance](#3-design-and-appearance) | 11 | 5 |
-| [4. User accounts and permissions](#4-user-accounts-and-permissions) | 10 | 6 |
+| [4. User accounts and permissions](#4-user-accounts-and-permissions) | 8 | 8 |
 | [5. Hardware and PC management](#5-hardware-and-pc-management) | 39 | 11 |
 | [6. Hardware database](#6-hardware-database) | 20 | 0 |
 | [7. Game database and universal game URL importer](#7-game-database-and-universal-game-url-importer) | 29 | 0 |
@@ -97,7 +98,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [21. Initial hardware and game data](#21-initial-hardware-and-game-data) | 3 | 35 |
 | [22. Testing and quality assurance](#22-testing-and-quality-assurance) | 9 | 6 |
 | [23. Development workflow and deliverables](#23-development-workflow-and-deliverables) | 22 | 2 |
-| [24. Advanced security, privacy and protection requirements](#24-advanced-security-privacy-and-protection-requirements) | 60 | 13 |
+| [24. Advanced security, privacy and protection requirements](#24-advanced-security-privacy-and-protection-requirements) | 58 | 15 |
 | [25. Data integrity, provenance and benchmark trust](#25-data-integrity-provenance-and-benchmark-trust) | 42 | 0 |
 | [26. Windows RigScope Agent](#26-windows-rigscope-agent) | 53 | 0 |
 | [27. Optional real benchmark collection](#27-optional-real-benchmark-collection) | 24 | 0 |
@@ -225,7 +226,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 
 ## 4. User accounts and permissions
 
-Basic sign-in, display names and session revocation work. Recovery, sharing and full account controls are open.
+Profile includes password changes, offline recovery codes and session management. Sharing, MFA and full account preferences remain open.
 
 - [ ] Implement a complete authentication system. <!-- plan:114 -->
 
@@ -234,8 +235,8 @@ Basic sign-in, display names and session revocation work. Recovery, sharing and 
 - [x] Registration. <!-- plan:117 -->
 - [x] Login/logout. <!-- plan:118 -->
 - [x] Secure password hashing. <!-- plan:119 -->
-- [ ] Password reset. <!-- plan:120 -->
-- [ ] Add an active session inventory and per-session revocation alongside current and all-device logout. <!-- plan:121 -->
+- [x] Password reset with a previously saved single-use recovery code. <!-- plan:120 -->
+- [x] Add an active session inventory and per-session revocation alongside current and all-device logout. <!-- plan:121 -->
 - [ ] Complete user profiles beyond editable display names. <!-- plan:122 -->
 - [ ] Avatar uploads. <!-- plan:123 -->
 - [ ] Account settings. <!-- plan:124 -->
@@ -1016,13 +1017,13 @@ These checks apply to current features and must be repeated for new endpoints. C
 - [x] Throttle login attempts per observed client address. <!-- plan:936 -->
 - [ ] Account lockout or progressive delays after repeated failed attempts. <!-- plan:937 -->
 - [ ] Password strength checks. <!-- plan:938 -->
-- [ ] Secure password reset tokens. <!-- plan:939 -->
+- [x] Store only digests of 90-day single-use password recovery tokens. <!-- plan:939 -->
 - [x] Revoke current or all sessions. <!-- plan:940 -->
 - [x] Logout from all devices. <!-- plan:941 -->
 - [ ] Optional two-factor authentication using TOTP. <!-- plan:942 -->
 - [ ] Recovery codes for two-factor authentication. <!-- plan:943 -->
 - [x] Secure cookie configuration. <!-- plan:944 -->
-- [ ] Protection against session fixation. <!-- plan:945 -->
+- [x] Protection against session fixation. <!-- plan:945 -->
 - [ ] Protection against brute-force attacks. <!-- plan:946 -->
 - [ ] Never store plaintext passwords, authentication tokens, or recovery codes. <!-- plan:948 -->
 - [ ] Never expose secrets in API responses, application logs, frontend code, or error messages. <!-- plan:950 -->
@@ -1956,7 +1957,7 @@ This is the phase-level completion review. The detailed work appears in the prec
 **Phase 1 — Core platform** <!-- plan:1910 -->
 
 - [ ] Finish the web application beyond the current dashboard. <!-- plan:1911 -->
-- [ ] Complete authentication including recovery and optional second factors. <!-- plan:1912 -->
+- [ ] Complete authentication with optional second factors and remaining login protections. <!-- plan:1912 -->
 - [ ] Complete profiles beyond display name editing. <!-- plan:1913 -->
 - [ ] Expand the starter hardware database to the specifications in §6. <!-- plan:1914 -->
 - [ ] Complete PC management and sharing across §§4–5. <!-- plan:1915 -->

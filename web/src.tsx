@@ -71,6 +71,8 @@ function GameInfo({ game: g }: { game: Game }) {
   );
 }
 type Dashboard = {
+  sessions: { id: number; device: string; expires: number; current: boolean }[];
+  recoveryUntil: number | null;
   admin: boolean;
   pending: Game[];
   display: string;
@@ -114,7 +116,184 @@ const source = (
 );
 const tabs = ["Overview", "Game library", "Build history", "Profile", "Admin"];
 const icons = [Monitor, Gamepad2, History, User, ShieldCheck];
+function NewPassword() {
+  return (
+    <>
+      <label>
+        New password
+        <input
+          required
+          name="password"
+          type="password"
+          autoComplete="new-password"
+          minLength={12}
+          maxLength={128}
+          placeholder="At least 12 characters"
+        />
+      </label>
+      <label>
+        Confirm new password
+        <input
+          required
+          name="confirm"
+          type="password"
+          autoComplete="new-password"
+          minLength={12}
+          maxLength={128}
+        />
+      </label>
+    </>
+  );
+}
+function AccountSecurity({
+  data,
+  request,
+  reload,
+}: {
+  data: Dashboard;
+  request: (path: string, body: object) => Promise<{ code?: string }>;
+  reload: () => Promise<void>;
+}) {
+  const [code, reveal] = useState("");
+  const [notice, tell] = useState("");
+  const [saving, save] = useState(false);
+  const active = data.recoveryUntil && data.recoveryUntil > Date.now() / 1000;
+  const current = (
+    <label>
+      Current password
+      <input
+        type="password"
+        required
+        name="current"
+        autoComplete="current-password"
+        maxLength={128}
+      />
+    </label>
+  );
+  async function update(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const path = form.dataset.path!;
+    const body = Object.fromEntries(new FormData(form));
+    if (body.password !== body.confirm) {
+      tell("New passwords must match.");
+      return;
+    }
+    delete body.confirm;
+    save(true);
+    tell("");
+    try {
+      const reply = await request(path, body);
+      form.reset();
+      if (path.startsWith("account/")) reveal(reply.code ?? "");
+      tell(
+        reply.code
+          ? "Recovery code generated. Save it below."
+          : path === "account/password"
+            ? "Password changed. Other sessions and recovery codes have been revoked."
+            : "Session signed out.",
+      );
+      await reload();
+    } catch (e) {
+      tell((e as Error).message);
+    } finally {
+      save(false);
+    }
+  }
+  return (
+    <div className="security">
+      {notice && (
+        <p className="securityNotice" role="status">
+          {notice}
+        </p>
+      )}
+      <section>
+        <h2>Change password</h2>
+        <p>
+          Changing your password signs out other sessions and invalidates your
+          recovery code.
+        </p>
+        <form data-path="account/password" onSubmit={update}>
+          {current}
+          <NewPassword />
+          <button className="primary" disabled={saving}>
+            Change password
+          </button>
+        </form>
+      </section>
+      <section>
+        <h2>Account recovery</h2>
+        <p>
+          Save a single-use code offline to reset a forgotten password. It
+          expires in 90 days. Generating another code replaces the old one.
+        </p>
+        {active && (
+          <small>
+            Code expires{" "}
+            {new Date(data.recoveryUntil! * 1000).toLocaleDateString()}
+          </small>
+        )}
+        {code ? (
+          <div className="recovery">
+            <p>
+              Save this code now. It will disappear when you leave this page.
+            </p>
+            <code>{code}</code>
+            <button
+              onClick={() => {
+                reveal("");
+                tell("");
+              }}
+            >
+              I saved my code
+            </button>
+          </div>
+        ) : (
+          <form data-path="account/recovery" onSubmit={update}>
+            {current}
+            <button disabled={saving}>
+              {active ? "Replace recovery code" : "Generate recovery code"}
+            </button>
+          </form>
+        )}
+      </section>
+      <section>
+        <h2>Active sessions</h2>
+        <p>
+          Times are shown in your local time zone. Browser labels are
+          approximate.
+        </p>
+        {data.sessions.map((s) => (
+          <div className="row line" key={s.id}>
+            <div>
+              <strong>
+                {s.device} {s.current ? "· This session" : ""}
+              </strong>
+              <p>
+                Signed in{" "}
+                {new Date((s.expires - 86400) * 1000).toLocaleString()}
+              </p>
+              <small>
+                Expires {new Date(s.expires * 1000).toLocaleString()}
+              </small>
+            </div>
+            {!s.current && (
+              <form
+                data-path={"sessions/" + s.id + "/revoke"}
+                onSubmit={update}
+              >
+                <button disabled={saving}>Revoke session</button>
+              </form>
+            )}
+          </div>
+        ))}
+      </section>
+    </div>
+  );
+}
 function App() {
+  const [reset, recover] = useState(false);
+
   const [filter, filterBy] = useState("All");
   const [scope, setScope] = useState("All");
   const [query, search] = useState("");
@@ -160,6 +339,13 @@ function App() {
     const form = e.currentTarget;
     const path = form.dataset.path!;
     const values = Object.fromEntries(new FormData(form));
+    if (reset && path === "account/reset") {
+      if (values.password !== values.confirm) {
+        warn("New passwords must match.");
+        return;
+      }
+      delete values.confirm;
+    }
     wait(true);
     warn("");
     try {
@@ -167,6 +353,7 @@ function App() {
         path,
         path === "results" ? { ...values, version: current?.id } : values,
       );
+      recover(false);
       if (response?.version) {
         choose(response.version);
         go(0);
@@ -218,9 +405,22 @@ function App() {
         </div>
         <section>
           <small>RIGSCOPE / ACCOUNT</small>
-          <h1>{register ? "Create account" : "Welcome back"}</h1>
+          <h1>
+            {reset
+              ? "Reset password"
+              : register
+                ? "Create account"
+                : "Welcome back"}
+          </h1>
           <form
-            data-path={register ? "auth/register" : "auth/login"}
+            key={reset ? "reset" : register ? "register" : "login"}
+            data-path={
+              reset
+                ? "account/reset"
+                : register
+                  ? "auth/register"
+                  : "auth/login"
+            }
             onSubmit={submit}
           >
             <label>
@@ -232,29 +432,62 @@ function App() {
                 autoComplete="username"
               />
             </label>
-            <label>
-              Password
-              <input
-                required
-                type="password"
-                name="password"
-                minLength={12}
-                maxLength={128}
-                placeholder="At least 12 characters"
-                autoComplete={register ? "new-password" : "current-password"}
-              />
-            </label>
+            {reset ? (
+              <>
+                <label>
+                  Recovery code
+                  <input
+                    name="code"
+                    autoComplete="off"
+                    type="password"
+                    required
+                    maxLength={128}
+                  />
+                </label>
+                <NewPassword />
+              </>
+            ) : (
+              <label>
+                Password
+                <input
+                  required
+                  type="password"
+                  name="password"
+                  minLength={12}
+                  maxLength={128}
+                  placeholder="At least 12 characters"
+                  autoComplete={register ? "new-password" : "current-password"}
+                />
+              </label>
+            )}
             {message}
-            {send(register ? "Create account" : "Sign in")}
+            {send(
+              reset
+                ? "Reset password"
+                : register
+                  ? "Create account"
+                  : "Sign in",
+            )}
           </form>
           <button
             onClick={() => {
-              signup(!register);
+              signup(reset ? false : !register);
+              recover(false);
               warn("");
             }}
           >
-            {register ? "Back to sign in" : "Create account"}
+            {register || reset ? "Back to sign in" : "Create account"}
           </button>
+          {!register && !reset && (
+            <button
+              onClick={() => {
+                recover(true);
+                warn("");
+              }}
+            >
+              Use recovery code
+            </button>
+          )}
           {source}
         </section>
       </main>
@@ -551,20 +784,33 @@ function App() {
             </section>
           )}
           {tab === 3 && (
-            <section>
-              <form data-path="profile" onSubmit={submit}>
-                <label>
-                  Display name
-                  <input name="display" defaultValue={data.display} required />
-                </label>
-                {send("Save profile")}
-              </form>
-              {["logout", "logout?everywhere=true"].map((path, i) => (
-                <form key={path} data-path={path} onSubmit={submit}>
-                  <button>{i ? "Sign out everywhere" : "Sign out"}</button>
+            <>
+              <section>
+                <form data-path="profile" onSubmit={submit}>
+                  <label>
+                    Display name
+                    <input
+                      name="display"
+                      defaultValue={data.display}
+                      required
+                    />
+                  </label>
+                  {send("Save profile")}
                 </form>
-              ))}
-            </section>
+              </section>
+              <AccountSecurity
+                data={data}
+                request={request}
+                reload={async () => set(await request("dashboard"))}
+              />
+              <section>
+                {["logout", "logout?everywhere=true"].map((path, i) => (
+                  <form key={path} data-path={path} onSubmit={submit}>
+                    <button>{i ? "Sign out everywhere" : "Sign out"}</button>
+                  </form>
+                ))}
+              </section>
+            </>
           )}
         </article>
       </main>

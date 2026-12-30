@@ -26,12 +26,15 @@ users = table(
     field("username", unique=True),
     field("password"),
     field("display"),
+    s.Column("recovery_digest", s.String),
+    s.Column("recovery_until", s.BigInteger),
 )
 sessions = table(
     "sessions",
     ref("owner", "users"),
     field("digest", unique=True),
     field("expires", s.BigInteger),
+    field("device", server_default="Browser"),
 )
 pcs = table("pcs", ref("owner", "users"))
 versions = table(

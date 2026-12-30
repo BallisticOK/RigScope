@@ -493,3 +493,26 @@ nav {
     justify-content: center;
   }
 }
+.securityNotice {
+  position: sticky;
+  top: 12px;
+  padding: 12px 16px;
+  background: #183434;
+  color: var(--mint);
+  border-radius: 8px;
+  z-index: 2;
+}
+.recovery code {
+  display: block;
+  overflow-wrap: anywhere;
+  user-select: all;
+  color: var(--mint);
+  font-size: 17px;
+  margin: 15px 0;
+}
+.security .line p {
+  margin: 4px 0;
+}
+.security form {
+  max-width: 540px;
+}

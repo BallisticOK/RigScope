@@ -30,6 +30,14 @@ npm.cmd test
 
 Playwright starts an isolated server on port 8764 with a unique ignored SQLite file. The API and compiled React assets share a single origin. Sessions expire after 24 hours. Passwords use Argon2id. Session tokens are hashed in the database. Authentication throttling is per process and client address. New accounts have member privileges.
 
+## Passwords and sessions
+
+Open **Profile** to change your password and inspect active sessions. Revoke an individual session to sign out another browser. Browser labels are approximate. Sessions created before the update have a generic label.
+
+While signed in, enter your current password under **Account recovery** and choose **Generate recovery code**. Store the code in a password manager. It is shown once and expires after 90 days. Generating a new code replaces the previous one. The database stores only the digest.
+
+If you forget your password, choose **Use recovery code** on the sign-in page and enter your username, saved code and new password. Recovery requires a code generated in advance. Email recovery is unavailable. Changing or resetting a password invalidates the recovery code and all old sessions. The requesting browser receives a fresh session. Generate a new code afterwards.
+
 ## Compose and Dockge staging
 
 Copy sources including both lockfiles into the stack directory. Use compose.yaml and set POSTGRES_PASSWORD in Dockge's .env to a fresh 32-byte random hex string. The app uses DATABASE_URL assembled by Compose. The data volume persists PostgreSQL. Build and start with Dockge or docker compose up -d --build. Check /api/health on loopback port 18765.

@@ -59,3 +59,41 @@ test("save and reopen build", async ({ page }) => {
 
   await expect(page.getByText(/Estimate · High/)).toBeVisible();
 });
+
+test("change password and recover with a saved code", async ({ page }) => {
+  const name = randomUUID().slice(0, 16);
+  const first = randomUUID();
+  const second = randomUUID();
+  const third = randomUUID();
+  const click = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  const fill = (name: string, value: string) =>
+    page.getByLabel(name, { exact: true }).fill(value);
+  await page.goto("http://127.0.0.1:8764");
+  await click("Create account");
+  await fill("Username", name);
+  await fill("Password", first);
+  await click("Create account");
+  await click("Profile");
+  await expect(page.getByText(/This session/)).toBeVisible();
+  await page.locator("input[name=current]").first().fill(first);
+  await fill("New password", second);
+  await fill("Confirm new password", second);
+  await click("Change password");
+  await expect(page.getByRole("status")).toContainText("Password changed");
+  await page.locator("input[name=current]").last().fill(second);
+  await click("Generate recovery code");
+  const code = await page.locator(".recovery code").innerText();
+  await click("I saved my code");
+  await click("Sign out");
+  await click("Use recovery code");
+  await fill("Username", name);
+  await fill("Recovery code", code);
+  await fill("New password", third);
+  await fill("Confirm new password", third);
+  await click("Reset password");
+  await click("Profile");
+  await expect(
+    page.getByRole("button", { name: "Generate recovery code" }),
+  ).toBeVisible();
+});

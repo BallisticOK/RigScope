@@ -235,3 +235,80 @@ def test_estimate_queue(client, monkeypatch):
     assert client.get(path).status_code == 404
     assert post("estimates", version=version).status_code == 404
     assert post("estimates", version=other, game=game).status_code == 404
+
+
+def test_account_controls(client):
+    def post(path, **body):
+        return client.post("/api/" + path, json=body)
+
+    def login(password):
+        return post("auth/login", username="owner", password=password)
+
+    def token():
+        return client.cookies.get(main.cookie)
+
+    def use(value):
+        client.cookies.clear()
+        client.cookies.set(main.cookie, value, domain="testserver.local", path="/")
+
+    def dashboard():
+        return client.get("/api/dashboard")
+
+    first, second, third = (secrets.token_urlsafe(24) for _ in range(3))
+    assert post("auth/register", username="owner", password=first).is_success
+    original = token()
+    sid = dashboard().json()["sessions"][0]["id"]
+    assert post(f"sessions/{sid}/revoke").status_code == 404
+    client.cookies.clear()
+    assert post("auth/register", username="bob", password=first).is_success
+    assert post(f"sessions/{sid}/revoke").status_code == 404
+    assert login(first).is_success
+    current = token()
+    items = dashboard().json()["sessions"]
+    assert len(items) == 2 and sum(i["current"] for i in items) == 1
+    assert all(set(i) == {"id", "device", "expires", "current"} for i in items)
+    assert post(f"sessions/{sid}/revoke").is_success
+    use(original)
+    assert dashboard().status_code == 401
+    use(current)
+    assert post("account/password", current=third, password=second).status_code == 403
+    assert post("account/password", current=first, password=first).status_code == 422
+    assert post("account/recovery", current=third).status_code == 403
+    old_code = post("account/recovery", current=first).json()["code"]
+    assert old_code not in dashboard().text
+    client.cookies.clear()
+    assert login(first).is_success
+    other = token()
+    assert post("account/password", current=first, password=second).is_success
+    assert token() != other
+    assert len(dashboard().json()["sessions"]) == 1
+    assert not dashboard().json()["recoveryUntil"]
+    for stale in (current, other):
+        use(stale)
+        assert dashboard().status_code == 401
+    client.cookies.clear()
+    assert login(first).status_code == 401
+    assert login(second).is_success
+
+    def reset(code, password):
+        return post("account/reset", code=code, username="owner", password=password)
+
+    assert reset(old_code, third).status_code == 403
+    new_code = post("account/recovery", current=second).json()["code"]
+    with db.engine.begin() as c:
+        assert c.scalar(
+            s.select(db.users.c.recovery_digest).where(db.users.c.username == "owner")
+        ) == main.digest(new_code)
+    stale = token()
+    client.cookies.clear()
+    assert reset(new_code, third).is_success
+    assert dashboard().is_success
+    assert reset(new_code, first).status_code == 403
+    use(stale)
+    assert dashboard().status_code == 401
+    client.cookies.clear()
+    assert login(third).is_success
+    expired = post("account/recovery", current=third).json()["code"]
+    with db.engine.begin() as c:
+        c.execute(db.users.update().values(recovery_until=1))
+    assert reset(expired, first).status_code == 403

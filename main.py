@@ -132,12 +132,31 @@ def authenticate(
         except s.exc.IntegrityError:
             raise HTTPException(409, "Username unavailable")
     else:
-        account = c.execute(users.select().where(users.c.username == name)).first()
+        account = c.execute(
+            users.select().where(users.c.username == name).with_for_update()
+        ).first()
         try:
             hasher.verify(account.password if account else dummy, password)
         except VerifyMismatchError:
             raise HTTPException(401, "Invalid credentials")
         uid = account.id
+    return issue_session(request, response, c, uid)
+
+
+def browser_label(request):
+    agent = request.headers.get("user-agent", "")
+    for marker, name in [
+        ("Edg/", "Edge"),
+        ("Firefox/", "Firefox"),
+        ("Chrome/", "Chrome"),
+        ("Safari/", "Safari"),
+    ]:
+        if marker in agent:
+            return name
+    return "Browser"
+
+
+def issue_session(request, response, c, uid):
     token = secrets.token_urlsafe(32)
     c.execute(
         sessions.delete().where(
@@ -147,7 +166,10 @@ def authenticate(
     )
     c.execute(
         sessions.insert().values(
-            owner=uid, digest=digest(token), expires=int(time.time()) + 86400
+            owner=uid,
+            device=browser_label(request),
+            digest=digest(token),
+            expires=int(time.time()) + 86400,
         )
     )
     response.set_cookie(
@@ -165,6 +187,107 @@ def logout(
         q = q.where(sessions.c.digest == digest(request.cookies.get(cookie, "")))
     c.execute(q)
     response.delete_cookie(cookie, secure=secure, httponly=True)
+
+
+class CurrentPassword(BaseModel):
+    current: SecretStr = Field(min_length=12, max_length=128)
+
+
+class PasswordChange(CurrentPassword):
+    password: SecretStr = Field(min_length=12, max_length=128)
+
+
+class Recovery(Credentials):
+    code: SecretStr = Field(min_length=1, max_length=128)
+
+
+def verify_current(c, uid, data, request):
+    row = c.execute(users.select().where(users.c.id == uid).with_for_update()).one()
+    if identity(request, c) != uid:
+        raise HTTPException(401, "Sign in again")
+    try:
+        hasher.verify(row.password, data.current.get_secret_value())
+    except VerifyMismatchError:
+        raise HTTPException(403, "Current password is incorrect")
+    return row
+
+
+@app.post("/api/account/recovery")
+@limit.limit("5/minute")
+def make_code(request: Request, c: DB, u: User, data: CurrentPassword):
+    verify_current(c, u, data, request)
+    token = secrets.token_urlsafe(32)
+    c.execute(
+        users.update()
+        .where(users.c.id == u)
+        .values(
+            recovery_digest=digest(token), recovery_until=int(time.time()) + 90 * 86400
+        )
+    )
+    return {"code": token}
+
+
+def replace_password(request, response, c, account, password):
+    new = password.get_secret_value()
+    try:
+        hasher.verify(account.password, new)
+    except VerifyMismatchError:
+        pass
+    else:
+        raise HTTPException(422, "Choose a different password")
+    updated = c.execute(
+        users.update()
+        .where(
+            users.c.id == account.id,
+            users.c.password == account.password,
+            users.c.recovery_digest == account.recovery_digest,
+        )
+        .values(password=hasher.hash(new), recovery_digest=None, recovery_until=None)
+    )
+    if updated.rowcount != 1:
+        raise HTTPException(409, "Account changed. Try again.")
+    c.execute(sessions.delete().where(sessions.c.owner == account.id))
+    return issue_session(request, response, c, account.id)
+
+
+@app.post("/api/account/password")
+@limit.limit("5/minute")
+def change_password(
+    request: Request, response: Response, c: DB, u: User, data: PasswordChange
+):
+    account = verify_current(c, u, data, request)
+    return replace_password(request, response, c, account, data.password)
+
+
+@app.post("/api/account/reset")
+@limit.limit("5/minute")
+def reset_password(request: Request, response: Response, c: DB, data: Recovery):
+    account = c.execute(
+        users.select()
+        .where(
+            users.c.username == data.username.lower(),
+            users.c.recovery_digest == digest(data.code.get_secret_value().strip()),
+            users.c.recovery_until > time.time(),
+        )
+        .with_for_update()
+    ).first()
+    if not account:
+        raise HTTPException(403, "Invalid or expired recovery code")
+    return replace_password(request, response, c, account, data.password)
+
+
+@app.post("/api/sessions/{sid}/revoke")
+def revoke_session(sid: int, c: DB, u: User, request: Request):
+    result = c.execute(
+        sessions.delete().where(
+            sessions.c.owner == u,
+            sessions.c.id == sid,
+            sessions.c.digest != digest(request.cookies.get(cookie, "")),
+        )
+    )
+    if not result.rowcount:
+        raise HTTPException(404, "Other session unavailable")
+    return {"ok": True}
 
 
 class Profile(BaseModel):
@@ -329,7 +452,7 @@ def record(data: Result, c: DB, u: User):
 
 
 @app.get("/api/dashboard")
-def dashboard(c: DB, u: User):
+def dashboard(c: DB, u: User, request: Request):
     def rows(query):
         return [dict(row) for row in c.execute(query).mappings()]
 
@@ -339,6 +462,21 @@ def dashboard(c: DB, u: User):
     admin = is_admin(c, u)
     return {
         "admin": admin,
+        "recoveryUntil": c.scalar(
+            s.select(users.c.recovery_until).where(users.c.id == u)
+        ),
+        "sessions": rows(
+            s.select(
+                sessions.c.id,
+                sessions.c.device,
+                sessions.c.expires,
+                (sessions.c.digest == digest(request.cookies.get(cookie, ""))).label(
+                    "current"
+                ),
+            )
+            .where(sessions.c.owner == u, sessions.c.expires > time.time())
+            .order_by(sessions.c.expires.desc())
+        ),
         "pending": rows(
             game_fields.where(games.c.status == "pending").order_by(games.c.id)
         )
