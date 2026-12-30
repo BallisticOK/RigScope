@@ -22,6 +22,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
+import factors
 import predictions
 from db import (
     engine,
@@ -57,7 +58,7 @@ async def headers(request: Request, call_next):
     response = await call_next(request)
     response.headers["Cache-Control"] = "no-store"
     response.headers["Content-Security-Policy"] = (
-        "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+        "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
     )
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
@@ -104,7 +105,11 @@ def identity(request: Request, c: DB):
 User = Annotated[int, Depends(identity)]
 
 
-class Credentials(BaseModel):
+class FactorInput(BaseModel):
+    factor: SecretStr = Field(default=SecretStr(""), max_length=80)
+
+
+class Credentials(FactorInput):
     username: str = Field(pattern=r"^[a-zA-Z0-9_-]{3,32}$")
     password: SecretStr = Field(min_length=12, max_length=128)
 
@@ -139,6 +144,7 @@ def authenticate(
             hasher.verify(account.password if account else dummy, password)
         except VerifyMismatchError:
             raise HTTPException(401, "Invalid credentials")
+        factors.check(c, account, data.factor)
         uid = account.id
     return issue_session(request, response, c, uid)
 
@@ -189,7 +195,7 @@ def logout(
     response.delete_cookie(cookie, secure=secure, httponly=True)
 
 
-class CurrentPassword(BaseModel):
+class CurrentPassword(FactorInput):
     current: SecretStr = Field(min_length=12, max_length=128)
 
 
@@ -212,10 +218,61 @@ def verify_current(c, uid, data, request):
     return row
 
 
+class ConfirmFactor(FactorInput):
+    ticket: SecretStr = Field(min_length=1, max_length=1024)
+
+
+def rotate_sessions(request, response, c, u):
+    c.execute(sessions.delete().where(sessions.c.owner == u))
+    issue_session(request, response, c, u)
+
+
+@app.post("/api/account/mfa/start")
+@limit.limit("5/minute")
+def start_mfa(request: Request, c: DB, u: User, data: CurrentPassword):
+    account = verify_current(c, u, data, request)
+    return factors.setup(account, digest(request.cookies[cookie]))
+
+
+@app.post("/api/account/mfa/confirm")
+@limit.limit("5/minute")
+def confirm_mfa(
+    request: Request, response: Response, c: DB, u: User, data: ConfirmFactor
+):
+    account = c.execute(users.select().where(users.c.id == u).with_for_update()).one()
+    identity(request, c)
+    codes = factors.confirm(
+        c,
+        account,
+        digest(request.cookies[cookie]),
+        data.ticket.get_secret_value(),
+        data.factor.get_secret_value().strip(),
+    )
+    rotate_sessions(request, response, c, u)
+    return codes
+
+
+@app.post("/api/account/mfa/{operation}")
+@limit.limit("5/minute")
+def manage_mfa(
+    request: Request,
+    response: Response,
+    c: DB,
+    u: User,
+    data: CurrentPassword,
+    operation: Literal["replace", "disable"],
+):
+    account = verify_current(c, u, data, request)
+    result = factors.check(c, account, data.factor, operation)
+    rotate_sessions(request, response, c, u)
+    return result or {"ok": True}
+
+
 @app.post("/api/account/recovery")
 @limit.limit("5/minute")
 def make_code(request: Request, c: DB, u: User, data: CurrentPassword):
-    verify_current(c, u, data, request)
+    account = verify_current(c, u, data, request)
+    factors.check(c, account, data.factor)
     token = secrets.token_urlsafe(32)
     c.execute(
         users.update()
@@ -256,6 +313,7 @@ def change_password(
     request: Request, response: Response, c: DB, u: User, data: PasswordChange
 ):
     account = verify_current(c, u, data, request)
+    factors.check(c, account, data.factor)
     return replace_password(request, response, c, account, data.password)
 
 
@@ -273,6 +331,7 @@ def reset_password(request: Request, response: Response, c: DB, data: Recovery):
     ).first()
     if not account:
         raise HTTPException(403, "Invalid or expired recovery code")
+    factors.check(c, account, data.factor)
     return replace_password(request, response, c, account, data.password)
 
 
@@ -462,6 +521,8 @@ def dashboard(c: DB, u: User, request: Request):
     admin = is_admin(c, u)
     return {
         "admin": admin,
+        "mfa": c.scalar(s.select(users.c.mfa.is_not(None)).where(users.c.id == u)),
+        "mfaAvailable": bool(os.getenv("MFA_KEY")),
         "recoveryUntil": c.scalar(
             s.select(users.c.recovery_until).where(users.c.id == u)
         ),

@@ -13,7 +13,8 @@ A checked box describes a working feature. Open boxes include unfinished portion
 - [x] Let admins publish games directly, approve submissions or keep them private. Never publish the submitter's results.
 - [x] Import 57 titles with HTTPS links in six categories. Skip repeat imports.
 - [x] Change passwords, reset with a saved single-use code, list active sessions and revoke individual sessions.
-- [ ] Add MFA, role management, sharing permissions and audit history.
+- [x] Enroll a time-based authenticator, verify sign-in and recovery, and issue single-use backup codes.
+- [ ] Add role management, sharing permissions and audit history.
 - [ ] Complete onboarding, profile preferences and account deletion with explicit confirmation.
 - [ ] Structure CPU, GPU, VRAM, RAM modules, drives, motherboard, OS, display, cooling, power and clock settings. Preserve historical snapshots.
 - [ ] Replace the three-model starter set with searchable hardware specifications, aliases and deduplication. Add hardware administration.
@@ -98,7 +99,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [21. Initial hardware and game data](#21-initial-hardware-and-game-data) | 3 | 35 |
 | [22. Testing and quality assurance](#22-testing-and-quality-assurance) | 9 | 6 |
 | [23. Development workflow and deliverables](#23-development-workflow-and-deliverables) | 22 | 2 |
-| [24. Advanced security, privacy and protection requirements](#24-advanced-security-privacy-and-protection-requirements) | 58 | 15 |
+| [24. Advanced security, privacy and protection requirements](#24-advanced-security-privacy-and-protection-requirements) | 56 | 17 |
 | [25. Data integrity, provenance and benchmark trust](#25-data-integrity-provenance-and-benchmark-trust) | 42 | 0 |
 | [26. Windows RigScope Agent](#26-windows-rigscope-agent) | 53 | 0 |
 | [27. Optional real benchmark collection](#27-optional-real-benchmark-collection) | 24 | 0 |
@@ -226,7 +227,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 
 ## 4. User accounts and permissions
 
-Profile includes password changes, offline recovery codes and session management. Sharing, MFA and full account preferences remain open.
+Profile includes password changes, offline recovery codes and session management. Optional two-factor authentication is available. Sharing and full account preferences remain open.
 
 - [ ] Implement a complete authentication system. <!-- plan:114 -->
 
@@ -1020,8 +1021,8 @@ These checks apply to current features and must be repeated for new endpoints. C
 - [x] Store only digests of 90-day single-use password recovery tokens. <!-- plan:939 -->
 - [x] Revoke current or all sessions. <!-- plan:940 -->
 - [x] Logout from all devices. <!-- plan:941 -->
-- [ ] Optional two-factor authentication using TOTP. <!-- plan:942 -->
-- [ ] Recovery codes for two-factor authentication. <!-- plan:943 -->
+- [x] Optional two-factor authentication using TOTP. <!-- plan:942 -->
+- [x] Recovery codes for two-factor authentication. <!-- plan:943 -->
 - [x] Secure cookie configuration. <!-- plan:944 -->
 - [x] Protection against session fixation. <!-- plan:945 -->
 - [ ] Protection against brute-force attacks. <!-- plan:946 -->
@@ -1957,7 +1958,7 @@ This is the phase-level completion review. The detailed work appears in the prec
 **Phase 1 — Core platform** <!-- plan:1910 -->
 
 - [ ] Finish the web application beyond the current dashboard. <!-- plan:1911 -->
-- [ ] Complete authentication with optional second factors and remaining login protections. <!-- plan:1912 -->
+- [ ] Finish remaining login protections, including progressive delays or lockout. <!-- plan:1912 -->
 - [ ] Complete profiles beyond display name editing. <!-- plan:1913 -->
 - [ ] Expand the starter hardware database to the specifications in §6. <!-- plan:1914 -->
 - [ ] Complete PC management and sharing across §§4–5. <!-- plan:1915 -->

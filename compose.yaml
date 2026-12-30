@@ -23,6 +23,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://rigscope:${POSTGRES_PASSWORD}@db/rigscope
       REGISTRATION: ${REGISTRATION:-closed}
+      MFA_KEY: ${MFA_KEY:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_BASE_URL: ${LLM_BASE_URL:-}
       LLM_MODEL: ${LLM_MODEL:-auto}

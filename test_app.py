@@ -312,3 +312,92 @@ def test_account_controls(client):
     with db.engine.begin() as c:
         c.execute(db.users.update().values(recovery_until=1))
     assert reset(expired, first).status_code == 403
+
+
+def test_authenticator(client, monkeypatch):
+    import pyotp
+    from cryptography.fernet import Fernet
+
+    import factors
+
+    monkeypatch.setenv("MFA_KEY", Fernet.generate_key().decode())
+    password = secrets.token_hex()
+    credentials = {"username": "owner", "password": password}
+
+    def post(path, **body):
+        return client.post("/api/" + path, json=body)
+
+    def login(code=""):
+        return post("auth/login", **credentials, factor=code)
+
+    def dashboard():
+        return client.get("/api/dashboard")
+
+    assert post("auth/register", **credentials).is_success
+    recovery = post("account/recovery", current=password).json()["code"]
+    start = post("account/mfa/start", current=password).json()
+    otp = pyotp.TOTP(start["secret"])
+    assert start["qr"].startswith("data:image/png;base64,")
+    initial = client.cookies.get(main.cookie)
+    client.cookies.clear()
+    assert post("auth/register", username="another", password=password).is_success
+
+    def confirm(ticket, code):
+        return post("account/mfa/confirm", ticket=ticket, factor=code)
+
+    assert confirm(start["ticket"], otp.now()).status_code == 403
+    assert not dashboard().json()["mfa"]
+    client.cookies.clear()
+    client.cookies.set(main.cookie, initial, domain="testserver.local", path="/")
+    expired = (
+        factors.cipher()
+        .encrypt_at_time(factors.cipher().decrypt(start["ticket"]), 1)
+        .decode()
+    )
+    assert confirm(expired, otp.now()).status_code == 403
+    assert confirm(start["ticket"], "invalid").status_code == 403
+    assert not dashboard().json()["mfa"]
+    code = otp.now()
+    backups = confirm(start["ticket"], code).json()["backups"]
+    assert len(set(backups)) == 8
+    assert dashboard().json()["mfa"]
+    assert (
+        backups[0] not in dashboard().text and start["secret"] not in dashboard().text
+    )
+    with db.engine.begin() as c:
+        stored = c.scalar(
+            s.select(db.users.c.mfa).where(db.users.c.username == "owner")
+        )
+        assert (
+            start["secret"] not in stored
+            and backups[0] not in factors.cipher().decrypt(stored).decode()
+        )
+    assert post("account/recovery", current=password).status_code == 403
+    assert (
+        post(
+            "account/password", current=password, password=secrets.token_hex()
+        ).status_code
+        == 403
+    )
+    client.cookies.clear()
+    assert (
+        post(
+            "account/reset",
+            code=recovery,
+            username="owner",
+            password=secrets.token_hex(),
+        ).status_code
+        == 403
+    )
+    assert login().status_code == 403
+    assert login(code).status_code == 403
+    assert dashboard().status_code == 401
+    assert login(backups[0]).is_success
+    assert login(backups[0]).status_code == 403
+    rotated = post("account/mfa/replace", current=password, factor=backups[1]).json()[
+        "backups"
+    ]
+    assert login(backups[2]).status_code == 403
+    assert post("account/mfa/disable", current=password, factor=rotated[0]).is_success
+    assert not dashboard().json()["mfa"]
+    assert login().is_success

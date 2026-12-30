@@ -26,6 +26,7 @@ users = table(
     field("username", unique=True),
     field("password"),
     field("display"),
+    s.Column("mfa", s.String),
     s.Column("recovery_digest", s.String),
     s.Column("recovery_until", s.BigInteger),
 )

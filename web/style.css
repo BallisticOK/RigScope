@@ -516,3 +516,21 @@ nav {
 .security form {
   max-width: 540px;
 }
+.authenticator img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+.authenticator code {
+  overflow-wrap: anywhere;
+  user-select: all;
+  color: var(--mint);
+}
+.backupCodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  margin-bottom: 16px;
+}
+.backupCodes code {
+  font-size: 15px;
+  margin: 6px 0;
+}

@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { test, expect } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 test("save and reopen build", async ({ page }) => {
@@ -76,7 +77,9 @@ test("change password and recover with a saved code", async ({ page }) => {
   await click("Create account");
   await click("Profile");
   await expect(page.getByText(/This session/)).toBeVisible();
-  await page.locator("input[name=current]").first().fill(first);
+  await page
+    .locator('form[data-path="account/password"] input[name=current]')
+    .fill(first);
   await fill("New password", second);
   await fill("Confirm new password", second);
   await click("Change password");
@@ -96,4 +99,55 @@ test("change password and recover with a saved code", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Generate recovery code" }),
   ).toBeVisible();
+});
+
+test("enroll an authenticator and sign in with a backup", async ({ page }) => {
+  const name = randomUUID().slice(0, 16);
+  const password = randomUUID();
+  const click = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  async function credentials() {
+    await page.getByLabel("Username", { exact: true }).fill(name);
+    await page.getByLabel("Password", { exact: true }).fill(password);
+  }
+  await page.goto("http://127.0.0.1:8764");
+  await click("Create account");
+  await credentials();
+  await click("Create account");
+  await click("Profile");
+  await page.getByLabel("Password for two-factor settings").fill(password);
+  await click("Set up authenticator");
+  const key = await page.locator(".authenticator code").innerText();
+  await expect
+    .poll(() =>
+      page
+        .locator(".authenticator img")
+        .evaluate((img: HTMLImageElement) => img.naturalWidth),
+    )
+    .toBeGreaterThan(0);
+  const otp = execFileSync(
+    "uv",
+    [
+      "run",
+      "--project",
+      "..",
+      "python",
+      "-c",
+      "import pyotp,sys; print(pyotp.TOTP(sys.stdin.read().strip()).now())",
+    ],
+    { input: key, encoding: "utf8" },
+  ).trim();
+  await page.getByLabel("Six-digit code").fill(otp);
+  await click("Enable two-factor authentication");
+  const codes = page.locator(".backupCodes code");
+  await expect(codes).toHaveCount(8);
+  const backup = await codes.first().innerText();
+  await click("I saved my backup codes");
+  await click("Sign out");
+  await credentials();
+  await click("Sign in");
+  await page.getByLabel("Authenticator or backup code").fill(backup);
+  await click("Sign in");
+  await click("Profile");
+  await expect(page.getByText("Enabled", { exact: true })).toBeVisible();
 });

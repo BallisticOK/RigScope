@@ -38,6 +38,14 @@ While signed in, enter your current password under **Account recovery** and choo
 
 If you forget your password, choose **Use recovery code** on the sign-in page and enter your username, saved code and new password. Recovery requires a code generated in advance. Email recovery is unavailable. Changing or resetting a password invalidates the recovery code and all old sessions. The requesting browser receives a fresh session. Generate a new code afterwards.
 
+## Optional two-factor authentication
+
+Set a persistent server-only `MFA_KEY` in the private Compose environment before enabling enrollment. Generate it once using `uv run python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` in a private terminal. Keep an encrypted backup separately from PostgreSQL. Restore the same key with the database. Replacing or losing it blocks enrolled accounts, including backup-code use. Without the key new setup is hidden.
+
+In **Profile → Two-factor authentication**, enter the current password and choose **Set up authenticator**. Scan the locally generated QR code or enter its key in a TOTP app. Confirm with a fresh six-digit code within ten minutes. Save the eight single-use backup codes offline. Enabling, disabling or replacing backup codes signs out other sessions.
+
+When prompted after entering your credentials, use a fresh app code or one unused backup code. A backup code replaces the authenticator code only. Password reset still requires the separate password recovery code and the second factor. If a phone is lost, use a backup code to sign in and another to disable the old authenticator before enrolling the replacement. Keep the server clock synchronised.
+
 ## Compose and Dockge staging
 
 Copy sources including both lockfiles into the stack directory. Use compose.yaml and set POSTGRES_PASSWORD in Dockge's .env to a fresh 32-byte random hex string. The app uses DATABASE_URL assembled by Compose. The data volume persists PostgreSQL. Build and start with Dockge or docker compose up -d --build. Check /api/health on loopback port 18765.

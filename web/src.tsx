@@ -71,6 +71,8 @@ function GameInfo({ game: g }: { game: Game }) {
   );
 }
 type Dashboard = {
+  mfa: boolean;
+  mfaAvailable: boolean;
   sessions: { id: number; device: string; expires: number; current: boolean }[];
   recoveryUntil: number | null;
   admin: boolean;
@@ -145,13 +147,192 @@ function NewPassword() {
     </>
   );
 }
+function FactorField() {
+  return (
+    <label>
+      Authenticator or backup code
+      <input
+        name="factor"
+        type="password"
+        autoComplete="one-time-code"
+        required
+        maxLength={80}
+        placeholder="Use a fresh code"
+      />
+    </label>
+  );
+}
+
+type Setup = { qr: string; secret: string; ticket: string };
+type SecurityRequest = (
+  path: string,
+  body: object,
+) => Promise<{ code?: string; backups?: string[] } & Partial<Setup>>;
+
+function Authenticator({
+  data,
+  request,
+  reload,
+}: {
+  data: Dashboard;
+  request: SecurityRequest;
+  reload: () => Promise<void>;
+}) {
+  const [setup, stage] = useState<Setup>();
+  const [codes, showCodes] = useState<string[]>([]);
+  const [operation, choose] = useState("");
+  const [busy, wait] = useState(false);
+  const [error, warn] = useState("");
+  const action = setup ? "confirm" : data.mfa ? operation : "start";
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const args = Object.fromEntries(new FormData(form));
+    wait(true);
+    warn("");
+    try {
+      const reply = await request(
+        "account/mfa/" + action,
+        setup ? { ...args, ticket: setup.ticket } : args,
+      );
+      form.reset();
+      if (reply.ticket && reply.secret && reply.qr) {
+        stage({ ticket: reply.ticket, secret: reply.secret, qr: reply.qr });
+        return;
+      }
+      stage(undefined);
+      choose("");
+      showCodes(reply.backups ?? []);
+      await reload();
+    } catch (e) {
+      warn((e as Error).message);
+    } finally {
+      wait(false);
+    }
+  }
+  if (!data.mfaAvailable && !data.mfa) return null;
+  const cancel = () => {
+    stage(undefined);
+    choose("");
+    warn("");
+  };
+  return (
+    <section className="authenticator">
+      <div className="row">
+        <h2>Two-factor authentication</h2>
+        <small>{data.mfa ? "Enabled" : "Off"}</small>
+      </div>
+      {error && <p role="alert">{error}</p>}
+      {codes.length > 0 ? (
+        <div className="recovery">
+          <h3>Save your eight backup codes</h3>
+          <p>
+            Each replaces one authenticator code. Keep them offline, separate
+            from your password recovery code. You will only see them once.
+          </p>
+          <div className="backupCodes">
+            {codes.map((c) => (
+              <code key={c}>{c}</code>
+            ))}
+          </div>
+          <button onClick={() => showCodes([])}>I saved my backup codes</button>
+        </div>
+      ) : data.mfa && !operation ? (
+        <>
+          <p>
+            Use your authenticator app at sign-in. Replacing codes invalidates
+            all previous backups.
+          </p>
+          <div className="row">
+            <button onClick={() => choose("replace")}>
+              Replace backup codes
+            </button>
+            <button onClick={() => choose("disable")}>
+              Disable two-factor authentication
+            </button>
+          </div>
+        </>
+      ) : (
+        <form key={action} onSubmit={submit}>
+          {setup ? (
+            <>
+              <p>
+                Scan with an authenticator app or enter this key manually.
+                Confirm within 10 minutes.
+              </p>
+              <img
+                width="220"
+                src={setup.qr}
+                alt="Authenticator setup QR code"
+              />
+              <code>{setup.secret}</code>
+              <label>
+                Six-digit code
+                <input
+                  name="factor"
+                  required
+                  inputMode="numeric"
+                  pattern="[0-9]{6}"
+                  autoComplete="one-time-code"
+                />
+              </label>
+            </>
+          ) : (
+            <>
+              {!data.mfa && (
+                <p>
+                  Use a time-based code from your authenticator app when signing
+                  in or resetting your password.
+                </p>
+              )}
+              <label>
+                Password for two-factor settings
+                <input
+                  type="password"
+                  name="current"
+                  required
+                  autoComplete="current-password"
+                  maxLength={128}
+                />
+              </label>
+              {data.mfa && <FactorField />}
+            </>
+          )}
+          <p>
+            {action === "disable"
+              ? "Disabling removes your second factor and all backup codes. "
+              : ""}
+            Completing this change signs out other sessions.
+          </p>
+          <div className="row">
+            <button className="primary" disabled={busy}>
+              {action === "start"
+                ? "Set up authenticator"
+                : action === "confirm"
+                  ? "Enable two-factor authentication"
+                  : action === "disable"
+                    ? "Confirm disable"
+                    : "Generate new backup codes"}
+            </button>
+            {action !== "start" && (
+              <button type="button" disabled={busy} onClick={cancel}>
+                Cancel
+              </button>
+            )}
+          </div>
+        </form>
+      )}
+    </section>
+  );
+}
+
 function AccountSecurity({
   data,
   request,
   reload,
 }: {
   data: Dashboard;
-  request: (path: string, body: object) => Promise<{ code?: string }>;
+  request: SecurityRequest;
   reload: () => Promise<void>;
 }) {
   const [code, reveal] = useState("");
@@ -202,6 +383,7 @@ function AccountSecurity({
   }
   return (
     <div className="security">
+      <Authenticator data={data} request={request} reload={reload} />
       {notice && (
         <p className="securityNotice" role="status">
           {notice}
@@ -215,6 +397,7 @@ function AccountSecurity({
         </p>
         <form data-path="account/password" onSubmit={update}>
           {current}
+          {data.mfa && <FactorField />}
           <NewPassword />
           <button className="primary" disabled={saving}>
             Change password
@@ -251,6 +434,7 @@ function AccountSecurity({
         ) : (
           <form data-path="account/recovery" onSubmit={update}>
             {current}
+            {data.mfa && <FactorField />}
             <button disabled={saving}>
               {active ? "Replace recovery code" : "Generate recovery code"}
             </button>
@@ -292,6 +476,7 @@ function AccountSecurity({
   );
 }
 function App() {
+  const [challenge, askFactor] = useState(false);
   const [reset, recover] = useState(false);
 
   const [filter, filterBy] = useState("All");
@@ -324,6 +509,11 @@ function App() {
       if (path === "dashboard") return null;
     }
     const value = await r.json();
+    if (
+      (path === "auth/login" || path === "account/reset") &&
+      value.detail === "Enter an authenticator or backup code"
+    )
+      askFactor(true);
     if (!r.ok) throw Error(value.detail || "Request failed");
     return value;
   }
@@ -353,6 +543,7 @@ function App() {
         path,
         path === "results" ? { ...values, version: current?.id } : values,
       );
+      askFactor(false);
       recover(false);
       if (response?.version) {
         choose(response.version);
@@ -460,6 +651,7 @@ function App() {
                 />
               </label>
             )}
+            {challenge && !register && <FactorField />}
             {message}
             {send(
               reset
@@ -472,6 +664,7 @@ function App() {
           <button
             onClick={() => {
               signup(reset ? false : !register);
+              askFactor(false);
               recover(false);
               warn("");
             }}
@@ -481,6 +674,7 @@ function App() {
           {!register && !reset && (
             <button
               onClick={() => {
+                askFactor(false);
                 recover(true);
                 warn("");
               }}
