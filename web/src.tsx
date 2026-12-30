@@ -16,6 +16,7 @@ import {
   HardDrive,
 } from "lucide-react";
 import "./style.css";
+import { Forecast } from "./Forecast";
 import { Gpu } from "./Gpu";
 
 const sample = {
@@ -389,6 +390,15 @@ function App() {
                   })}
                 </div>
                 {spec.notes && <p>{spec.notes}</p>}
+                {current && data.games.length > 0 && (
+                  <Forecast
+                    key={current.id}
+                    version={current.id}
+                    resolution={spec.resolution}
+                    games={data.games}
+                    request={request}
+                  />
+                )}
                 <section>
                   <div className="row">
                     <h2>

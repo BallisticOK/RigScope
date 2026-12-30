@@ -12,6 +12,7 @@ import main
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
     engine = s.create_engine("sqlite:///" + str(tmp_path / "test.db"))
     for module in (main, db):
         monkeypatch.setattr(module, "engine", engine)
@@ -155,3 +156,82 @@ def test_publication_and_private_results(client):
     assert post("auth/login", alice).is_success
     assert len(load()["results"]) == 1
     assert len(load()["games"]) == 60
+
+
+def test_estimate_queue(client, monkeypatch):
+    import asyncio
+    import json
+
+    import predictions
+
+    def post(path, **body):
+        return client.post("/api/" + path, json=body)
+
+    def register(name):
+        assert post(
+            "auth/register", username=name, password=secrets.token_hex()
+        ).is_success
+        return post(
+            "pcs",
+            name="private name",
+            notes="private notes",
+            cpu="i7",
+            gpu="RTX",
+            resolution="1080p",
+            storage="disk",
+            memory="16GB",
+            motherboard="board",
+            status="Current",
+        ).json()["version"]
+
+    version = register("owner")
+    game = post("games", title="Game A").json()
+    post("games", title="Game B")
+    assert post("estimates", version=version).status_code == 503
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1")
+    monkeypatch.setenv("LLM_API_KEY", secrets.token_hex())
+    assert post("estimates", version=version).json() == {"queued": 2}
+    assert post("estimates", version=version).json() == {"queued": 0}
+    reply = {"0": {"low": 30, "high": 50, "limit": "GPU"}, "1": None}
+
+    expected_preset = "High"
+
+    async def simulate(self, url, **opts):
+        assert url == "https://example.invalid/v1/chat/completions"
+        sent = json.loads(opts["json"]["messages"][1]["content"])
+        assert sent == {
+            "hardware": {
+                "cpu": "i7",
+                "gpu": "RTX",
+                "memory": "16GB",
+                "resolution": "1080p",
+            },
+            "preset": expected_preset,
+            "games": {"0": "Game A", "1": "Game B"},
+        }
+        return predictions.httpx.Response(
+            200,
+            request=predictions.httpx.Request("POST", url),
+            json={"choices": [{"message": {"content": json.dumps(reply)}}]},
+        )
+
+    monkeypatch.setattr(predictions.httpx.AsyncClient, "post", simulate)
+    assert asyncio.run(predictions.process_batch())
+    path = f"/api/estimates/{version}"
+    rows = client.get(path).json()["items"]
+    assert {r["state"] for r in rows} == {"ready", "unknown"}
+    assert not client.get("/api/dashboard").json()["results"]
+    assert post("estimates", version=version, game=game).json() == {"queued": 0}
+    assert post("estimates", version=version, preset="Ultra").is_success
+    expected_preset = "Ultra"
+    reply["0"]["high"] = 3
+    assert asyncio.run(predictions.process_batch())
+    assert all(
+        r["state"] == "failed"
+        for r in client.get(path).json()["items"]
+        if r["preset"] == "Ultra"
+    )
+    other = register("neighbour")
+    assert client.get(path).status_code == 404
+    assert post("estimates", version=version).status_code == 404
+    assert post("estimates", version=other, game=game).status_code == 404

@@ -55,3 +55,23 @@ Use **Admin → Publish game** for immediate global availability. **Game library
 To load the optional starter library, send the JSON array from [catalog.json](catalog.json) to `POST /api/admin/import` with an authenticated admin session, `Content-Type: application/json` and `X-RigScope: 1`. Each request accepts up to 200 entries. Published titles are skipped on repeat imports. Links are supplied references, including search pages. No performance measurements are imported.
 
 Back up the database before upgrading. The catalogue migration is forward-only. Restore the previous database and matching application version together if rollback is needed.
+
+## Optional AI performance estimates
+
+With a saved PC and at least one game, open **Overview ? AI performance estimates**. Choose a game or the whole library, select Low, Medium, High or Ultra, and request estimates. Each request uses the selected version's resolution at native rendering with ray tracing, upscaling and frame generation disabled. No user measurement is required.
+
+Configure the following server environment variables in the private Compose environment and recreate the app service.
+
+| Variable | Purpose |
+| --- | --- |
+| LLM_BASE_URL | Trusted HTTPS OpenAI-compatible base URL ending in /v1. The app appends /chat/completions. |
+| LLM_API_KEY | Server-only bearer credential. Leave unset to disable generation. |
+| LLM_MODEL | Routing name, default auto. Use auto:fast only with a supporting provider. |
+
+Keep credentials out of source control and browser code. Use a dedicated key with provider-side spending limits. All signed-in users can request estimates when enabled. Consider closing public registration or adding proxy limits to control usage.
+
+The provider receives titles, CPU, GPU, memory, resolution and preset. These fields can contain free text. Avoid personal information in them. The provider may route requests to other models. Account details, notes, PC names and previous measurements are excluded.
+
+A single Uvicorn process runs one background consumer. Jobs persist in the database and continue after the page closes. Requests group up to six titles per provider call. Each account can queue up to 240 game estimates in an hour. The same PC version, game and preset reuse the saved answer. Retry failed calls after a minute. A new PC version gets its own estimates. Use a single app process until distributed job claiming is implemented.
+
+The range describes estimated average FPS. The endpoints of the range are not percentile lows. The likely limiting component is an AI inference. These low-confidence predictions have no verified citations or live benchmark lookup. The app shows insufficient data when the provider returns null and rejects malformed batches. Model errors remain possible. Estimates stay separate from the manual journal.

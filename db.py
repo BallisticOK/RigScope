@@ -62,3 +62,16 @@ results = table(
     field("created", s.DateTime(timezone=True), server_default=s.func.now()),
 )
 hardware = table("hardware", field("category"), field("model", unique=True))
+
+estimates = table(
+    "estimates",
+    ref("version", "versions"),
+    ref("game", "games"),
+    field("preset"),
+    field("state"),
+    field("updated", s.BigInteger),
+    field("model"),
+    field("prediction", s.JSON),
+    s.UniqueConstraint("version", "game", "preset"),
+    s.Index("ix_estimates_queue", "state", "updated"),
+)

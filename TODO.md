@@ -42,7 +42,8 @@ A checked box describes a working feature. Open boxes include unfinished portion
 
 ## Phase 4 · Advanced features (§§14–16, 27–29, 32–35, 37)
 
-- [ ] Add optional AI providers with server-side credentials, cost limits and traceable citations. Keep AI output separate from measured results.
+- [x] Queue one game or a library for a saved build and preset. Store private, low-confidence AI ranges separately from logged results.
+- [ ] Extend the OpenAI-compatible adapter to additional AI providers with server-side credentials, cost limits and traceable citations. Keep AI output separate from measured results.
 - [ ] Offer opt-in hardware telemetry and benchmark capture with start/stop controls, frame times, lows and review before upload.
 - [ ] Simulate upgrades by workload, compatibility, budget and expected gain. Show uncertainty.
 - [ ] Add configurable notifications for completed research, hardware changes and performance alerts.
@@ -73,7 +74,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | Section | Open | Checked |
 | --- | ---: | ---: |
 | [Product acceptance](#product-acceptance) | 5 | 0 |
-| [1. Main concept](#1-main-concept) | 17 | 3 |
+| [1. Main concept](#1-main-concept) | 16 | 4 |
 | [2. Technology stack](#2-technology-stack) | 8 | 12 |
 | [3. Design and appearance](#3-design-and-appearance) | 11 | 5 |
 | [4. User accounts and permissions](#4-user-accounts-and-permissions) | 10 | 6 |
@@ -81,12 +82,12 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [6. Hardware database](#6-hardware-database) | 20 | 0 |
 | [7. Game database and universal game URL importer](#7-game-database-and-universal-game-url-importer) | 29 | 0 |
 | [8. Automated benchmark research engine](#8-automated-benchmark-research-engine) | 41 | 0 |
-| [9. FPS estimation engine](#9-fps-estimation-engine) | 36 | 0 |
+| [9. FPS estimation engine](#9-fps-estimation-engine) | 24 | 12 |
 | [10. Advanced dashboard](#10-advanced-dashboard) | 28 | 4 |
 | [11. Advanced graphs and visualisations](#11-advanced-graphs-and-visualisations) | 22 | 0 |
 | [12. Admin dashboard](#12-admin-dashboard) | 36 | 1 |
 | [13. Automated research and weekly updates](#13-automated-research-and-weekly-updates) | 22 | 0 |
-| [14. AI-assisted research](#14-ai-assisted-research) | 15 | 0 |
+| [14. AI-assisted research](#14-ai-assisted-research) | 10 | 5 |
 | [15. Search and filtering](#15-search-and-filtering) | 18 | 0 |
 | [16. Export and import](#16-export-and-import) | 8 | 0 |
 | [17. API](#17-api) | 11 | 5 |
@@ -104,7 +105,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [29. Smart notifications and alerts](#29-smart-notifications-and-alerts) | 16 | 0 |
 | [30. Backup, recovery and disaster protection](#30-backup-recovery-and-disaster-protection) | 14 | 0 |
 | [31. Monitoring and operational health](#31-monitoring-and-operational-health) | 19 | 0 |
-| [32. External integration and plugin architecture](#32-external-integration-and-plugin-architecture) | 18 | 0 |
+| [32. External integration and plugin architecture](#32-external-integration-and-plugin-architecture) | 17 | 1 |
 | [33. Advanced search, saved views and personalisation](#33-advanced-search-saved-views-and-personalisation) | 16 | 0 |
 | [34. Future feature architecture](#34-future-feature-architecture) | 21 | 0 |
 | [35. UI/UX finishing requirements](#35-uiux-finishing-requirements) | 26 | 0 |
@@ -134,7 +135,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 - [x] Maintain historical, current, and planned future PC configurations. <!-- plan:21 -->
 - [ ] Add games from virtually any gaming platform using URLs. <!-- plan:22 -->
 - [ ] Automatically research game requirements and real-world benchmarks. <!-- plan:23 -->
-- [ ] Estimate FPS for each game against each saved PC configuration. <!-- plan:24 -->
+- [x] Estimate FPS for each game against each saved PC configuration. <!-- plan:24 -->
 - [ ] Compare multiple PCs against each other. <!-- plan:25 -->
 - [ ] Track performance changes over time. <!-- plan:26 -->
 - [ ] Monitor new game releases and benchmark information. <!-- plan:27 -->
@@ -464,6 +465,8 @@ Records can be entered manually. Automated source discovery and verification are
 
 ## 9. FPS estimation engine
 
+The optional AI path accepts the saved CPU, GPU, memory and resolution with a preset. Its ranges are unverified. Evidence retrieval, calibrated confidence, percentile lows and validation against real tests remain open.
+
 - [ ] Build a modular performance estimation engine. <!-- plan:365 -->
 
 **Estimation inputs** <!-- plan:367 -->
@@ -471,11 +474,11 @@ Records can be entered manually. Automated source discovery and verification are
 - [ ] CPU performance. <!-- plan:368 -->
 - [ ] GPU performance. <!-- plan:369 -->
 - [ ] VRAM capacity. <!-- plan:370 -->
-- [ ] System RAM. <!-- plan:371 -->
+- [x] System RAM. <!-- plan:371 -->
 - [ ] RAM configuration. <!-- plan:372 -->
 - [ ] Game engine. <!-- plan:373 -->
-- [ ] Graphics settings. <!-- plan:374 -->
-- [ ] Resolution. <!-- plan:375 -->
+- [x] Graphics settings. <!-- plan:374 -->
+- [x] Resolution. <!-- plan:375 -->
 - [ ] Upscaling technologies. <!-- plan:376 -->
 - [ ] Ray tracing. <!-- plan:377 -->
 - [ ] CPU bottlenecks. <!-- plan:378 -->
@@ -484,19 +487,19 @@ Records can be entered manually. Automated source discovery and verification are
 
 **Supported display modes** <!-- plan:382 -->
 
-- [ ] 720p. <!-- plan:383 -->
-- [ ] 1080p. <!-- plan:384 -->
-- [ ] 1440p. <!-- plan:385 -->
-- [ ] 4K. <!-- plan:386 -->
-- [ ] Custom resolutions. <!-- plan:387 -->
+- [x] 720p. <!-- plan:383 -->
+- [x] 1080p. <!-- plan:384 -->
+- [x] 1440p. <!-- plan:385 -->
+- [x] 4K. <!-- plan:386 -->
+- [x] Custom resolutions. <!-- plan:387 -->
 
 **Graphics presets** <!-- plan:389 -->
 
 - [ ] Lowest. <!-- plan:390 -->
-- [ ] Low. <!-- plan:391 -->
-- [ ] Medium. <!-- plan:392 -->
-- [ ] High. <!-- plan:393 -->
-- [ ] Ultra. <!-- plan:394 -->
+- [x] Low. <!-- plan:391 -->
+- [x] Medium. <!-- plan:392 -->
+- [x] High. <!-- plan:393 -->
+- [x] Ultra. <!-- plan:394 -->
 - [ ] Custom. <!-- plan:395 -->
 
 **Technologies** <!-- plan:397 -->
@@ -699,12 +702,14 @@ The live Admin page covers games and approvals. Other modules remain open.
 
 ## 14. AI-assisted research
 
-- [ ] Implement an optional provider-based AI integration layer. <!-- plan:592 -->
-- [ ] Support configurable providers using API keys and compatible endpoints. <!-- plan:594 -->
+The server operator can configure an HTTPS endpoint and model through the environment. In-app provider controls and automated source research remain open.
+
+- [x] Implement an optional provider-based AI integration layer. <!-- plan:592 -->
+- [x] Support configurable providers using API keys and compatible endpoints. <!-- plan:594 -->
 
 **Candidate providers** <!-- plan:596 -->
 
-- [ ] OpenAI-compatible APIs. <!-- plan:597 -->
+- [x] OpenAI-compatible APIs. <!-- plan:597 -->
 - [ ] Anthropic. <!-- plan:598 -->
 - [ ] Local Ollama servers. <!-- plan:599 -->
 - [ ] Other compatible providers. <!-- plan:600 -->
@@ -717,9 +722,9 @@ The live Admin page covers games and approvals. Other modules remain open.
 - [ ] Classify benchmark relevance. <!-- plan:606 -->
 - [ ] Explain performance limitations. <!-- plan:607 -->
 - [ ] AI must never invent a source or turn an unsupported guess into a measured benchmark. <!-- plan:609 -->
-- [ ] Keep the application usable without an AI provider. <!-- plan:611 -->
+- [x] Keep the application usable without an AI provider. <!-- plan:611 -->
 - [ ] Allow administrators to choose the provider and model. <!-- plan:613 -->
-- [ ] Store API keys securely in environment variables or an appropriate secret store. <!-- plan:615 -->
+- [x] Store API keys securely in environment variables or an appropriate secret store. <!-- plan:615 -->
 
 <!-- plan:619 -->
 
@@ -1409,7 +1414,7 @@ These checks apply to current features and must be repeated for new endpoints. C
 - [ ] Logging. <!-- plan:1362 -->
 - [ ] Health status. <!-- plan:1363 -->
 - [ ] Allow administrators to enable or disable integrations. <!-- plan:1365 -->
-- [ ] Keep external API credentials server-side. <!-- plan:1367 -->
+- [x] Keep external API credentials server-side. <!-- plan:1367 -->
 - [ ] Use official APIs when available. <!-- plan:1369 -->
 - [ ] Respect API terms, rate limits, website terms and copyright. <!-- plan:1371 -->
 - [ ] Do not bypass authentication, access restrictions or anti-bot protections. <!-- plan:1373 -->

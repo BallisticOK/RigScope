@@ -458,3 +458,38 @@ dialog::backdrop {
 nav {
   flex-wrap: wrap;
 }
+
+.forecastControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px auto;
+  gap: 12px;
+  align-items: end;
+}
+.forecastControls select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  background: #101416;
+  color: white;
+}
+.forecast .disclosure {
+  font-size: 13px;
+}
+.forecastList {
+  max-height: 380px;
+  overflow: auto;
+}
+.forecastList .line {
+  padding-right: 10px;
+}
+.forecastList .gameInfo {
+  min-width: 130px;
+}
+@media (max-width: 740px) {
+  .forecastControls {
+    grid-template-columns: 1fr;
+  }
+  .forecastControls button {
+    justify-content: center;
+  }
+}

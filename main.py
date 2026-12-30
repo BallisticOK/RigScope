@@ -22,9 +22,22 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
-from db import engine, games, hardware, pcs, results, sessions, users, versions
+import predictions
+from db import (
+    engine,
+    estimates,
+    games,
+    hardware,
+    pcs,
+    results,
+    sessions,
+    users,
+    versions,
+)
 
-app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(
+    lifespan=predictions.lifespan, docs_url=None, redoc_url=None, openapi_url=None
+)
 limit = Limiter(key_func=get_remote_address)
 app.state.limiter = limit
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
@@ -348,6 +361,90 @@ def dashboard(c: DB, u: User):
         ),
         "hardware": rows(hardware.select()),
     }
+
+
+class EstimateRequest(BaseModel):
+    version: int
+    game: int | None = None
+    preset: Literal["Low", "Medium", "High", "Ultra"] = "High"
+
+
+def owned(version, u, c):
+    if not c.scalar(
+        s.select(versions.c.id)
+        .join(pcs)
+        .where(versions.c.id == version, pcs.c.owner == u)
+    ):
+        raise HTTPException(404, "Build unavailable")
+
+
+@app.get("/api/estimates/{version}")
+def estimates_for(version: int, c: DB, u: User):
+    owned(version, u, c)
+    rows = c.execute(
+        estimates.select().where(estimates.c.version == version)
+    ).mappings()
+    return {"enabled": predictions.enabled(), "items": [dict(row) for row in rows]}
+
+
+@app.post("/api/estimates")
+def estimate(data: EstimateRequest, c: DB, u: User):
+    owned(data.version, u, c)
+    if not predictions.enabled():
+        raise HTTPException(503, "AI estimates are disabled")
+    # Serialize quota checks per account on PostgreSQL.
+    c.scalar(s.select(users.c.id).where(users.c.id == u).with_for_update())
+    t = int(time.time())
+    target = s.select(games.c.id).where(visible_games(u))
+    if data.game is not None:
+        target = target.where(games.c.id == data.game)
+    ids = set(c.scalars(target))
+    if not ids:
+        raise HTTPException(404, "Game unavailable")
+    existing = c.execute(
+        estimates.select().where(
+            estimates.c.version == data.version,
+            estimates.c.preset == data.preset,
+            estimates.c.game.in_(ids),
+        )
+    ).all()
+    retry = []
+    for row in existing:
+        ids.discard(row.game)
+        if row.state == "failed" and row.updated <= t - 60:
+            retry.append(row.id)
+    count = len(ids) + len(retry)
+    if count:
+        recent = c.scalar(
+            s.select(s.func.count())
+            .select_from(estimates)
+            .join(versions)
+            .join(pcs)
+            .where(pcs.c.owner == u, estimates.c.updated >= t - 3600)
+        )
+        if recent + count > 240:
+            raise HTTPException(
+                429, "Limit of 240 games per hour. Try a smaller selection later."
+            )
+        values = {
+            "state": "queued",
+            "updated": t,
+            "model": os.getenv("LLM_MODEL") or "auto",
+            "prediction": {},
+        }
+        if retry:
+            c.execute(
+                estimates.update().where(estimates.c.id.in_(retry)).values(**values)
+            )
+        if ids:
+            c.execute(
+                estimates.insert(),
+                [
+                    dict(version=data.version, game=g, preset=data.preset, **values)
+                    for g in sorted(ids)
+                ],
+            )
+    return {"queued": count}
 
 
 @app.get("/api/health")
