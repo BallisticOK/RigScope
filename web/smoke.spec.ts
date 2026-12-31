@@ -20,6 +20,15 @@ test("save and reopen build", async ({ page }) => {
   await page.getByLabel("Source or test method").fill("test only");
   await page.getByText("Save", { exact: true }).click();
   await expect(page.getByText("42 FPS")).toBeVisible();
+  await page.getByRole("button", { name: "Game library" }).click();
+  // A game without artwork still gets a cover, its FPS preset and details.
+  await page.getByRole("button", { name: /^42 FPS.*Rust/ }).click();
+  const details = page.getByRole("dialog", { name: "Rust" });
+  await expect(details.getByText("Your result")).toBeVisible();
+  await details.getByRole("button", { name: "Close" }).click();
+  await expect(details).toHaveCount(0);
+  await page.getByLabel("Search games").fill("nothing");
+  await expect(page.getByText("No games match this view.")).toBeVisible();
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await expect(page.getByText(/Share this PC/)).toHaveCount(0);
   await page.getByLabel("Search everything").fill("rust");

@@ -88,7 +88,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [7. Game database and universal game URL importer](#7-game-database-and-universal-game-url-importer) | 9 | 20 |
 | [8. Automated benchmark research engine](#8-automated-benchmark-research-engine) | 20 | 21 |
 | [9. FPS estimation engine](#9-fps-estimation-engine) | 13 | 23 |
-| [10. Advanced dashboard](#10-advanced-dashboard) | 19 | 13 |
+| [10. Advanced dashboard](#10-advanced-dashboard) | 18 | 14 |
 | [11. Advanced graphs and visualisations](#11-advanced-graphs-and-visualisations) | 3 | 19 |
 | [12. Admin dashboard](#12-admin-dashboard) | 16 | 21 |
 | [13. Automated research and weekly updates](#13-automated-research-and-weekly-updates) | 3 | 19 |
@@ -553,7 +553,7 @@ Matching admin-reviewed tests take precedence. The AI fallback estimates separat
 **Game dashboard** <!-- plan:442 -->
 
 - [ ] Game information. <!-- plan:443 -->
-- [ ] Cover artwork. <!-- plan:444 -->
+- [x] Cover artwork. <!-- plan:444 -->
 - [ ] System requirements. <!-- plan:445 -->
 - [ ] Available benchmark sources. <!-- plan:446 -->
 - [ ] Performance across all saved PCs. <!-- plan:447 -->

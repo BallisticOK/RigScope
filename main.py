@@ -1,4 +1,5 @@
 import os
+import re
 import secrets
 import time
 from typing import Annotated, Literal
@@ -27,6 +28,7 @@ import factors
 import importer
 import portability
 import predictions
+import research
 import research_api
 import search
 import sharing
@@ -487,18 +489,36 @@ def publish_game(data: Game, c: DB, u: Admin):
 def import_games(
     data: Annotated[list[Game], Field(min_length=1, max_length=200)], c: DB, u: Admin
 ):
-    existing = set(
-        c.scalars(s.select(games.c.global_key).where(games.c.global_key.is_not(None)))
-    )
-    added = 0
+    existing = {
+        r.global_key: r
+        for r in c.execute(games.select().where(games.c.global_key.is_not(None)))
+    }
+    added = linked = 0
     for item in data:
         k = key(item.title)
-        if k not in existing:
+        row = existing.get(k)
+        store = re.match(r"https://store\.steampowered\.com/app/\d+", item.url)
+        if not row:
             gid = create_game(c, u, item, True)
             log_action(c, u, "game.import", gid)
-            existing.add(k)
+            existing[k] = c.execute(games.select().where(games.c.id == gid)).one()
             added += 1
-    return {"added": added, "skipped": len(data) - added}
+        elif store and not row.store_id and not (row.details or {}).get("manual"):
+            # Older imports only had a store search link. Leave hand edits alone.
+            gid = row.id
+            if row.url != item.url:
+                c.execute(games.update().where(games.c.id == gid).values(url=item.url))
+                evidence.log_change(
+                    c, "game", gid, {"url": [row.url, item.url]}, "import"
+                )
+        else:
+            continue
+        if store:
+            # The research worker fetches artwork, genre and release date.
+            linked += research.enqueue(c, gid, "metadata", item.url, delay=linked * 2)[
+                1
+            ]
+    return {"added": added, "skipped": len(data) - added, "linked": linked}
 
 
 @app.post("/api/admin/games/{gid}/{action}")

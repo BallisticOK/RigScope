@@ -475,15 +475,9 @@ nav {
 .forecast .disclosure {
   font-size: 13px;
 }
-.forecastList {
-  max-height: 380px;
+.forecast .covers {
+  max-height: 760px;
   overflow: auto;
-}
-.forecastList .line {
-  padding-right: 10px;
-}
-.forecastList .gameInfo {
-  min-width: 130px;
 }
 @media (max-width: 740px) {
   .forecastControls {
@@ -761,4 +755,214 @@ a.button:hover {
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+.libraryBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px 170px auto;
+  gap: 14px;
+  align-items: end;
+}
+.libraryBar .search {
+  margin: 0;
+}
+.libraryBar select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.libraryBar input {
+  margin: 0;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 20px 0 14px;
+}
+.chips button {
+  flex: none;
+  max-width: none;
+  border-radius: 99px;
+  padding: 8px 15px;
+  font-size: 13px;
+}
+.covers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+  align-items: start;
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+  transition:
+    transform 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.library .tile {
+  height: 100%;
+}
+button.tile:hover {
+  color: inherit;
+  background: var(--surface);
+  border-color: var(--mint);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px #0008;
+}
+.art {
+  flex: none;
+  aspect-ratio: 460 / 215;
+  overflow: hidden;
+}
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+button.tile:hover img {
+  transform: scale(1.06);
+}
+.drawn {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 650;
+}
+.drawn svg {
+  color: #ffffffb0;
+}
+/* Straddles the lower edge of the cover, clear of most game logos. */
+.fps {
+  position: relative;
+  align-self: flex-end;
+  margin: -15px 12px -14px 0;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 13px;
+  letter-spacing: 0;
+  background: #0b1a17;
+  border: 1px solid #62ebd155;
+}
+.tile .gameInfo {
+  padding: 14px 16px 16px;
+}
+.tile .gameInfo strong {
+  display: block;
+  font-size: 15px;
+}
+.tile .note {
+  display: block;
+  padding: 0 16px 16px;
+  font-size: 13px;
+}
+.tile em {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 400;
+}
+.tile em svg {
+  flex: none;
+}
+.gameDialog {
+  width: min(680px, 94vw);
+  padding: 0;
+  color: inherit;
+}
+.gameDialog .body {
+  padding: 24px 26px 28px;
+}
+.gameDialog h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 0 0;
+  font-size: 17px;
+}
+.gameDialog details {
+  margin: 18px 0;
+}
+.gameDialog a.button {
+  display: inline-block;
+  margin-top: 20px;
+}
+.gameDialog .close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 9px;
+  border-radius: 99px;
+  background: #07110fe0;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.facts div {
+  padding: 14px;
+  font-size: 14px;
+  border-radius: 8px;
+  background: #0d1113;
+}
+.facts p {
+  margin: 6px 0 2px;
+  font-size: 12px;
+}
+@media (max-width: 740px) {
+  .libraryBar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .libraryBar .search,
+  .libraryBar .primary {
+    grid-column: 1 / -1;
+  }
+  .chips {
+    flex-wrap: nowrap;
+    padding-bottom: 6px;
+    overflow-x: auto;
+  }
+  .covers {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .tile .gameInfo {
+    padding: 11px 12px 13px;
+  }
+  .drawn {
+    font-size: 13px;
+  }
+  .drawn svg {
+    width: 26px;
+    height: 26px;
+  }
+  .fps {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
 }

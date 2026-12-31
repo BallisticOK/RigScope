@@ -105,3 +105,39 @@ def test_search_filters_and_ownership(client):
     client.cookies.clear()
     client.cookies.update(owner)
     assert titles(q="fortnite", kind="Game") == [("Game", "Fortnite")]
+
+
+def test_import_upgrades_store_links_once(client):
+    post = account(client, "admin")
+    with db.engine.begin() as c:
+        c.execute(db.users.update().values(admin=True))
+    old = "https://store.steampowered.com/search/?term=Rust"
+    new = "https://store.steampowered.com/app/252490/"
+    for title in ("Rust", "Edited"):
+        assert post("admin/games", {"title": title, "url": old}).is_success
+    with db.engine.begin() as c:
+        c.execute(
+            db.games.update()
+            .where(db.games.c.title == "Edited")
+            .values(details={"manual": ["genre"]})
+        )
+    batch = [
+        {"title": "Rust", "url": new},
+        {"title": "Edited", "url": new},
+        {"title": "Fresh", "url": "https://store.steampowered.com/app/570/"},
+        {"title": "Elsewhere", "url": "https://example.com/"},
+    ]
+    counts = {"added": 2, "skipped": 2, "linked": 2}
+    assert post("admin/import", batch).json() == counts
+    games = {g["title"]: g["url"] for g in client.get("/api/dashboard").json()["games"]}
+    assert (games["Rust"], games["Edited"]) == (new, old)
+    with db.engine.begin() as c:
+        jobs = c.execute(db.runs.select()).all()
+        assert {(r.kind, r.target) for r in jobs} == {
+            ("metadata", new),
+            ("metadata", "https://store.steampowered.com/app/570/"),
+        }
+        change = c.execute(db.changes.select()).one()
+        assert change.changed == {"url": [old, new]}
+    # Waiting jobs are not queued twice.
+    assert post("admin/import", batch).json()["linked"] == 0

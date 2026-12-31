@@ -1,5 +1,7 @@
 ﻿import { useState, useEffect, type FormEvent } from "react";
 import { Gauge } from "lucide-react";
+import { Cover } from "./Cover";
+import type { GameDetails } from "./Research";
 
 type Item = {
   game: number;
@@ -61,7 +63,7 @@ export type Community = {
   confidence: string;
   reasons: string[];
 };
-type Feed = {
+export type Feed = {
   enabled: boolean;
   matches?: Reference[];
   community?: Community[];
@@ -74,12 +76,17 @@ type Props = {
   gpu: string;
   memory: string;
   resolution: string;
-  games: { id: number; title: string }[];
+  games: {
+    id: number;
+    title: string;
+    category?: string;
+    details?: GameDetails;
+  }[];
   readOnly?: boolean;
   request: (path: string, body?: object) => Promise<Feed & { queued: number }>;
 };
 
-const basis = {
+export const basis = {
   direct: "AI range · backed by tests of your GPU",
   similar: "AI range · based on similar web results",
   inferred: "AI range · no matching test found, treat as a guess",
@@ -292,12 +299,18 @@ export function Forecast({
           ai={results.get(r.game)}
         />
       ))}
-      <div className="forecastList">
+      <div className="covers">
         {visible.map((g) => {
           const item = results.get(g.id)!;
           const v = item.prediction;
           return (
-            <div className="line row" key={g.id}>
+            <div className="tile" key={g.id}>
+              <Cover game={g} />
+              {item.state === "ready" && (
+                <b className="fps">
+                  {v.low}–{v.high} FPS
+                </b>
+              )}
               <div className="gameInfo">
                 <strong>{g.title}</strong>
                 {item.previous && (
@@ -366,12 +379,8 @@ export function Forecast({
                   </small>
                 )}
               </div>
-              {item.state === "ready" ? (
-                <b>
-                  {v.low}–{v.high} FPS
-                </b>
-              ) : (
-                <span>
+              {item.state !== "ready" && (
+                <span className="note">
                   {item.state === "unknown"
                     ? "No estimate · not out on PC, or no usable data"
                     : item.state === "failed"
@@ -487,8 +496,7 @@ function ReferenceCard({
         </p>
         {refs.map((r) => (
           <p key={[r.source, r.fps, r.method].join()}>
-            <SourceLink of={r} />{" "}
-            · {r.published} · {r.fps} FPS
+            <SourceLink of={r} /> · {r.published} · {r.fps} FPS
             {r.low1 ? ` · 1% low ${r.low1}` : ""}
             {r.low01 ? ` · 0.1% low ${r.low01}` : ""}
             {r.trust === "Questionable" && " · Source needs rechecking"}

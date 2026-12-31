@@ -18,6 +18,7 @@ import {
 import "./style.css";
 import { Forecast, BenchmarkAdmin, type Reviewed } from "./Forecast";
 import { Gpu } from "./Gpu";
+import { Library } from "./Library";
 import { SearchPage } from "./Search";
 import { Submissions } from "./Submissions";
 import {
@@ -884,7 +885,6 @@ function App() {
   const [reset, recover] = useState(false);
 
   const [filter, filterBy] = useState("All");
-  const [scope, setScope] = useState("All");
   const [query, search] = useState("");
   const [data, set] = useState<Dashboard | null>(),
     [error, warn] = useState(""),
@@ -1094,13 +1094,6 @@ function App() {
         </section>
       </main>
     );
-  const library = data.games.filter(
-    (g) =>
-      (scope === "All" || (scope === "Global") === (g.status === "global")) &&
-      (g.title + " " + g.category)
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
-  );
   const latest = data.versions.filter(
     (v, i, a) => a.findIndex((x) => x.pc === v.pc) === i,
   );
@@ -1423,40 +1416,15 @@ function App() {
             </>
           )}
           {tab === 1 && (
-            <section>
-              <div className="row">
-                {library.length} games{add("Add game")}
-              </div>
-              <div className="filters">
-                {["All", "Global", "Private"].map((f) => (
-                  <button
-                    key={f}
-                    aria-pressed={scope === f}
-                    onClick={() => setScope(f)}
-                  >
-                    {f}
-                  </button>
-                ))}
-              </div>
-              <label className="search">
-                <Search size={17} />
-                <input
-                  aria-label="Search games"
-                  placeholder="Search games"
-                  value={query}
-                  onChange={(e) => search(e.target.value)}
-                />
-              </label>
-              {!library.length && <p>No games match this view.</p>}
-              {library.map((g) => (
-                <div className="line row" key={g.id}>
-                  <GameInfo game={g} />
-                  <small>
-                    {data.results.filter((r) => r.game === g.id).length} results
-                  </small>
-                </div>
-              ))}
-            </section>
+            <Library
+              games={data.games}
+              results={data.results}
+              build={current}
+              query={query}
+              search={search}
+              request={request}
+              add={add("Add game")}
+            />
           )}
           {tab === 6 && (
             <SearchPage
@@ -1465,7 +1433,6 @@ function App() {
               openHit={(hit) => {
                 if (hit.kind === "Game") {
                   search(hit.title);
-                  setScope("All");
                   go(1);
                 } else if (hit.kind === "Member") {
                   go(4);
