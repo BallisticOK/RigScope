@@ -18,6 +18,8 @@
     "recharts": "^3.11.3"
   },
   "devDependencies": {
+    "@fontsource/barlow": "^6.0.2",
+    "@fontsource/barlow-condensed": "^6.0.2",
     "@playwright/test": "^1.66.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

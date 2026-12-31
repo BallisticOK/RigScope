@@ -20,7 +20,7 @@ test("save and reopen build", async ({ page }) => {
   await page.getByLabel("Source or test method").fill("test only");
   await page.getByText("Save", { exact: true }).click();
   await expect(page.getByText("42 FPS")).toBeVisible();
-  await page.getByRole("button", { name: "Game library" }).click();
+  await page.getByRole("button", { name: "Games", exact: true }).click();
   // A game without artwork still gets a cover, its FPS preset and details.
   await page.getByRole("button", { name: /^42 FPS.*Rust/ }).click();
   const details = page.getByRole("dialog", { name: "Rust" });
@@ -163,7 +163,7 @@ test("a late reply to an old session does not sign out", async ({ page }) => {
   await page.getByLabel("Username").fill(randomUUID().slice(0, 16));
   await page.getByLabel("Password").fill(first);
   await page.getByRole("button", { name: "Create account" }).click();
-  await page.getByRole("button", { name: "Profile" }).click();
+  await page.getByRole("button", { name: "Profile", exact: true }).click();
   await page
     .locator('form[data-path="account/password"] input[name=current]')
     .fill(first);
@@ -340,7 +340,7 @@ test("connect a PC with the companion app", async ({ page }) => {
     headers: { ...headers, Authorization: "Bearer " + token },
   });
   await page.reload();
-  await page.getByRole("button", { name: "Profile" }).click();
+  await page.getByRole("button", { name: "Profile", exact: true }).click();
   await page.getByRole("button", { name: /save as an upgrade/ }).click();
   await expect(page.getByText("Upgrade saved.")).toBeVisible();
   await page.getByRole("button", { name: "Overview" }).click();

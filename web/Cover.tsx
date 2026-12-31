@@ -41,7 +41,7 @@ export function Cover({
     <div
       className="art"
       style={{
-        background: `linear-gradient(135deg, hsl(${hue} 45% 26%), hsl(${hue + 40} 50% 10%))`,
+        background: `hsl(${hue} 28% 20%)`,
       }}
     >
       {image && image !== broken ? (

@@ -54,6 +54,18 @@ While signed in, enter your current password under **Account recovery** and choo
 
 If you forget your password, choose **Use recovery code** on the sign-in page and enter your username, saved code and new password. Recovery requires a code generated in advance. Email recovery is unavailable. Changing or resetting a password invalidates the recovery code and all old sessions. The requesting browser receives a fresh session. Generate a new code afterwards.
 
+## Sign in with Steam
+
+Members can sign in with Steam or connect it under **Profile → Steam**. They enter their password on Steam's own page. RigScope confirms the answer with Steam and stores the Steam ID, owned games and playtime. Disconnecting removes them.
+
+1. Set `PUBLIC_URL` in `.env` to the address members use, such as `https://rigscope.example`. This turns on sign-in.
+2. Create a key at <https://steamcommunity.com/dev/apikey> and set `STEAM_API_KEY`. This turns on the game import.
+3. Run `docker compose up -d`.
+
+Steam only shares a library when **Game details** is public in the member's Steam privacy settings. Libraries refresh once a day when the member visits. **Admin → Steam libraries** lists owned titles that are not global yet, with the number of owners but not their names. Approving a title publishes it and fetches its artwork.
+
+A new account made with Steam has no password. Its owner can set one within 15 minutes of signing in. Accounts with two-factor authentication still need a code after Steam.
+
 ## Optional two-factor authentication
 
 Set a persistent server-only `MFA_KEY` in the private Compose environment before enabling enrollment. Generate it once using `uv run python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` in a private terminal. Keep an encrypted backup separately from PostgreSQL. Restore the same key with the database. Replacing or losing it blocks enrolled accounts, including backup-code use. Without the key new setup is hidden.

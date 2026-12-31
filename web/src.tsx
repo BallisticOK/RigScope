@@ -1,4 +1,11 @@
-﻿import { lazy, Suspense, useState, useEffect, type FormEvent } from "react";
+import {
+  lazy,
+  Suspense,
+  useState,
+  useEffect,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { createRoot } from "react-dom/client";
 import {
   ShieldCheck,
@@ -15,9 +22,21 @@ import {
   MemoryStick,
   HardDrive,
 } from "lucide-react";
+import "@fontsource/barlow/400.css";
+import "@fontsource/barlow/600.css";
+import "@fontsource/barlow-condensed/500.css";
+import "@fontsource/barlow-condensed/700.css";
 import "./style.css";
 import { Forecast, BenchmarkAdmin, type Reviewed } from "./Forecast";
-import { Gpu } from "./Gpu";
+import { Palette, Sections, usePage, type Command } from "./Shell";
+import {
+  outcomes,
+  SteamAdmin,
+  SteamPanel,
+  SteamSignIn,
+  takeOutcome,
+} from "./Steam";
+import type { SteamInfo } from "./steamInfo";
 import { Library } from "./Library";
 import { SearchPage } from "./Search";
 import { Submissions } from "./Submissions";
@@ -334,6 +353,8 @@ type Dashboard = {
   }[];
   benchmarks: Reviewed[];
   mfa: boolean;
+  username: string;
+  password: boolean;
   mfaAvailable: boolean;
   sessions: { id: number; device: string; expires: number; current: boolean }[];
   recoveryUntil: number | null;
@@ -380,16 +401,15 @@ const source = (
 );
 const tabs = [
   "Overview",
-  "Game library",
+  "Games",
   "Build history",
   "Profile",
   "Admin",
   "Analytics",
   "Search",
 ];
-const icons = [Monitor, Gamepad2, History, User, ShieldCheck, ChartColumn];
 // Navigation order. Search opens from the header. Admin only appears for administrators.
-const order = [0, 5, 1, 2, 3, 4];
+const order = [1, 0, 5, 2, 3, 4];
 function NewPassword() {
   return (
     <>
@@ -655,64 +675,73 @@ function AccountSecurity({
   }
   return (
     <div className="security">
-      <Authenticator data={data} request={request} reload={reload} />
+      {data.password ? (
+        <Authenticator data={data} request={request} reload={reload} />
+      ) : (
+        <FirstPassword request={request} reload={reload} />
+      )}
       {notice && (
         <p className="securityNotice" role="status">
           {notice}
         </p>
       )}
-      <section>
-        <h2>Change password</h2>
-        <p>
-          Changing your password signs out other sessions and invalidates your
-          recovery code.
-        </p>
-        <form data-path="account/password" onSubmit={update}>
-          {current}
-          {data.mfa && <FactorField />}
-          <NewPassword />
-          <button className="primary" disabled={saving}>
-            Change password
-          </button>
-        </form>
-      </section>
-      <section>
-        <h2>Account recovery</h2>
-        <p>
-          Save a single-use code offline to reset a forgotten password. It
-          expires in 90 days. Generating another code replaces the old one.
-        </p>
-        {active && (
-          <small>
-            Code expires{" "}
-            {new Date(data.recoveryUntil! * 1000).toLocaleDateString()}
-          </small>
-        )}
-        {code ? (
-          <div className="recovery">
+      {data.password && (
+        <>
+          <section>
+            <h2>Change password</h2>
             <p>
-              Save this code now. It will disappear when you leave this page.
+              Changing your password signs out other sessions and invalidates
+              your recovery code.
             </p>
-            <code>{code}</code>
-            <button
-              onClick={() => {
-                reveal("");
-                tell("");
-              }}
-            >
-              I saved my code
-            </button>
-          </div>
-        ) : (
-          <form data-path="account/recovery" onSubmit={update}>
-            {current}
-            {data.mfa && <FactorField />}
-            <button disabled={saving}>
-              {active ? "Replace recovery code" : "Generate recovery code"}
-            </button>
-          </form>
-        )}
-      </section>
+            <form data-path="account/password" onSubmit={update}>
+              {current}
+              {data.mfa && <FactorField />}
+              <NewPassword />
+              <button className="primary" disabled={saving}>
+                Change password
+              </button>
+            </form>
+          </section>
+          <section>
+            <h2>Account recovery</h2>
+            <p>
+              Save a single-use code offline to reset a forgotten password. It
+              expires in 90 days. Generating another code replaces the old one.
+            </p>
+            {active && (
+              <small>
+                Code expires{" "}
+                {new Date(data.recoveryUntil! * 1000).toLocaleDateString()}
+              </small>
+            )}
+            {code ? (
+              <div className="recovery">
+                <p>
+                  Save this code now. It will disappear when you leave this
+                  page.
+                </p>
+                <code>{code}</code>
+                <button
+                  onClick={() => {
+                    reveal("");
+                    tell("");
+                  }}
+                >
+                  I saved my code
+                </button>
+              </div>
+            ) : (
+              <form data-path="account/recovery" onSubmit={update}>
+                {current}
+                {data.mfa && <FactorField />}
+                <button disabled={saving}>
+                  {active ? "Replace recovery code" : "Generate recovery code"}
+                </button>
+              </form>
+            )}
+          </section>
+        </>
+      )}
       <section>
         <h2>Active sessions</h2>
         <p>
@@ -902,15 +931,87 @@ async function callApi(path: string, body?: object) {
     if (before === posts) return reply;
   }
 }
+const outcome = takeOutcome();
+const latestOf = (all: Snapshot[]) =>
+  all.filter((v, i) => all.findIndex((x) => x.pc === v.pc) === i);
+
+/** What an upgrade changed, compared with the version before it. */
+function Changes({ now, before }: { now: Snapshot; before?: Snapshot }) {
+  if (!before) return <p>First saved version</p>;
+  const parts = [
+    ["CPU", "cpu"],
+    ["GPU", "gpu"],
+    ["Memory", "memory"],
+    ["Storage", "storage"],
+    ["Motherboard", "motherboard"],
+    ["Display", "resolution"],
+  ] as const;
+  const moved = parts.filter(([, k]) => now.spec[k] !== before.spec[k]);
+  if (!moved.length) return <p>No change to the main parts</p>;
+  return (
+    <dl className="diff">
+      {moved.map(([label, k]) => (
+        <div key={k}>
+          <dt>{label}</dt>
+          <dd>
+            <del>{before.spec[k]}</del>
+            <ins>{now.spec[k]}</ins>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function FirstPassword({
+  request,
+  reload,
+}: {
+  request: SecurityRequest;
+  reload: () => Promise<void>;
+}) {
+  const [notice, tell] = useState("");
+  return (
+    <section>
+      <h2>Set a password</h2>
+      <p>
+        You sign in with Steam only. A password gives you a second way in, and
+        you need one for two-factor authentication or to disconnect Steam. Your
+        username is shown under Account.
+      </p>
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          const body = Object.fromEntries(new FormData(e.currentTarget));
+          if (body.password !== body.confirm)
+            return tell("New passwords must match.");
+          try {
+            await request("account/password/first", {
+              password: body.password,
+            });
+            await reload();
+          } catch (error) {
+            tell((error as Error).message);
+          }
+        }}
+      >
+        <NewPassword />
+        <button className="primary">Set password</button>
+      </form>
+      {notice && <p role="alert">{notice}</p>}
+    </section>
+  );
+}
 function App() {
   const [challenge, askFactor] = useState(false);
   const [reset, recover] = useState(false);
-
+  const [tab, go] = usePage();
+  const [steam, setSteam] = useState<SteamInfo>();
+  const [wanted, want] = useState("");
   const [filter, filterBy] = useState("All");
   const [query, search] = useState("");
   const [data, set] = useState<Dashboard | null>(),
     [error, warn] = useState(""),
-    [tab, go] = useState(0),
     [chosen, choose] = useState(0),
     [modal, open] = useState(""),
     [busy, wait] = useState(false),
@@ -934,11 +1035,27 @@ function App() {
     if (!r.ok) throw Error(value.detail || "Request failed");
     return value;
   }
+  const reload = async () => set(await request("dashboard"));
   useEffect(() => {
-    request("dashboard")
-      .then(set)
-      .catch((e) => warn(e.message));
+    reload().catch((e) => warn(e.message));
   }, []);
+  const readSteam = async () => {
+    const info: SteamInfo = await request("steam");
+    setSteam(info);
+    return info;
+  };
+  useEffect(() => {
+    setSteam(undefined);
+    if (!data?.username) return;
+    if (outcomes[outcome]) go(3);
+    readSteam()
+      .then(async (info) => {
+        if (!info.stale) return;
+        await request("steam/refresh", {});
+        await readSteam();
+      })
+      .catch(() => {});
+  }, [data?.username]);
   const current =
     data?.versions.find((v) => v.id === chosen) ?? data?.versions[0];
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -1002,21 +1119,13 @@ function App() {
       <main className="entry">
         <div className="poster">
           {logo}
-          <Gpu />
-          <div>
-            <small>PC PERFORMANCE JOURNAL</small>
-            <h1>
-              What changed
-              <br />
-              since your last build<span>?</span>
-            </h1>
-            <p>
-              Track your hardware upgrades and game benchmarks side by side.
-            </p>
-          </div>
+          <p className="shout">How will your PC run it?</p>
+          <p>
+            See the FPS and system requirements of your games on your own
+            hardware.
+          </p>
         </div>
         <section>
-          <small>RIGSCOPE / ACCOUNT</small>
           <h1>
             {reset
               ? "Reset password"
@@ -1103,13 +1212,14 @@ function App() {
               Use recovery code
             </button>
           )}
+          {!reset && (
+            <SteamSignIn outcome={outcome} request={request} done={reload} />
+          )}
           {source}
         </section>
       </main>
     );
-  const latest = data.versions.filter(
-    (v, i, a) => a.findIndex((x) => x.pc === v.pc) === i,
-  );
+  const latest = latestOf(data.versions);
   const history = data.versions.filter((v) => v.pc === current?.pc);
   const records = data.results.filter((r) => r.version === current?.id);
   const visible = records.filter((r) => filter === "All" || r.kind === filter);
@@ -1128,35 +1238,75 @@ function App() {
       {name}
     </button>
   );
+  const global = data.games.filter((g) => g.status === "global");
+  const start = (name: string) => {
+    warn("");
+    open(name);
+  };
+  const commands: Command[] = [
+    ...order
+      .filter((i) => i !== 4 || data.admin)
+      .map((i) => ({ group: "Page", name: tabs[i], run: () => go(i) })),
+    { group: "Action", name: "Add PC", run: () => start("Add PC") },
+    { group: "Action", name: "Add game", run: () => start("Add game") },
+    { group: "Action", name: "Connect Steam", run: () => go(3) },
+    ...latest.map((v) => ({
+      group: "PC",
+      name: v.spec.name,
+      run: () => {
+        choose(v.id);
+        go(0);
+      },
+    })),
+    ...data.games.map((g) => ({
+      group: "Game",
+      name: g.title,
+      run: () => {
+        search(g.title);
+        go(1);
+      },
+    })),
+  ];
   return (
     <div className="layout">
-      <aside>
+      <Palette
+        commands={commands}
+        fallback={(text) => {
+          want(text);
+          go(6);
+        }}
+      />
+      <header className="bar">
         {logo}
         <nav>
-          {order.map((i) => {
-            if (i === 4 && !data.admin) return null;
-            const t = tabs[i];
-            const Icon = icons[i];
-            return (
+          {order.map((i) =>
+            i === 4 && !data.admin ? null : (
               <button
-                key={t}
-                className={i === tab ? "active" : ""}
+                key={tabs[i]}
+                aria-current={i === tab ? "page" : undefined}
                 onClick={() => {
                   go(i);
                   warn("");
                 }}
               >
-                <Icon size={18} />
-                {t}
+                {tabs[i]}
               </button>
-            );
-          })}
+            ),
+          )}
         </nav>
-        {add("Add PC")}
-      </aside>
-      <main>
-        <header>
-          {source}
+        <div className="tools">
+          <button
+            aria-current={tab === 6 ? "page" : undefined}
+            onClick={() => {
+              want("");
+              go(6);
+              warn("");
+            }}
+          >
+            <Search size={16} />
+            Search
+            <kbd aria-hidden="true">Ctrl K</kbd>
+          </button>
           <select
             aria-label="Selected PC"
             value={current?.pc ?? ""}
@@ -1172,32 +1322,16 @@ function App() {
               </option>
             ))}
           </select>
-          <button
-            aria-pressed={tab === 6}
-            onClick={() => {
-              go(6);
-              warn("");
-            }}
-          >
-            <Search size={16} />
-            Search
-          </button>
-          <button onClick={() => go(3)}>
-            <User size={16} />
-            {data.display}
-          </button>
-        </header>
+          {add("Add PC")}
+        </div>
+      </header>
+      <main>
         <article>
-          <small>
-            {latest.length} PCs　/　{data.games.length} games　/　
-            {data.results.length} results
-          </small>
-          <h1>{tabs[tab]}</h1>
+          <h1 className={tab === 0 && spec ? "crumb" : ""}>{tabs[tab]}</h1>
           {!modal && message}
           {tab === 0 &&
             (!spec ? (
-              <section className="hero">
-                <Gpu />
+              <div className="blank">
                 <h2>Start with your PC</h2>
                 <p>
                   Save your current hardware to track upgrades and compare game
@@ -1207,67 +1341,49 @@ function App() {
                   <button className="primary" onClick={() => go(3)}>
                     Detect my specs
                   </button>
-                  <button
-                    onClick={() => {
-                      warn("");
-                      open("Add PC");
-                    }}
-                  >
-                    Type them in
-                  </button>
+                  <button onClick={() => start("Add PC")}>Type them in</button>
                 </div>
-              </section>
+              </div>
             ) : (
               <>
-                <section className="hero">
-                  <Gpu />
-                  <small>
-                    {spec.status} · Version{" "}
-                    {history.length - history.indexOf(current)} /{" "}
-                    {history.length}
-                  </small>
-                  <h2>{spec.name}</h2>
-                  <p>
-                    {spec.resolution} · {spec.motherboard}
-                  </p>
-                  {current === history[0] ? (
-                    !current.shared && add("Upgrade PC")
-                  ) : (
-                    <button onClick={() => choose(history[0].id)}>
-                      Return to latest
-                    </button>
-                  )}
-                </section>
-                <div className="grid">
-                  {[
-                    ["CPU", spec.cpu],
-                    ["GPU", spec.gpu],
-                    ["Memory", spec.memory],
-                    ["Storage", spec.storage],
-                  ].map(([label, value], i) => {
-                    const Icon = [Cpu, Monitor, MemoryStick, HardDrive][i];
-                    return (
-                      <section key={label}>
-                        <Icon />
-                        <p>{label}</p>
-                        {value}
-                      </section>
-                    );
-                  })}
+                <div className="sheet">
+                  <div>
+                    <h2>{spec.name}</h2>
+                    <p>
+                      {spec.status}, version{" "}
+                      {history.length - history.indexOf(current)} of{" "}
+                      {history.length}, saved {current.created.slice(0, 10)}
+                    </p>
+                    <div className="filters">
+                      {current === history[0] ? (
+                        !current.shared && add("Upgrade PC")
+                      ) : (
+                        <button onClick={() => choose(history[0].id)}>
+                          Return to latest
+                        </button>
+                      )}
+                      {history.length > 1 && (
+                        <button onClick={() => go(2)}>Compare versions</button>
+                      )}
+                    </div>
+                  </div>
+                  <dl>
+                    {[
+                      ["CPU", spec.cpu],
+                      ["GPU", spec.gpu],
+                      ["Memory", spec.memory],
+                      ["Storage", spec.storage],
+                      ["Motherboard", spec.motherboard],
+                      ["Display", spec.resolution],
+                    ].map(([label, value]) => (
+                      <div key={label}>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
                 {spec.notes && <p>{spec.notes}</p>}
-                <PartList parts={spec.parts} />
-                {current && (
-                  <Sharing
-                    key={`sharing-${current.pc}`}
-                    build={current}
-                    request={request}
-                    reload={async () => {
-                      choose(0);
-                      set(await request("dashboard"));
-                    }}
-                  />
-                )}
                 {current && data.games.length > 0 && (
                   <Forecast
                     key={`forecast-${current.id}`}
@@ -1292,10 +1408,7 @@ function App() {
                 )}
                 <section>
                   <div className="row">
-                    <h2>
-                      <ChartColumn />
-                      Performance
-                    </h2>
+                    <h2>Logged results</h2>
                     {current?.shared?.level !== "view" &&
                       (data.games.length ? add("Log result") : add("Add game"))}
                   </div>
@@ -1341,6 +1454,18 @@ function App() {
                     </div>
                   ))}
                 </section>
+                <PartList parts={spec.parts} />
+                {current && (
+                  <Sharing
+                    key={`sharing-${current.pc}`}
+                    build={current}
+                    request={request}
+                    reload={async () => {
+                      choose(0);
+                      set(await request("dashboard"));
+                    }}
+                  />
+                )}
               </>
             ))}
           {tab === 5 &&
@@ -1362,77 +1487,104 @@ function App() {
               </section>
             ))}
           {tab === 4 && data.admin && (
-            <>
-              <ResearchAdmin
-                games={data.games.filter((g) => g.status === "global")}
-                request={request}
-                reload={async () => set(await request("dashboard"))}
-              />
-              <GameAdmin
-                games={data.games.filter((g) => g.status === "global")}
-                request={request}
-                reload={async () => set(await request("dashboard"))}
-              />
-              <AccessPanel
-                data={data}
-                request={request}
-                reload={async () => set(await request("dashboard"))}
-              />
-              <BenchmarkAdmin
-                games={data.games.filter((g) => g.status === "global")}
-                records={data.benchmarks}
-                request={request}
-                reload={async () => set(await request("dashboard"))}
-              />
-              <section>
-                <div className="row">
-                  <h2>Global library</h2>
-                  {add("Publish game")}
-                </div>
-                <p>
-                  {data.games.filter((g) => g.status === "global").length}{" "}
-                  published games · Visible to all members
-                </p>
-              </section>
-              <section>
-                <h2>Review submissions ({data.pending.length})</h2>
-                <p>
-                  Approval shares the title, category and link. Benchmark
-                  records stay private.
-                </p>
-                {!data.pending.length && <p>No games waiting for review.</p>}
-                {data.pending.map((g) => (
-                  <div key={g.id} className="line row">
-                    <div className="gameInfo">
-                      <GameInfo game={g} />
-                      <small>{g.url}</small>
-                    </div>
-                    <div className="row">
-                      {["decline", "approve"].map((action) => (
-                        <form
-                          key={action}
-                          onSubmit={submit}
-                          data-path={"admin/games/" + g.id + "/" + action}
-                        >
-                          <button
-                            disabled={busy}
-                            className={action === "approve" ? "primary" : ""}
-                          >
-                            {action === "approve" ? "Approve" : "Keep private"}
-                          </button>
-                        </form>
+            <Sections
+              items={[
+                [
+                  "Game requests",
+                  <>
+                    <section>
+                      <h2>Review submissions ({data.pending.length})</h2>
+                      <p>
+                        Approval shares the title, category and link. Benchmark
+                        records stay private.
+                      </p>
+                      {!data.pending.length && (
+                        <p>No games waiting for review.</p>
+                      )}
+                      {data.pending.map((g) => (
+                        <div key={g.id} className="line row">
+                          <div className="gameInfo">
+                            <GameInfo game={g} />
+                            <small>{g.url}</small>
+                          </div>
+                          <div className="row">
+                            {["decline", "approve"].map((action) => (
+                              <form
+                                key={action}
+                                onSubmit={submit}
+                                data-path={"admin/games/" + g.id + "/" + action}
+                              >
+                                <button
+                                  disabled={busy}
+                                  className={
+                                    action === "approve" ? "primary" : ""
+                                  }
+                                >
+                                  {action === "approve"
+                                    ? "Approve"
+                                    : "Keep private"}
+                                </button>
+                              </form>
+                            ))}
+                          </div>
+                        </div>
                       ))}
-                    </div>
-                  </div>
-                ))}
-              </section>
-            </>
+                    </section>
+                  </>,
+                ],
+                [
+                  "Steam libraries",
+                  <SteamAdmin request={request} reload={reload} />,
+                ],
+                [
+                  "Research",
+                  <ResearchAdmin
+                    games={global}
+                    request={request}
+                    reload={reload}
+                  />,
+                ],
+                [
+                  "Game catalogue",
+                  <>
+                    <section>
+                      <div className="row">
+                        <h2>Global library</h2>
+                        {add("Publish game")}
+                      </div>
+                      <p>
+                        {global.length} published games, visible to all members
+                      </p>
+                    </section>
+                    <GameAdmin
+                      games={global}
+                      request={request}
+                      reload={reload}
+                    />
+                  </>,
+                ],
+                [
+                  "Benchmarks",
+                  <BenchmarkAdmin
+                    games={global}
+                    records={data.benchmarks}
+                    request={request}
+                    reload={reload}
+                  />,
+                ],
+                [
+                  "Members",
+                  <AccessPanel data={data} request={request} reload={reload} />,
+                ],
+              ]}
+            />
           )}
           {tab === 1 && (
             <Library
               games={data.games}
               results={data.results}
               build={current}
+              steam={steam}
               query={query}
               search={search}
               request={request}
@@ -1441,6 +1593,8 @@ function App() {
           )}
           {tab === 6 && (
             <SearchPage
+              key={wanted}
+              start={wanted}
               admin={data.admin}
               request={request}
               openHit={(hit) => {
@@ -1457,63 +1611,118 @@ function App() {
             />
           )}
           {tab === 2 && (
-            <section>
-              {!current && "Add a PC to begin."}
-              {history.map((v, i) => (
-                <button
-                  key={v.id}
-                  onClick={() => {
-                    choose(v.id);
-                    go(0);
-                  }}
-                >
-                  V{history.length - i} · {v.created.slice(0, 10)} ·{" "}
-                  {v.spec.name} · {v.spec.gpu}
-                </button>
-              ))}
-            </section>
-          )}
-          {tab === 3 && (
             <>
-              <section>
-                <form data-path="profile" onSubmit={submit}>
-                  <label>
-                    Display name
-                    <input
-                      name="display"
-                      defaultValue={data.display}
-                      required
-                    />
-                  </label>
-                  {send("Save profile")}
-                </form>
-              </section>
-              <Devices
-                builds={latest
-                  .filter((v) => !v.shared)
-                  .map((v) => ({ pc: v.pc, name: v.spec.name }))}
-                request={request}
-                reload={async () => set(await request("dashboard"))}
-              />
-              <AccountSecurity
-                data={data}
-                request={request}
-                reload={async () => set(await request("dashboard"))}
-              />
-              <DataTools
-                request={request}
-                reload={async () => set(await request("dashboard"))}
-              />
-              <section>
-                {["logout", "logout?everywhere=true"].map((path, i) => (
-                  <form key={path} data-path={path} onSubmit={submit}>
-                    <button>{i ? "Sign out everywhere" : "Sign out"}</button>
-                  </form>
+              {!current && <p>Add a PC to begin.</p>}
+              <ol className="timeline">
+                {history.map((v, i) => (
+                  <li key={v.id} aria-current={v.id === current?.id}>
+                    <div>
+                      <strong>V{history.length - i}</strong>
+                      <time>{v.created.slice(0, 10)}</time>
+                    </div>
+                    <div>
+                      <h2>{v.spec.gpu}</h2>
+                      <p>
+                        {v.spec.cpu}, {v.spec.memory}
+                      </p>
+                      <Changes now={v} before={history[i + 1]} />
+                    </div>
+                    <button
+                      onClick={() => {
+                        choose(v.id);
+                        go(0);
+                      }}
+                    >
+                      Open V{history.length - i}
+                    </button>
+                  </li>
                 ))}
-              </section>
+              </ol>
             </>
           )}
+          {tab === 3 && (
+            <Sections
+              items={
+                [
+                  [
+                    "Account",
+                    <section>
+                      <h2>{data.display}</h2>
+                      <p>Username: {data.username}</p>
+                      <form data-path="profile" onSubmit={submit}>
+                        <label>
+                          Display name
+                          <input
+                            name="display"
+                            defaultValue={data.display}
+                            required
+                          />
+                        </label>
+                        {send("Save profile")}
+                      </form>
+                      <div className="filters">
+                        {["logout", "logout?everywhere=true"].map((path, i) => (
+                          <form key={path} data-path={path} onSubmit={submit}>
+                            <button>
+                              {i ? "Sign out everywhere" : "Sign out"}
+                            </button>
+                          </form>
+                        ))}
+                      </div>
+                    </section>,
+                  ],
+                  steam &&
+                    (steam.signIn || steam.linked) && [
+                      "Steam",
+                      <>
+                        {outcomes[outcome] && (
+                          <p role="status">{outcomes[outcome]}</p>
+                        )}
+                        <SteamPanel
+                          info={steam}
+                          password={data.password}
+                          mfa={data.mfa}
+                          request={request}
+                          reload={async () => {
+                            await Promise.all([readSteam(), reload()]);
+                          }}
+                        />
+                      </>,
+                    ],
+                  [
+                    "Devices",
+                    <Devices
+                      builds={latest
+                        .filter((v) => !v.shared)
+                        .map((v) => ({ pc: v.pc, name: v.spec.name }))}
+                      request={request}
+                      reload={reload}
+                    />,
+                  ],
+                  [
+                    "Security",
+                    <AccountSecurity
+                      data={data}
+                      request={request}
+                      reload={reload}
+                    />,
+                  ],
+                  [
+                    "Your data",
+                    <DataTools request={request} reload={reload} />,
+                  ],
+                ].filter(Boolean) as [string, ReactNode][]
+              }
+            />
+          )}
         </article>
+        <footer>
+          <span>
+            {latest.length} PCs, {data.games.length} games,{" "}
+            {data.results.length} logged results
+          </span>
+          {source}
+        </footer>
       </main>
       {modal && (
         <dialog

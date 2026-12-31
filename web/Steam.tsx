@@ -215,7 +215,9 @@ export function SteamPanel({
                   <strong>{g.title}</strong>
                   <small>
                     {hours(g.minutes)} ·{" "}
-                    {g.state === "declined" ? "Not added" : "Waiting for review"}
+                    {g.state === "declined"
+                      ? "Not added"
+                      : "Waiting for review"}
                   </small>
                 </div>
               ))}
@@ -248,7 +250,9 @@ export function SteamPanel({
               Disconnect Steam
             </button>
           </div>
-          {!password && <p>Set a password below before you disconnect Steam.</p>}
+          {!password && (
+            <p>Set a password below before you disconnect Steam.</p>
+          )}
           <p>
             {info.synced &&
               `Updated ${new Date(info.synced * 1000).toLocaleString()}. `}

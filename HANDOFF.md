@@ -32,12 +32,14 @@ Snapshot of past work only. Current user instructions and newer commits take pre
 - lookup.py gives AI estimates live web evidence through the bundled SearXNG `search` service. predictions.converse() runs the tool loop, grounded() keeps only FPS values found in the cited text and sets the basis label. Never trust the model for either. Bing returned unrelated decoy pages and several engines block servers, so engines are asked by name in rotation. Games whose details.platforms has no PC entry are skipped (GTA VI is set to consoles). A failed batch is retried once per game before it is marked failed. Prediction revision is 3 and older or empty estimates refresh on request.
 - Database work in background loops runs through asyncio.to_thread. SQLite allows one writer, so waiting on the event loop would block the request that holds the lock.
 - web/Library.tsx is the cover grid and web/Cover.tsx draws a cover when a game has no store artwork. catalog.json holds checked Steam app links. The admin import replaces old search links on games without hand edits and queues a metadata job that fetches artwork.
+- steam.py handles Steam OpenID sign-in, linking and owned games. Attempts live in steam_logins, are single use and bound to one browser by a Lax cookie, and return addresses come only from PUBLIC_URL. An empty users.password means Steam-only. The key goes in a header and must never appear in a URL or log. apps holds each title's review state and owned holds private playtime. Admins see owner counts, never names.
+- The interface uses web/style.css with square corners, hairlines, Barlow fonts and one yellow accent. The operator asked for no glass, bubble or generic AI look. web/Shell.tsx has page addresses, the section index and the Ctrl+K menu. Games are shown as cover grids.
 - search.py builds one list of items from everything the account may see and filters it in Python. A filter hides items without that attribute. New kinds must apply reachable() or visible_games(). Keys of sibling React components need a prefix, because PC and version ids can be equal.
 - sharing.py manages shared PCs. Use core.owned(..., edit=True) for writes and core.usable_games() when attaching a game to a build, so private titles never cross accounts.
 
 ## Verification
 
-Last local run passed 84 pytest tests, Ruff, build and SQLite migrations. CI repeats them, adds the 6 Playwright tests and PostgreSQL, builds the Compose stack and rehearses a backup and restore. Extraction ran against the real provider in a read-only check. No real article has been published through it yet.
+Last local run passed 88 pytest tests, Ruff, build and SQLite migrations. CI repeats them, adds the 7 Playwright tests and PostgreSQL, builds the Compose stack and rehearses a backup and restore. Extraction ran against the real provider in a read-only check. No real article has been published through it yet.
 
 Run in PowerShell from the repository root. Use a fresh terminal without production variables. The migration check below uses a fresh ignored database.
 

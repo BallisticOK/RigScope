@@ -3,8 +3,9 @@ import {
   ArrowUpRight,
   Building2,
   CalendarDays,
+  Clock,
   Gamepad2,
-  Gauge,
+  LibraryBig,
   Lock,
   Monitor,
   Search,
@@ -14,6 +15,7 @@ import {
 import { Cover, look } from "./Cover";
 import { basis, type Feed } from "./Forecast";
 import type { GameRow } from "./Research";
+import { hours, type SteamInfo } from "./steamInfo";
 
 type Speed = { low: number; high: number; from: string };
 type Result = { version: number; game: number; fps: number; preset: string };
@@ -21,6 +23,7 @@ type Props = {
   games: GameRow[];
   results: Result[];
   build?: { id: number; spec: { name: string; gpu: string } };
+  steam?: SteamInfo;
   query: string;
   search: (text: string) => void;
   request: (path: string) => Promise<Feed>;
@@ -64,6 +67,7 @@ export function Library({
   games,
   results,
   build,
+  steam,
   query,
   search,
   request,
@@ -74,6 +78,10 @@ export function Library({
   const [preset, choose] = useState("High");
   const [order, sort] = useState("title");
   const [open, show] = useState(0);
+  const [view, setView] = useState(
+    () => localStorage.getItem("library") ?? "covers",
+  );
+  const played = (g: GameRow) => steam?.owned[g.id];
   useEffect(() => {
     let closed = false;
     set(undefined);
@@ -105,7 +113,9 @@ export function Library({
         (!category ||
           (category === "private"
             ? g.status !== "global"
-            : g.category === category)) &&
+            : category === "steam"
+              ? !!played(g)
+              : g.category === category)) &&
         `${g.title} ${g.category} ${g.details?.genre ?? ""}`
           .toLowerCase()
           .includes(typed),
@@ -113,9 +123,13 @@ export function Library({
     .sort((a, b) =>
       order === "fps"
         ? middle(b) - middle(a)
-        : order === "released"
-          ? (b.details?.released ?? "").localeCompare(a.details?.released ?? "")
-          : a.title.localeCompare(b.title),
+        : order === "played"
+          ? (played(b)?.minutes ?? -1) - (played(a)?.minutes ?? -1)
+          : order === "released"
+            ? (b.details?.released ?? "").localeCompare(
+                a.details?.released ?? "",
+              )
+            : a.title.localeCompare(b.title),
     );
   const chosen = games.find((g) => g.id === open);
   return (
@@ -144,6 +158,7 @@ export function Library({
             <option value="title">Name</option>
             <option value="fps">Highest FPS</option>
             <option value="released">Newest release</option>
+            {steam?.linked && <option value="played">Most played</option>}
           </select>
         </label>
         {add}
@@ -166,6 +181,15 @@ export function Library({
             </button>
           );
         })}
+        {!!steam?.total && (
+          <button
+            aria-pressed={category === "steam"}
+            onClick={() => pick("steam")}
+          >
+            <LibraryBig size={16} />
+            Owned on Steam
+          </button>
+        )}
         {hasPrivate && (
           <button
             aria-pressed={category === "private"}
@@ -176,43 +200,101 @@ export function Library({
           </button>
         )}
       </div>
-      <p role="status">
-        {shown.length} {shown.length === 1 ? "game" : "games"}
-        {build && ` · average FPS on ${build.spec.name} at ${preset}`}
-      </p>
+      <div className="row">
+        <p role="status">
+          {shown.length} {shown.length === 1 ? "game" : "games"}
+          {build && `, average FPS on ${build.spec.name} at ${preset}`}
+        </p>
+        <div className="switch">
+          {["covers", "table"].map((v) => (
+            <button
+              key={v}
+              aria-pressed={view === v}
+              onClick={() => {
+                setView(v);
+                localStorage.setItem("library", v);
+              }}
+            >
+              {v === "covers" ? "Covers" : "Table"}
+            </button>
+          ))}
+        </div>
+      </div>
       {!shown.length && <p>No games match this view.</p>}
-      <div className="covers">
-        {shown.map((g) => {
-          const { Icon } = look(g.category);
-          const v = speeds.get(g.id);
-          return (
-            <button className="tile" key={g.id} onClick={() => show(g.id)}>
-              <Cover game={g} />
-              {v && <b className="fps">{range(v)} FPS</b>}
-              <div className="gameInfo">
+      {view === "covers" ? (
+        <div className="covers">
+          {shown.map((g) => {
+            const v = speeds.get(g.id);
+            const time = played(g);
+            return (
+              <button className="tile" key={g.id} onClick={() => show(g.id)}>
+                <Cover game={g} />
+                <div className="fps">
+                  {v ? (
+                    <>
+                      <b>{range(v)}</b> FPS
+                    </>
+                  ) : (
+                    "No FPS yet"
+                  )}
+                </div>
                 <strong>{g.title}</strong>
                 <em>
-                  <Icon size={15} />
-                  {g.details?.genre || g.category || "Game"}
+                  {[
+                    time && `${hours(time.minutes)} played`,
+                    g.status === "pending" && "Private, awaiting review",
+                    g.status === "private" && "Private",
+                    !time && (g.details?.genre || g.category),
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}
                 </em>
-                {g.status !== "global" && (
-                  <em>
-                    <Lock size={15} />
-                    {g.status === "pending"
-                      ? "Private · awaiting review"
-                      : "Private"}
-                  </em>
-                )}
-              </div>
-            </button>
-          );
-        })}
-      </div>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="scroll">
+          <table className="games">
+            <thead>
+              <tr>
+                <th>Game</th>
+                <th>Average FPS</th>
+                <th>Evidence</th>
+                <th>Genre</th>
+                <th>Released</th>
+                {steam?.linked && <th>Played</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((g) => {
+                const v = speeds.get(g.id);
+                const time = played(g);
+                return (
+                  <tr key={g.id}>
+                    <td>
+                      <button onClick={() => show(g.id)}>{g.title}</button>
+                    </td>
+                    <td>{v ? <b>{range(v)}</b> : "None yet"}</td>
+                    <td>{v?.from}</td>
+                    <td>{g.details?.genre || g.category}</td>
+                    <td>{g.details?.released}</td>
+                    {steam?.linked && (
+                      <td>{time ? hours(time.minutes) : "Not owned"}</td>
+                    )}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
       {chosen && (
         <GameDialog
           game={chosen}
           speeds={presets.map((p) => [p, speed(chosen.id, p, own, feed)])}
           pc={build?.spec.name}
+          played={played(chosen)}
           close={() => show(0)}
         />
       )}
@@ -224,11 +306,13 @@ function GameDialog({
   game: g,
   speeds,
   pc,
+  played,
   close,
 }: {
   game: GameRow;
   speeds: [string, Speed | undefined][];
   pc?: string;
+  played?: SteamInfo["owned"][string];
   close: () => void;
 }) {
   const d = g.details ?? {};
@@ -238,6 +322,12 @@ function GameDialog({
     [CalendarDays, "Released", d.released],
     [Building2, "Developer", d.developer],
     [Monitor, "Runs on", d.platforms],
+    [Clock, "Played on Steam", played && hours(played.minutes)],
+    [
+      CalendarDays,
+      "Last played",
+      played?.played && new Date(played.played * 1000).toLocaleDateString(),
+    ],
   ] as const;
   return (
     <dialog
@@ -268,10 +358,7 @@ function GameDialog({
               ),
           )}
         </div>
-        <h3>
-          <Gauge size={18} />
-          {pc ? `Average FPS on ${pc}` : "Average FPS"}
-        </h3>
+        <h3>{pc ? `Average FPS on ${pc}` : "Average FPS"}</h3>
         {known.map(([p, v]) => (
           <div className="line row" key={p}>
             <div className="gameInfo">
@@ -291,7 +378,7 @@ function GameDialog({
         {(["minimum", "recommended"] as const).map(
           (k) =>
             d.requirements?.[k] && (
-              <details key={k}>
+              <details key={k} open>
                 <summary>
                   {k === "minimum" ? "Minimum" : "Recommended"} requirements
                 </summary>

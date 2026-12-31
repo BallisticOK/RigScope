@@ -112,8 +112,8 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [31. Monitoring and operational health](#31-monitoring-and-operational-health) | 19 | 0 |
 | [32. External integration and plugin architecture](#32-external-integration-and-plugin-architecture) | 17 | 1 |
 | [33. Advanced search, saved views and personalisation](#33-advanced-search-saved-views-and-personalisation) | 16 | 0 |
-| [34. Future feature architecture](#34-future-feature-architecture) | 21 | 0 |
-| [35. UI/UX finishing requirements](#35-uiux-finishing-requirements) | 26 | 0 |
+| [34. Future feature architecture](#34-future-feature-architecture) | 20 | 1 |
+| [35. UI/UX finishing requirements](#35-uiux-finishing-requirements) | 25 | 1 |
 | [36. Final security and delivery requirements](#36-final-security-and-delivery-requirements) | 33 | 0 |
 | [37. RigScope Desktop — Official PC Companion Application](#37-rigscope-desktop--official-pc-companion-application) | 217 | 0 |
 | [38. Desktop-to-web integration](#38-desktop-to-web-integration) | 10 | 0 |
@@ -1464,7 +1464,7 @@ This section tracks compatibility decisions. It does not commit the current rele
 - [ ] Linux hardware detection agent. <!-- plan:1408 -->
 - [ ] macOS hardware detection agent. <!-- plan:1409 -->
 - [ ] Automatic benchmark execution. <!-- plan:1410 -->
-- [ ] Integration with Steam libraries. <!-- plan:1411 -->
+- [x] Integration with Steam libraries. <!-- plan:1411 -->
 - [ ] Integration with game launchers. <!-- plan:1412 -->
 - [ ] Public PC profile pages. <!-- plan:1413 -->
 - [ ] Public benchmark sharing. <!-- plan:1414 -->
@@ -1502,7 +1502,7 @@ This section tracks compatibility decisions. It does not commit the current rele
 - [ ] Tooltips for technical metrics. <!-- plan:1446 -->
 - [ ] Responsive charts. <!-- plan:1447 -->
 - [ ] Clear data labels. <!-- plan:1448 -->
-- [ ] Consistent iconography. <!-- plan:1449 -->
+- [x] Consistent iconography. <!-- plan:1449 -->
 - [ ] Accessible colour contrast. <!-- plan:1450 -->
 - [ ] Keyboard navigation. <!-- plan:1451 -->
 - [ ] Screen-reader-friendly controls. <!-- plan:1452 -->

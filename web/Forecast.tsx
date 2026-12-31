@@ -1,5 +1,4 @@
 ﻿import { useState, useEffect, type FormEvent } from "react";
-import { Gauge } from "lucide-react";
 import { Cover } from "./Cover";
 import type { GameDetails } from "./Research";
 
@@ -186,16 +185,18 @@ export function Forecast({
       results.has(g.id) &&
       !matchedGames.includes(g),
   );
+  const most = Math.max(
+    120,
+    ...visible.map((g) => results.get(g.id)?.prediction.high ?? 0),
+  );
+  const at = (fps: number) => `${(fps / most) * 100}%`;
   const waiting = visible.filter(
     (g) => results.get(g.id)?.state === "queued",
   ).length;
   return (
     <section className="forecast">
       <div className="row">
-        <h2>
-          <Gauge />
-          Performance forecast
-        </h2>
+        <h2>Performance forecast</h2>
         <small>{resolution} · Native</small>
       </div>
       <p>
@@ -299,18 +300,14 @@ export function Forecast({
           ai={results.get(r.game)}
         />
       ))}
-      <div className="covers">
+      <Totals items={visible.map((g) => results.get(g.id)!)} />
+      <div className="board">
         {visible.map((g) => {
           const item = results.get(g.id)!;
           const v = item.prediction;
           return (
-            <div className="tile" key={g.id}>
+            <div className="run" key={g.id}>
               <Cover game={g} />
-              {item.state === "ready" && (
-                <b className="fps">
-                  {v.low}–{v.high} FPS
-                </b>
-              )}
               <div className="gameInfo">
                 <strong>{g.title}</strong>
                 {item.previous && (
@@ -379,7 +376,22 @@ export function Forecast({
                   </small>
                 )}
               </div>
-              {item.state !== "ready" && (
+              {item.state === "ready" && v.low && v.high ? (
+                <>
+                  <div className="track" aria-hidden="true">
+                    <i style={{ left: at(60) }} />
+                    <span
+                      style={{
+                        left: at(v.low),
+                        width: `${((v.high - v.low) / most) * 100}%`,
+                      }}
+                    />
+                  </div>
+                  <b>
+                    {v.low}–{v.high} FPS
+                  </b>
+                </>
+              ) : (
                 <span className="note">
                   {item.state === "unknown"
                     ? "No estimate · not out on PC, or no usable data"
@@ -393,6 +405,40 @@ export function Forecast({
         })}
       </div>
     </section>
+  );
+}
+
+/** Summary of the finished AI ranges, judged by their midpoints. */
+function Totals({ items }: { items: Item[] }) {
+  const done = items.flatMap(({ prediction: p }) =>
+    p.low && p.high ? [{ fps: (p.low + p.high) / 2, limit: p.limit }] : [],
+  );
+  if (done.length < 3) return null;
+  const sorted = done.map((x) => x.fps).sort((a, b) => a - b);
+  const median = Math.round(sorted[Math.floor(sorted.length / 2)]);
+  const count = (limit: string) => done.filter((x) => x.limit === limit).length;
+  return (
+    <dl className="stats">
+      <div>
+        <dt>Typical FPS</dt>
+        <dd>{median}</dd>
+      </div>
+      <div>
+        <dt>Games around 60 FPS or more</dt>
+        <dd>
+          {sorted.filter((x) => x >= 60).length}
+          <small> of {done.length}</small>
+        </dd>
+      </div>
+      <div>
+        <dt>Held back by the GPU</dt>
+        <dd>{count("GPU")}</dd>
+      </div>
+      <div>
+        <dt>Held back by the CPU</dt>
+        <dd>{count("CPU")}</dd>
+      </div>
+    </dl>
   );
 }
 

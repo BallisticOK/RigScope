@@ -71,17 +71,17 @@ type Logged = {
 const COLORS = ["#00a888", "#e76624", "#338ced", "#e24d8b"];
 const PRESETS = ["Low", "Medium", "High", "Ultra"];
 const SIZES = ["1280x720", "1920x1080", "2560x1440"];
-const INK = "#a4afb2";
-const RULE = "#293032";
+const INK = "#a3a5a9";
+const RULE = "#303236";
 const axis = { stroke: RULE, tick: { fill: INK, fontSize: 12 } };
-const bubble = {
+const tooltip = {
   contentStyle: {
-    background: "#0d1113",
+    background: "#1b1c1f",
     border: "1px solid " + RULE,
-    borderRadius: 8,
+    borderRadius: 0,
   },
-  labelStyle: { color: "#eff3f3" },
-  itemStyle: { color: "#eff3f3" },
+  labelStyle: { color: "#f4f4f1" },
+  itemStyle: { color: "#f4f4f1" },
   cursor: { fill: "#ffffff0a", stroke: RULE },
 };
 const legend = (value: string) => <em className="legend">{value}</em>;
@@ -296,7 +296,7 @@ export function Analytics({
               tickFormatter={(t) => (t.length > 15 ? t.slice(0, 14) + "…" : t)}
             />
             <YAxis {...axis} />
-            <Tooltip {...bubble} formatter={tip as never} />
+            <Tooltip {...tooltip} formatter={tip as never} />
             {builds.length > 1 && (
               <Legend formatter={legend} itemSorter={null} />
             )}
@@ -306,13 +306,13 @@ export function Analytics({
                 dataKey={"v" + b.version}
                 name={named.get(b.version)}
                 fill={color(b.version)}
-                radius={[4, 4, 0, 0]}
+                radius={0}
                 maxBarSize={26}
                 isAnimationActive={false}
               >
                 <ErrorBar
                   dataKey={"e" + b.version}
-                  stroke="#eff3f3"
+                  stroke="#f4f4f1"
                   strokeWidth={1}
                   width={3}
                   opacity={0.55}
@@ -490,7 +490,7 @@ export function Analytics({
                   <CartesianGrid stroke={RULE} vertical={false} />
                   <XAxis dataKey="name" {...axis} />
                   <YAxis {...axis} />
-                  <Tooltip {...bubble} formatter={tip as never} />
+                  <Tooltip {...tooltip} formatter={tip as never} />
                   {builds.length > 1 && (
                     <Legend formatter={legend} itemSorter={null} />
                   )}
@@ -539,7 +539,7 @@ export function Analytics({
                     tick={false}
                     axisLine={false}
                   />
-                  <Tooltip {...bubble} formatter={(v) => v + "%"} />
+                  <Tooltip {...tooltip} formatter={(v) => v + "%"} />
                   {known.length > 1 && (
                     <Legend formatter={legend} itemSorter={null} />
                   )}
@@ -570,14 +570,14 @@ export function Analytics({
                 <CartesianGrid stroke={RULE} vertical={false} />
                 <XAxis dataKey="name" {...axis} />
                 <YAxis {...axis} />
-                <Tooltip {...bubble} />
+                <Tooltip {...tooltip} />
                 <Legend formatter={legend} itemSorter={null} />
                 <Bar
                   dataKey="average"
                   name="Average"
                   fill={COLORS[0]}
                   maxBarSize={26}
-                  radius={[4, 4, 0, 0]}
+                  radius={0}
                   isAnimationActive={false}
                 />
                 <Bar
@@ -585,7 +585,7 @@ export function Analytics({
                   name="1% low"
                   fill={COLORS[1]}
                   maxBarSize={26}
-                  radius={[4, 4, 0, 0]}
+                  radius={0}
                   isAnimationActive={false}
                 />
               </BarChart>
@@ -667,7 +667,7 @@ export function Analytics({
                 <XAxis dataKey="name" {...axis} />
                 <YAxis {...axis} />
                 <Tooltip
-                  {...bubble}
+                  {...tooltip}
                   formatter={
                     ((
                       v: number,

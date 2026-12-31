@@ -63,15 +63,19 @@ const orders: Choice[] = [
 ];
 
 export function SearchPage({
+  start = "",
   admin,
   request,
   openHit,
 }: {
+  start?: string;
   admin: boolean;
   request: (path: string) => Promise<Page>;
   openHit: (hit: Hit) => void;
 }) {
-  const [filters, set] = useState<Record<string, string>>({});
+  const [filters, set] = useState<Record<string, string>>(
+    start ? { q: start } : {},
+  );
   const [page, turn] = useState(1);
   const [found, show] = useState<Page>();
   const [notice, tell] = useState("");
