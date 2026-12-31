@@ -18,6 +18,7 @@ import {
 import "./style.css";
 import { Forecast, BenchmarkAdmin, type Reviewed } from "./Forecast";
 import { Gpu } from "./Gpu";
+import { SearchPage } from "./Search";
 import { Submissions } from "./Submissions";
 import {
   Devices,
@@ -383,9 +384,10 @@ const tabs = [
   "Profile",
   "Admin",
   "Analytics",
+  "Search",
 ];
 const icons = [Monitor, Gamepad2, History, User, ShieldCheck, ChartColumn];
-// Navigation order. Admin only appears for administrators.
+// Navigation order. Search opens from the header. Admin only appears for administrators.
 const order = [0, 5, 1, 2, 3, 4];
 function NewPassword() {
   return (
@@ -1164,6 +1166,16 @@ function App() {
               </option>
             ))}
           </select>
+          <button
+            aria-pressed={tab === 6}
+            onClick={() => {
+              go(6);
+              warn("");
+            }}
+          >
+            <Search size={16} />
+            Search
+          </button>
           <button onClick={() => go(3)}>
             <User size={16} />
             {data.display}
@@ -1241,7 +1253,7 @@ function App() {
                 <PartList parts={spec.parts} />
                 {current && (
                   <Sharing
-                    key={current.pc}
+                    key={`sharing-${current.pc}`}
                     build={current}
                     request={request}
                     reload={async () => {
@@ -1252,7 +1264,7 @@ function App() {
                 )}
                 {current && data.games.length > 0 && (
                   <Forecast
-                    key={current.id}
+                    key={`forecast-${current.id}`}
                     version={current.id}
                     cpu={spec.cpu}
                     gpu={spec.gpu}
@@ -1445,6 +1457,24 @@ function App() {
                 </div>
               ))}
             </section>
+          )}
+          {tab === 6 && (
+            <SearchPage
+              admin={data.admin}
+              request={request}
+              openHit={(hit) => {
+                if (hit.kind === "Game") {
+                  search(hit.title);
+                  setScope("All");
+                  go(1);
+                } else if (hit.kind === "Member") {
+                  go(4);
+                } else {
+                  choose(hit.id!);
+                  go(0);
+                }
+              }}
+            />
           )}
           {tab === 2 && (
             <section>

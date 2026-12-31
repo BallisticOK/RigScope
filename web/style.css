@@ -601,7 +601,7 @@ nav {
 }
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 14px;
 }
 .tiles section {
@@ -741,4 +741,24 @@ a.button {
 a.button:hover {
   background: #1a322e;
   color: var(--mint);
+}
+
+.searchFilters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.searchFilters select,
+.searchFilters input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }

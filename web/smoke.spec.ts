@@ -20,6 +20,24 @@ test("save and reopen build", async ({ page }) => {
   await page.getByLabel("Source or test method").fill("test only");
   await page.getByText("Save", { exact: true }).click();
   await expect(page.getByText("42 FPS")).toBeVisible();
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.getByText(/Share this PC/)).toHaveCount(0);
+  await page.getByLabel("Search everything").fill("rust");
+  await expect(page.getByText("2 matches")).toBeVisible();
+  await page.getByText("Filters", { exact: true }).click();
+  await page.getByLabel("Show").selectOption("FPS");
+  await expect(page.getByText("1 match", { exact: true })).toBeVisible();
+  await expect(page.getByText("42 FPS")).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 812 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(375);
+  await page.screenshot({ path: "test-results/search.png", fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.getByRole("button", { name: "Open Rust" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Overview", exact: true }),
+  ).toBeVisible();
   const saved = await (
     await page.request.get("http://127.0.0.1:8764/api/dashboard")
   ).json();

@@ -93,7 +93,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [12. Admin dashboard](#12-admin-dashboard) | 16 | 21 |
 | [13. Automated research and weekly updates](#13-automated-research-and-weekly-updates) | 3 | 19 |
 | [14. AI-assisted research](#14-ai-assisted-research) | 8 | 7 |
-| [15. Search and filtering](#15-search-and-filtering) | 18 | 0 |
+| [15. Search and filtering](#15-search-and-filtering) | 0 | 18 |
 | [16. Export and import](#16-export-and-import) | 2 | 6 |
 | [17. API](#17-api) | 7 | 9 |
 | [18. Docker and Dockge deployment](#18-docker-and-dockge-deployment) | 6 | 30 |
@@ -737,27 +737,27 @@ The server operator can configure an HTTPS endpoint and model through the enviro
 
 **Implement global search for** <!-- plan:621 -->
 
-- [ ] Extend game library search to global search. <!-- plan:622 -->
-- [ ] CPUs. <!-- plan:623 -->
-- [ ] GPUs. <!-- plan:624 -->
-- [ ] PCs. <!-- plan:625 -->
-- [ ] Benchmark records. <!-- plan:626 -->
-- [ ] Integrate the admin username search into global search. <!-- plan:627 -->
+- [x] Extend game library search to global search. <!-- plan:622 -->
+- [x] CPUs. <!-- plan:623 -->
+- [x] GPUs. <!-- plan:624 -->
+- [x] PCs. <!-- plan:625 -->
+- [x] Benchmark records. <!-- plan:626 -->
+- [x] Integrate the admin username search into global search. <!-- plan:627 -->
 
 **Provide advanced filters** <!-- plan:629 -->
 
-- [ ] Platform. <!-- plan:630 -->
-- [ ] Manufacturer. <!-- plan:631 -->
-- [ ] CPU. <!-- plan:632 -->
-- [ ] GPU. <!-- plan:633 -->
-- [ ] RAM. <!-- plan:634 -->
-- [ ] Resolution. <!-- plan:635 -->
-- [ ] Graphics preset. <!-- plan:636 -->
-- [ ] FPS range. <!-- plan:637 -->
-- [ ] Benchmark confidence. <!-- plan:638 -->
-- [ ] Extend the existing estimate and measurement filter to global search. <!-- plan:639 -->
-- [ ] Release date. <!-- plan:640 -->
-- [ ] Allow sorting and pagination. <!-- plan:642 -->
+- [x] Platform. <!-- plan:630 -->
+- [x] Manufacturer. <!-- plan:631 -->
+- [x] CPU. <!-- plan:632 -->
+- [x] GPU. <!-- plan:633 -->
+- [x] RAM. <!-- plan:634 -->
+- [x] Resolution. <!-- plan:635 -->
+- [x] Graphics preset. <!-- plan:636 -->
+- [x] FPS range. <!-- plan:637 -->
+- [x] Benchmark confidence. <!-- plan:638 -->
+- [x] Extend the existing estimate and measurement filter to global search. <!-- plan:639 -->
+- [x] Release date. <!-- plan:640 -->
+- [x] Allow sorting and pagination. <!-- plan:642 -->
 
 <!-- plan:646 -->
 
