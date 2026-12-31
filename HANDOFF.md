@@ -6,7 +6,7 @@ Snapshot of past work only. Current user instructions and newer commits take pre
 ## Resume here
 
 - Releases are deployed from main. The operator gave standing permission for SSH and sudo for routine updates of this site on 2026-12-31. Destructive or unrelated work still needs approval. Compare the served asset and schema version with main to see what is live.
-- Real provider check on 2026-12-31: a control table gave 3 of 3 correct results and ignored an injected instruction and a calculator figure. Most review sites refuse automated reading or publish charts as images, so scraping alone will not build the benchmark database. The recommended next step for accuracy is member-submitted measurements with moderation (section 27).
+- Real provider check on 2026-12-31: a control table gave 3 of 3 correct results and ignored an injected instruction and a calculator figure. Most review sites refuse automated reading or publish charts as images, so scraping alone will not build the benchmark database. Member-submitted measurements are the practical source for newer hardware. Next, recalibrate the model once enough are approved.
 - [plan.md](plan.md) is the 39-section specification. [TODO.md](TODO.md) is the public checklist with a phase overview, per-section counts and source line comments. Keep the counts and checkboxes in sync. Entries overlap and include optional requirements. Counts do not measure product completion.
 - Phase 1 is incomplete despite some later features being live. The user wants continued implementation, frequent progress updates, working deployments and an accurate public TODO. Their highest recent priority is trustworthy FPS estimates for each CPU and GPU combination without requiring users to run tests.
 - FPS accuracy now has a measured baseline. See README and data/README.md. Next steps for accuracy: configure SEARCH_PROVIDER, collect reviewed results for hardware newer than mid-2020, then recalibrate against them. The AI ranges themselves have never been validated.
@@ -28,11 +28,12 @@ Snapshot of past work only. Current user instructions and newer commits take pre
 - research.check() rejects any proposed result whose quote is not on the page. evidence.py owns publication, matching and change history. analytics.py ranks evidence per cell. portability.py exports and imports account data.
 
 - devices.py pairs the Windows companion in agent/. Detected changes wait in devices.pending for the owner. agent/build.py must use Python 3.12 because PyInstaller 6.16 cannot bundle Tcl 9, and it starts the finished file to prove it works. Tag companion-vX.Y.Z to release.
+- submissions.py takes measured FPS from members. Results join the findings queue with submitter set and no run, and only an admin approval publishes them. Published member results carry member: true and no source URL, so rechecks skip them. One active result per member and configuration.
 - sharing.py manages shared PCs. Use core.owned(..., edit=True) for writes and core.usable_games() when attaching a game to a build, so private titles never cross accounts.
 
 ## Verification
 
-Last local run passed 71 pytest tests, Ruff, build and SQLite migrations. CI repeats them, adds the 6 Playwright tests and PostgreSQL, builds the Compose stack and rehearses a backup and restore. Extraction ran against the real provider in a read-only check. No real article has been published through it yet.
+Last local run passed 72 pytest tests, Ruff, build and SQLite migrations. CI repeats them, adds the 6 Playwright tests and PostgreSQL, builds the Compose stack and rehearses a backup and restore. Extraction ran against the real provider in a read-only check. No real article has been published through it yet.
 
 Run in PowerShell from the repository root. Use a fresh terminal without production variables. The migration check below uses a fresh ignored database.
 

@@ -490,7 +490,10 @@ def schedule():
         added = 0
         for row in c.execute(
             s.select(benchmarks)
-            .where(benchmarks.c.active_key.is_not(None))
+            .where(
+                benchmarks.c.active_key.is_not(None),
+                benchmarks.c.details["source"].as_string().is_not(None),
+            )
             .order_by(s.func.coalesce(benchmarks.c.checked, 0))
             .limit(room)
         ).all():

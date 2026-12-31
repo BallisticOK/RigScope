@@ -27,7 +27,7 @@ class Reference(BaseModel):
     fps: float = Field(gt=0, le=2000)
     low1: float | None = Field(default=None, gt=0, le=2000)
     low01: float | None = Field(default=None, gt=0, le=2000)
-    source: HttpUrl
+    source: HttpUrl | None = None
     published: date
     method: Text
     version: str = Field(default="", max_length=80)
@@ -73,27 +73,39 @@ def log_change(c, entity, target, changed, source):
     )
 
 
-def publish(c, u, data):
+def ordered(data):
+    lows = [x for x in (data.fps, data.low1, data.low01) if x is not None]
+    if lows != sorted(lows, reverse=True):
+        raise HTTPException(422, "Lows cannot be higher than the average")
+
+
+def publish(c, u, data, submitter=None):
+    """A result needs a public source unless a member submitted it for review."""
     if not c.scalar(
         s.select(games.c.id).where(games.c.id == data.game, games.c.status == "global")
     ):
         raise HTTPException(404, "Choose a global game")
-    if (
-        data.published > datetime.now(UTC).date()
-        or data.source.scheme != "https"
-        or data.source.username
-        or data.source.password
+    if submitter:
+        data.source = None
+    if data.published > datetime.now(UTC).date() or (
+        not submitter
+        and (
+            not data.source
+            or data.source.scheme != "https"
+            or data.source.username
+            or data.source.password
+        )
     ):
         raise HTTPException(422, "Check the source URL and publication date")
-    lows = [x for x in (data.fps, data.low1, data.low01) if x is not None]
-    if lows != sorted(lows, reverse=True):
-        raise HTTPException(422, "Lows cannot be higher than the average")
+    ordered(data)
     details = data.model_dump(mode="json")
+    if submitter:
+        details["member"] = True
     validate_spec(details)
     sig = signature(details)
-    unique = digest(
-        json.dumps([data.game, sig, data.preset, str(data.source).split("#")[0]])
-    )
+    # One active result per member and configuration, so nobody can outvote others.
+    origin = f"member:{submitter}" if submitter else str(data.source).split("#")[0]
+    unique = digest(json.dumps([data.game, sig, data.preset, origin]))
     try:
         with c.begin_nested():
             bid = c.execute(

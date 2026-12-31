@@ -18,6 +18,7 @@ import {
 import "./style.css";
 import { Forecast, BenchmarkAdmin, type Reviewed } from "./Forecast";
 import { Gpu } from "./Gpu";
+import { Submissions } from "./Submissions";
 import {
   Devices,
   nestParts,
@@ -1260,6 +1261,15 @@ function App() {
                     games={data.games}
                     request={request}
                     readOnly={current.shared?.level === "view"}
+                  />
+                )}
+                {current && !current.shared && (
+                  <Submissions
+                    key={"s" + current.id}
+                    version={current.id}
+                    games={data.games.filter((g) => g.status === "global")}
+                    request={request}
+                    reload={async () => set(await request("dashboard"))}
                   />
                 )}
                 <section>

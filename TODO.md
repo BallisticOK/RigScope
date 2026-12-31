@@ -86,7 +86,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [5. Hardware and PC management](#5-hardware-and-pc-management) | 17 | 33 |
 | [6. Hardware database](#6-hardware-database) | 4 | 16 |
 | [7. Game database and universal game URL importer](#7-game-database-and-universal-game-url-importer) | 9 | 20 |
-| [8. Automated benchmark research engine](#8-automated-benchmark-research-engine) | 21 | 20 |
+| [8. Automated benchmark research engine](#8-automated-benchmark-research-engine) | 20 | 21 |
 | [9. FPS estimation engine](#9-fps-estimation-engine) | 13 | 23 |
 | [10. Advanced dashboard](#10-advanced-dashboard) | 19 | 13 |
 | [11. Advanced graphs and visualisations](#11-advanced-graphs-and-visualisations) | 3 | 19 |
@@ -105,7 +105,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [24. Advanced security, privacy and protection requirements](#24-advanced-security-privacy-and-protection-requirements) | 51 | 22 |
 | [25. Data integrity, provenance and benchmark trust](#25-data-integrity-provenance-and-benchmark-trust) | 42 | 0 |
 | [26. Windows RigScope Agent](#26-windows-rigscope-agent) | 9 | 44 |
-| [27. Optional real benchmark collection](#27-optional-real-benchmark-collection) | 24 | 0 |
+| [27. Optional real benchmark collection](#27-optional-real-benchmark-collection) | 6 | 18 |
 | [28. Smart hardware upgrade recommendations](#28-smart-hardware-upgrade-recommendations) | 19 | 1 |
 | [29. Smart notifications and alerts](#29-smart-notifications-and-alerts) | 16 | 0 |
 | [30. Backup, recovery and disaster protection](#30-backup-recovery-and-disaster-protection) | 14 | 0 |
@@ -419,7 +419,7 @@ Records can be entered manually. Automated source discovery and verification are
 - [x] Hardware review websites. <!-- plan:301 -->
 - [ ] Gaming performance databases. <!-- plan:302 -->
 - [x] Public benchmark datasets. <!-- plan:303 -->
-- [ ] Community benchmark submissions. <!-- plan:304 -->
+- [x] Community benchmark submissions. <!-- plan:304 -->
 - [ ] Official system requirements. <!-- plan:305 -->
 - [ ] Independent hardware testing. <!-- plan:306 -->
 - [ ] Use multiple sources where possible. <!-- plan:308 -->
@@ -1257,35 +1257,35 @@ These checks apply to current features and must be repeated for new endpoints. C
 
 ## 27. Optional real benchmark collection
 
-- [ ] Eventually support real benchmark submissions from users. <!-- plan:1188 -->
+- [x] Eventually support real benchmark submissions from users. <!-- plan:1188 -->
 
 **Users should be able to submit** <!-- plan:1190 -->
 
-- [ ] Game. <!-- plan:1191 -->
-- [ ] PC configuration. <!-- plan:1192 -->
-- [ ] Game version. <!-- plan:1193 -->
-- [ ] Resolution. <!-- plan:1194 -->
-- [ ] Graphics preset. <!-- plan:1195 -->
-- [ ] Average FPS. <!-- plan:1196 -->
-- [ ] 1% low. <!-- plan:1197 -->
-- [ ] 0.1% low. <!-- plan:1198 -->
-- [ ] Benchmark duration. <!-- plan:1199 -->
-- [ ] Benchmark methodology. <!-- plan:1200 -->
+- [x] Game. <!-- plan:1191 -->
+- [x] PC configuration. <!-- plan:1192 -->
+- [x] Game version. <!-- plan:1193 -->
+- [x] Resolution. <!-- plan:1194 -->
+- [x] Graphics preset. <!-- plan:1195 -->
+- [x] Average FPS. <!-- plan:1196 -->
+- [x] 1% low. <!-- plan:1197 -->
+- [x] 0.1% low. <!-- plan:1198 -->
+- [x] Benchmark duration. <!-- plan:1199 -->
+- [x] Benchmark methodology. <!-- plan:1200 -->
 - [ ] Optional screenshots or logs. <!-- plan:1201 -->
-- [ ] Require confirmation that the submitted result is genuine. <!-- plan:1203 -->
-- [ ] Submissions should initially enter a moderation queue. <!-- plan:1205 -->
+- [x] Require confirmation that the submitted result is genuine. <!-- plan:1203 -->
+- [x] Submissions should initially enter a moderation queue. <!-- plan:1205 -->
 
 **Implement** <!-- plan:1207 -->
 
-- [ ] Duplicate detection. <!-- plan:1208 -->
+- [x] Duplicate detection. <!-- plan:1208 -->
 - [ ] Suspicious result detection. <!-- plan:1209 -->
 - [ ] Hardware mismatch detection. <!-- plan:1210 -->
-- [ ] Implausible FPS detection. <!-- plan:1211 -->
-- [ ] Submission rate limiting. <!-- plan:1212 -->
+- [x] Implausible FPS detection. <!-- plan:1211 -->
+- [x] Submission rate limiting. <!-- plan:1212 -->
 - [ ] User reputation. <!-- plan:1213 -->
-- [ ] Moderator approval. <!-- plan:1214 -->
+- [x] Moderator approval. <!-- plan:1214 -->
 - [ ] Source evidence. <!-- plan:1215 -->
-- [ ] Do not let unverified submissions automatically become trusted benchmark records. <!-- plan:1217 -->
+- [x] Do not let unverified submissions automatically become trusted benchmark records. <!-- plan:1217 -->
 - [ ] Allow users to report inaccurate results. <!-- plan:1219 -->
 
 <!-- plan:1223 -->

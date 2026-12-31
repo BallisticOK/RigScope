@@ -396,10 +396,16 @@ function FindingForm({
       <summary>
         {title} · {d.gpu} · {d.cpu} · {d.fps} FPS · evidence {f.score}/100
       </summary>
-      <blockquote>{d.quote}</blockquote>
-      <a href={String(d.source)} target="_blank" rel="noopener noreferrer">
-        {String(d.source)} ↗
-      </a>
+      {d.source ? (
+        <>
+          <blockquote>{d.quote}</blockquote>
+          <a href={String(d.source)} target="_blank" rel="noopener noreferrer">
+            {String(d.source)} ↗
+          </a>
+        </>
+      ) : (
+        <p>Submitted by a member from their own saved PC.</p>
+      )}
       <ul>
         {f.reasons.map((r) => (
           <li key={r}>{r}</li>
@@ -457,8 +463,8 @@ function FindingForm({
         </div>
         <label className="row">
           <input name="native" type="checkbox" value="confirmed" required />I
-          checked the source. This is a native result with RT, upscaling and
-          frame generation off.
+          reviewed this result. It is native, with RT, upscaling and frame
+          generation off.
         </label>
         <div className="row">
           <button className="primary" disabled={busy}>

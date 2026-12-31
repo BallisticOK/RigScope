@@ -30,7 +30,8 @@ type Reference = {
   fps: number;
   method: string;
   published: string;
-  source: string;
+  source: string | null;
+  member?: boolean;
   low1?: number | null;
   low01?: number | null;
   trust?: string;
@@ -263,15 +264,13 @@ export function Forecast({
             lot, so they are not used as your estimate.
           </p>
           {similar.map((r) => (
-            <p key={r.source + r.cpu + r.gpu + r.game}>
+            <p key={[r.source, r.cpu, r.gpu, r.game, r.preset, r.fps].join()}>
               <strong>{games.find((g) => g.id === r.game)?.title}</strong> ·{" "}
               {r.fps} FPS{r.low1 ? ` · 1% low ${r.low1}` : ""} · {r.published}
               <br />
               Different {r.differences?.join(" · ")}
               <br />
-              <a href={r.source} target="_blank" rel="noopener noreferrer">
-                {new URL(r.source).hostname} ↗
-              </a>
+              <SourceLink of={r} />
             </p>
           ))}
         </details>
@@ -411,6 +410,15 @@ function CommunityCard({
   );
 }
 
+function SourceLink({ of: r }: { of: Reference }) {
+  if (!r.source) return <span>Measured by a member, reviewed by an admin</span>;
+  return (
+    <a href={r.source} target="_blank" rel="noopener noreferrer">
+      {new URL(r.source).hostname} ↗
+    </a>
+  );
+}
+
 function ReferenceCard({
   name,
   refs,
@@ -445,10 +453,8 @@ function ReferenceCard({
           differ on your PC.
         </p>
         {refs.map((r) => (
-          <p key={r.source}>
-            <a href={r.source} target="_blank" rel="noopener noreferrer">
-              {new URL(r.source).hostname} ↗
-            </a>{" "}
+          <p key={[r.source, r.fps, r.method].join()}>
+            <SourceLink of={r} />{" "}
             · {r.published} · {r.fps} FPS
             {r.low1 ? ` · 1% low ${r.low1}` : ""}
             {r.low01 ? ` · 0.1% low ${r.low01}` : ""}
@@ -596,9 +602,7 @@ export function BenchmarkAdmin({
           <p>
             {r.cpu} · {r.gpu} · {r.memory} · {r.resolution}
           </p>
-          <a href={r.source} target="_blank" rel="noopener noreferrer">
-            {r.source}
-          </a>
+          <SourceLink of={r} />
           <p>
             {r.published} · {r.method}
           </p>

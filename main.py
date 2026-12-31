@@ -29,6 +29,7 @@ import portability
 import predictions
 import research_api
 import sharing
+import submissions
 from core import (
     DB,
     Admin,
@@ -70,6 +71,7 @@ app.include_router(analytics.router)
 app.include_router(portability.router)
 app.include_router(sharing.router)
 app.include_router(devices.router)
+app.include_router(submissions.router)
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 hasher = PasswordHasher()
 dummy = hasher.hash(secrets.token_hex())

@@ -133,7 +133,13 @@ runs = table(
 )
 findings = table(
     "findings",
-    ref("run", "runs"),
+    # Exactly one of these says where a finding came from.
+    s.Column("run", s.ForeignKey("runs.id"), index=True),
+    s.Column(
+        "submitter",
+        s.ForeignKey("users.id", name="fk_findings_submitter"),
+        index=True,
+    ),
     ref("game", "games"),
     field("state", index=True),
     field("fingerprint", unique=True),

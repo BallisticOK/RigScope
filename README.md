@@ -135,6 +135,12 @@ Use **Admin → Benchmark sources** to enter a published, measured average for a
 
 Matching uses the global game ID, CPU model, GPU variant, memory description, resolution and preset. Some vendor prefixes, whitespace and common resolution aliases are normalised. Include laptop and VRAM suffixes. Unspecified details, patches, scenes, cooling, power limits and driver differences can affect comparisons. Matching tests appear automatically on Overview even without AI. A single result is shown as published and multiple matches use the median. Links and individual results remain visible. No public benchmark dataset is bundled.
 
+## Measured results from members
+
+On the Overview page, **Share a measured FPS result** sends a test from your own PC to the admins. It asks for the average, optional lows, length, tool, scene and game version, and confirmation that it is a genuine native result. The result is saved to your own journal at once. Nobody else sees it until an admin approves it, and the submitter's name is not shown to members.
+
+Reviewers see a completeness score and warnings when a result is far from player reports or from an already reviewed result. Exact duplicates are refused, and each member can have one published result per game, preset and configuration.
+
 ## FPS estimates from player reports
 
 For 16 games at 720p, 1080p and 1440p, RigScope estimates a range from about 400,000 player reports collected in June 2020. No AI provider is needed. See [data/README.md](data/README.md) for the source, licence and exclusions.

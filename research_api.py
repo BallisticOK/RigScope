@@ -139,7 +139,7 @@ def approve(fid: int, data: evidence.Reference, c: DB, u: Admin):
     if not row or row.game != data.game:
         raise HTTPException(404, "Finding unavailable")
     evidence.settle(c, u, fid, "approved")
-    evidence.publish(c, u, data)
+    evidence.publish(c, u, data, row.submitter)
     return {"ok": True}
 
 
