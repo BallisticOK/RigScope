@@ -293,7 +293,8 @@ def prior_limits(c, first, spec, game_ids):
     return limits
 
 
-async def process_batch():
+def take_batch():
+    """Pick waiting games that share a PC version, preset and model."""
     with db.engine.begin() as c:
         first = c.execute(
             jobs.select()
@@ -302,7 +303,7 @@ async def process_batch():
             .limit(1)
         ).first()
         if not first:
-            return False
+            return None
         rows = c.execute(
             s.select(jobs.c.id, jobs.c.game, games.c.title)
             .join(games)
@@ -317,6 +318,15 @@ async def process_batch():
         ).all()
         spec = c.scalar(s.select(versions.c.spec).where(versions.c.id == first.version))
         prior = prior_limits(c, first, spec, [r.game for r in rows])
+    return first, rows, spec, prior
+
+
+async def process_batch():
+    # Waiting for the database on the event loop would block the request holding it.
+    batch = await asyncio.to_thread(take_batch)
+    if not batch:
+        return False
+    first, rows, spec, prior = batch
     # Local batch indices keep database IDs out of the request.
     titles = {str(i): row.title for i, row in enumerate(rows)}
     try:
@@ -334,6 +344,11 @@ async def process_batch():
     ):
         logger.warning("Estimate provider unavailable or returned invalid data")
         predictions = None
+    await asyncio.to_thread(save_batch, rows, predictions, prior)
+    return True
+
+
+def save_batch(rows, predictions, prior):
     with db.engine.begin() as c:
         for i, row in enumerate(rows):
             value = predictions[str(i)] if predictions else None
@@ -352,7 +367,6 @@ async def process_batch():
                 .where(jobs.c.id == row.id, jobs.c.state == "queued")
                 .values(state=state, prediction=value or {}, updated=int(time.time()))
             )
-    return True
 
 
 async def worker():

@@ -422,7 +422,8 @@ def claim():
 
 async def work():
     """Process one run. Temporary failures back off and retry twice."""
-    run, options = claim()
+    # Waiting for the database on the event loop would block the request holding it.
+    run, options = await asyncio.to_thread(claim)
     if not run:
         return False
     state, delay = "done", 0
@@ -446,6 +447,11 @@ async def work():
             note = f"The site answered with status {e.response.status_code}"
         retry = run.attempts < 2
         state, delay = ("queued", 300 * 4**run.attempts) if retry else ("failed", 0)
+    await asyncio.to_thread(finish, run, state, note, delay)
+    return True
+
+
+def finish(run, state, note, delay):
     t = int(time.time())
     with db.engine.begin() as c:
         c.execute(
@@ -453,7 +459,6 @@ async def work():
             .where(runs.c.id == run.id, runs.c.state == "running")
             .values(state=state, progress=note[:300], updated=t, due=t + delay)
         )
-    return True
 
 
 def schedule():
@@ -505,16 +510,20 @@ def schedule():
         return added
 
 
+def concurrency():
+    with db.engine.begin() as c:
+        return load(c)["concurrent"]
+
+
 async def loop():
     beat = 0
     while True:
         busy = False
         try:
             if time.monotonic() - beat > 60 or not beat:
-                schedule()
+                await asyncio.to_thread(schedule)
                 beat = time.monotonic()
-            with db.engine.begin() as c:
-                width = load(c)["concurrent"]
+            width = await asyncio.to_thread(concurrency)
             busy = any(await asyncio.gather(*(work() for _ in range(width))))
         except s.exc.SQLAlchemyError:
             logger.warning("Research queue unavailable")

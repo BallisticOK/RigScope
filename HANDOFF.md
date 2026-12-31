@@ -30,6 +30,7 @@ Snapshot of past work only. Current user instructions and newer commits take pre
 - devices.py pairs the Windows companion in agent/. Detected changes wait in devices.pending for the owner. agent/build.py must use Python 3.12 because PyInstaller 6.16 cannot bundle Tcl 9, and it starts the finished file to prove it works. Tag companion-vX.Y.Z to release.
 - submissions.py takes measured FPS from members. Results join the findings queue with submitter set and no run, and only an admin approval publishes them. Published member results carry member: true and no source URL, so rechecks skip them. One active result per member and configuration.
 - lookup.py gives AI estimates live web evidence through the bundled SearXNG `search` service. predictions.converse() runs the tool loop, grounded() keeps only FPS values found in the cited text and sets the basis label. Never trust the model for either. Bing returned unrelated decoy pages and several engines block servers, so engines are asked by name in rotation. Prediction revision is 3 and older or empty estimates refresh on request.
+- Database work in background loops runs through asyncio.to_thread. SQLite allows one writer, so waiting on the event loop would block the request that holds the lock.
 - sharing.py manages shared PCs. Use core.owned(..., edit=True) for writes and core.usable_games() when attaching a game to a build, so private titles never cross accounts.
 
 ## Verification

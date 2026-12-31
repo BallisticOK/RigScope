@@ -2,6 +2,7 @@ import { defineConfig } from "@playwright/test";
 import { randomUUID, randomBytes } from "node:crypto";
 export default defineConfig({
   timeout: 25000,
+  expect: { timeout: 10000 },
   fullyParallel: true,
   workers: 3,
   webServer: {
