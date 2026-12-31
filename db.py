@@ -154,3 +154,19 @@ changes = table(
     s.Index("ix_changes_target", "entity", "target"),
 )
 settings = table("settings", field("name", unique=True), field("value", s.JSON))
+
+# A PC running the companion app. The code pairs once, then only the token digest is kept.
+devices = table(
+    "devices",
+    ref("owner", "users"),
+    s.Column("pc", s.ForeignKey("pcs.id"), index=True),
+    field("name"),
+    s.Column("code", s.String, unique=True),
+    field("expires", s.BigInteger),
+    s.Column("digest", s.String, unique=True),
+    field("agent", server_default=""),
+    field("created", s.BigInteger),
+    s.Column("seen", s.BigInteger),
+    s.Column("hardware", s.JSON),
+    s.Column("pending", s.JSON),
+)

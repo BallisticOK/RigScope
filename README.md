@@ -30,6 +30,22 @@ npm.cmd test
 
 Playwright starts an isolated server on port 8764 with a unique ignored SQLite file. The API and compiled React assets share a single origin. Sessions expire after 24 hours. Passwords use Argon2id. Session tokens are hashed in the database. Authentication throttling is per process and client address. New accounts have member privileges.
 
+## Windows companion app
+
+The companion fills in a PC's specs so nobody has to type them.
+
+1. Open Profile, then Connect this PC, and download [RigScope Companion](https://github.com/BallisticOK/RigScope/releases/latest/download/RigScope-Companion.exe).
+2. Create a connection link and copy it. It works once, for 15 minutes.
+3. Open the app, check the detected hardware, paste the link and send.
+
+Pressing **Check for changes** later reports new parts. RigScope then asks whether they are an upgrade, a different PC or something to ignore. Driver, BIOS, Windows and display changes do not count as upgrades.
+
+The app reads CPU, GPU, memory, drive, motherboard, BIOS, Windows and display details without administrator rights. It does not read serial numbers, the computer name, the account name or files. It sends nothing until a button is pressed, never runs in the background, starts nothing at sign-in and accepts no commands from the server. Its credential can only report hardware for one PC, is encrypted with the Windows account and can be removed on the Profile page.
+
+The app is not code-signed, so Windows may warn before opening it. Each release has a SHA-256 file and a build attestation: `gh attestation verify RigScope-Companion.exe --repo BallisticOK/RigScope`. Build it yourself with `uv run agent/build.py`, and see exactly what it would send with `uv run agent/rigscope_agent.py --print`.
+
+To release a new version, change `VERSION` in agent/rigscope_agent.py and push a matching `companion-v1.2.3` tag.
+
 ## Passwords and sessions
 
 Open **Profile** to change your password and inspect active sessions. Revoke an individual session to sign out another browser. Browser labels are approximate. Sessions created before the update have a generic label.

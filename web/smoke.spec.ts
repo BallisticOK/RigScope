@@ -20,6 +20,9 @@ test("save and reopen build", async ({ page }) => {
   await page.getByLabel("Source or test method").fill("test only");
   await page.getByText("Save", { exact: true }).click();
   await expect(page.getByText("42 FPS")).toBeVisible();
+  const saved = await (
+    await page.request.get("http://127.0.0.1:8764/api/dashboard")
+  ).json();
   let requested = false;
   await page.route("**/api/estimates/*", (route) =>
     route.fulfill({
@@ -28,7 +31,7 @@ test("save and reopen build", async ({ page }) => {
         items: requested
           ? [
               {
-                game: 1,
+                game: saved.games[0].id,
                 preset: "High",
                 state: "ready",
                 updated: 1700000000,
@@ -48,7 +51,7 @@ test("save and reopen build", async ({ page }) => {
   );
   await page.route("**/api/estimates", async (route) => {
     expect(route.request().postDataJSON()).toEqual({
-      version: 1,
+      version: saved.versions[0].id,
       game: null,
       preset: "High",
     });
@@ -238,4 +241,56 @@ test("share a PC and revoke access", async ({ page, browser }) => {
   await expect(page.getByText("Share this PC (0)")).toBeVisible();
   await guest.reload();
   await expect(guest.getByText("Start with your PC")).toBeVisible();
+});
+
+test("connect a PC with the companion app", async ({ page }) => {
+  const root = "http://127.0.0.1:8764";
+  const headers = { "X-RigScope": "1" };
+  await page.goto(root);
+  await page.request.post(root + "/api/auth/register", {
+    data: { username: randomUUID().slice(0, 16), password: randomUUID() },
+    headers,
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "Detect my specs" }).click();
+  await page.getByRole("button", { name: "Create connection link" }).click();
+  const link = await page.locator(".recovery code").innerText();
+  const hardware = {
+    cpu: "Intel Core Ultra 5 225F",
+    gpu: "NVIDIA GeForce RTX 5050 8GB",
+    memory: "32GB DDR5-5600",
+    storage: "2TB NVMe SSD",
+    motherboard: "Gigabyte Z890",
+    resolution: "1920x1080",
+    parts: { cpu_cores: 10, ram_modules: 2 },
+  };
+  const agent = "1.0.0";
+  const reply = await page.request.post(root + "/api/agent/enroll", {
+    data: { code: link.split("#pair=")[1], agent, hardware },
+    headers,
+  });
+  const { token } = await reply.json();
+  await expect(page.getByText(/Main PC is connected/)).toBeVisible();
+  await page.request.post(root + "/api/agent/sync", {
+    data: { agent, hardware: { ...hardware, gpu: "RTX 5070 12GB" } },
+    headers: { ...headers, Authorization: "Bearer " + token },
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "Profile" }).click();
+  await page.getByRole("button", { name: /save as an upgrade/ }).click();
+  await expect(page.getByText("Upgrade saved.")).toBeVisible();
+  await page.getByRole("button", { name: "Overview" }).click();
+  await expect(page.getByText("RTX 5070 12GB").first()).toBeVisible();
+  await page.getByText("Full specifications").click();
+  await expect(page.getByRole("cell", { name: "10" })).toBeVisible();
+  await page.getByRole("button", { name: "Upgrade PC" }).click();
+  await page.getByText("More details (optional)").click();
+  await page.getByLabel("Power supply").fill("650W");
+  await page.getByText("Save", { exact: true }).click();
+  // The section stays open across the save.
+  await expect(page.getByRole("cell", { name: "650W" })).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 812 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(375);
 });

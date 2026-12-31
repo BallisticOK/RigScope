@@ -214,7 +214,7 @@ def offline(monkeypatch, reply=(ITEM,), page=PAGE):
             raise page
         return url, page, "text/html"
 
-    async def chat(system, user, model=None):
+    async def chat(system, user, model=None, seconds=45):
         assert "untrusted" in system
         return list(reply)
 

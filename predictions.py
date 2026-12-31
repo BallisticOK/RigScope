@@ -66,10 +66,10 @@ class Prediction(BaseModel):
         }
 
 
-async def chat(system, user, model=None):
+async def chat(system, user, model=None, seconds=45):
     """Ask the configured provider and parse its JSON answer."""
     async with httpx.AsyncClient(
-        timeout=45, follow_redirects=False, trust_env=False
+        timeout=seconds, follow_redirects=False, trust_env=False
     ) as client:
         r = await client.post(
             os.environ["LLM_BASE_URL"].rstrip("/") + "/chat/completions",

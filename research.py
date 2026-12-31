@@ -150,7 +150,10 @@ def windows(text, size=12000, most=3):
 
 
 async def extract(title, text):
-    reply = await predictions.chat(PROMPT, json.dumps({"game": title, "page": text}))
+    # A page with many results took close to a minute on the live provider.
+    reply = await predictions.chat(
+        PROMPT, json.dumps({"game": title, "page": text}), seconds=150
+    )
     if not isinstance(reply, list):
         raise ValueError("Expected a list")  # noqa: TRY004
     return [x for x in reply[:40] if isinstance(x, dict)]

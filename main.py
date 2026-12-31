@@ -21,6 +21,7 @@ from slowapi.errors import RateLimitExceeded
 
 import analytics
 import community
+import devices
 import evidence
 import factors
 import importer
@@ -68,6 +69,7 @@ app.include_router(research_api.router)
 app.include_router(analytics.router)
 app.include_router(portability.router)
 app.include_router(sharing.router)
+app.include_router(devices.router)
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 hasher = PasswordHasher()
 dummy = hasher.hash(secrets.token_hex())

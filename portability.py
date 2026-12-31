@@ -7,12 +7,44 @@ from typing import Annotated, Literal
 
 import sqlalchemy as s
 from fastapi import APIRouter, HTTPException, Request, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints, model_serializer
 
 from core import DB, Text, User, limit
 from db import estimates, games, pcs, results, users, versions
 
 router = APIRouter()
+
+
+Line = Annotated[str, StringConstraints(strip_whitespace=True, max_length=160)]
+
+
+class Parts(BaseModel):
+    """Optional details. Anything left out was not reported."""
+
+    form: Literal["Desktop", "Laptop", "Server", "Handheld"] | None = None
+    cpu_cores: int | None = Field(default=None, ge=1, le=1024)
+    cpu_threads: int | None = Field(default=None, ge=1, le=2048)
+    cpu_mhz: int | None = Field(default=None, ge=100, le=20000)
+    vram_gb: float | None = Field(default=None, gt=0, le=1024)
+    gpu_driver: Line = ""
+    other_gpus: Line = ""
+    ram_gb: float | None = Field(default=None, gt=0, le=16384)
+    ram_type: Line = ""
+    ram_modules: int | None = Field(default=None, ge=1, le=64)
+    ram_channels: int | None = Field(default=None, ge=1, le=16)
+    ram_mhz: int | None = Field(default=None, ge=100, le=30000)
+    ram_timings: Line = ""
+    drives: str = Field(default="", max_length=400)
+    os: Line = ""
+    bios: Line = ""
+    refresh_hz: int | None = Field(default=None, ge=1, le=1000)
+    cooling: Line = ""
+    psu: Line = ""
+    case: Line = ""
+
+    @model_serializer(mode="wrap")
+    def compact(self, handler):
+        return {k: v for k, v in handler(self).items() if v not in (None, "")}
 
 
 class Build(BaseModel):
@@ -25,6 +57,7 @@ class Build(BaseModel):
     motherboard: Text
     resolution: Text
     notes: str = Field(default="", max_length=2000)
+    parts: Parts = Parts()
 
 
 def owned_rows(c, u, table, *extra):

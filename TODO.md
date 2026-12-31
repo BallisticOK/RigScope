@@ -17,7 +17,7 @@ A checked box describes a working feature. Open boxes include unfinished portion
 - [x] Manage member and admin roles, suspend and restore accounts and record administrative actions.
 - [x] Share a PC with view or edit access, revoke it, and leave a shared PC.
 - [ ] Complete onboarding, profile preferences and account deletion with explicit confirmation.
-- [ ] Structure CPU, GPU, VRAM, RAM modules, drives, motherboard, OS, display, cooling, power and clock settings. Preserve historical snapshots.
+- [x] Structure CPU, GPU, VRAM, RAM modules, drives, motherboard, OS, display, cooling, power and clock settings. Preserve historical snapshots.
 - [ ] Replace the three-model starter set with searchable hardware specifications, aliases and deduplication. Add hardware administration.
 - [ ] Add game metadata editing, artwork, platforms, store IDs, aliases and duplicate merging that preserves results.
 - [x] Publish or withdraw reviewed native benchmarks with source URL, date, hardware, preset and test notes.
@@ -29,7 +29,7 @@ A checked box describes a working feature. Open boxes include unfinished portion
 
 - [ ] Design the versioned device and scan API, consent screens and device ownership model before shipping the client.
 - [ ] Build the Windows desktop app with hardware detection, scan preview, manual corrections and one-click PC registration.
-- [ ] Pair via single-use expiring codes. Store scoped credentials securely, support revocation and prevent cross-account uploads.
+- [x] Pair via single-use expiring codes. Store scoped credentials securely, support revocation and prevent cross-account uploads.
 - [ ] Review hardware changes before creating new versions. Show devices, last sync, offline state and sync failures on the web.
 - [ ] Add opt-in startup and background sync. Require confirmation to unlink or remove devices and retain benchmark history.
 - [ ] Keep the agent free of remote shell or arbitrary command execution. Test disconnects, upgrades and credential rotation.
@@ -83,7 +83,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [2. Technology stack](#2-technology-stack) | 7 | 13 |
 | [3. Design and appearance](#3-design-and-appearance) | 10 | 6 |
 | [4. User accounts and permissions](#4-user-accounts-and-permissions) | 6 | 10 |
-| [5. Hardware and PC management](#5-hardware-and-pc-management) | 38 | 12 |
+| [5. Hardware and PC management](#5-hardware-and-pc-management) | 17 | 33 |
 | [6. Hardware database](#6-hardware-database) | 4 | 16 |
 | [7. Game database and universal game URL importer](#7-game-database-and-universal-game-url-importer) | 9 | 20 |
 | [8. Automated benchmark research engine](#8-automated-benchmark-research-engine) | 21 | 20 |
@@ -104,7 +104,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [23. Development workflow and deliverables](#23-development-workflow-and-deliverables) | 22 | 2 |
 | [24. Advanced security, privacy and protection requirements](#24-advanced-security-privacy-and-protection-requirements) | 51 | 22 |
 | [25. Data integrity, provenance and benchmark trust](#25-data-integrity-provenance-and-benchmark-trust) | 42 | 0 |
-| [26. Windows RigScope Agent](#26-windows-rigscope-agent) | 53 | 0 |
+| [26. Windows RigScope Agent](#26-windows-rigscope-agent) | 9 | 44 |
 | [27. Optional real benchmark collection](#27-optional-real-benchmark-collection) | 24 | 0 |
 | [28. Smart hardware upgrade recommendations](#28-smart-hardware-upgrade-recommendations) | 19 | 1 |
 | [29. Smart notifications and alerts](#29-smart-notifications-and-alerts) | 16 | 0 |
@@ -264,11 +264,11 @@ Profile includes password changes, offline recovery codes and session management
 **CPU** <!-- plan:146 -->
 
 - [ ] Manufacturer. <!-- plan:147 -->
-- [ ] Model. <!-- plan:148 -->
+- [x] Model. <!-- plan:148 -->
 - [ ] Architecture. <!-- plan:149 -->
-- [ ] Cores. <!-- plan:150 -->
-- [ ] Threads. <!-- plan:151 -->
-- [ ] Base clock. <!-- plan:152 -->
+- [x] Cores. <!-- plan:150 -->
+- [x] Threads. <!-- plan:151 -->
+- [x] Base clock. <!-- plan:152 -->
 - [ ] Boost clock. <!-- plan:153 -->
 - [ ] Cache. <!-- plan:154 -->
 - [ ] TDP. <!-- plan:155 -->
@@ -276,8 +276,8 @@ Profile includes password changes, offline recovery codes and session management
 **GPU** <!-- plan:157 -->
 
 - [ ] Manufacturer. <!-- plan:158 -->
-- [ ] Model. <!-- plan:159 -->
-- [ ] VRAM. <!-- plan:160 -->
+- [x] Model. <!-- plan:159 -->
+- [x] VRAM. <!-- plan:160 -->
 - [ ] Memory type. <!-- plan:161 -->
 - [ ] Architecture. <!-- plan:162 -->
 - [ ] Core specifications. <!-- plan:163 -->
@@ -285,29 +285,29 @@ Profile includes password changes, offline recovery codes and session management
 
 **Memory** <!-- plan:166 -->
 
-- [ ] Total RAM. <!-- plan:167 -->
-- [ ] DDR generation. <!-- plan:168 -->
-- [ ] Number of modules. <!-- plan:169 -->
-- [ ] Channel configuration. <!-- plan:170 -->
-- [ ] Frequency. <!-- plan:171 -->
-- [ ] Timings where known. <!-- plan:172 -->
+- [x] Total RAM. <!-- plan:167 -->
+- [x] DDR generation. <!-- plan:168 -->
+- [x] Number of modules. <!-- plan:169 -->
+- [x] Channel configuration. <!-- plan:170 -->
+- [x] Frequency. <!-- plan:171 -->
+- [x] Timings where known. <!-- plan:172 -->
 
 **Storage** <!-- plan:174 -->
 
-- [ ] Drive type. <!-- plan:175 -->
-- [ ] SSD/HDD. <!-- plan:176 -->
-- [ ] Interface. <!-- plan:177 -->
-- [ ] Capacity. <!-- plan:178 -->
+- [x] Drive type. <!-- plan:175 -->
+- [x] SSD/HDD. <!-- plan:176 -->
+- [x] Interface. <!-- plan:177 -->
+- [x] Capacity. <!-- plan:178 -->
 
 **Other** <!-- plan:180 -->
 
 - [x] Motherboard name. <!-- plan:181 -->
-- [ ] Operating system. <!-- plan:182 -->
+- [x] Operating system. <!-- plan:182 -->
 - [x] Resolution field. <!-- plan:183 -->
-- [ ] Monitor refresh rate. <!-- plan:184 -->
-- [ ] Cooling configuration. <!-- plan:185 -->
-- [ ] Power supply. <!-- plan:186 -->
-- [ ] Case. <!-- plan:187 -->
+- [x] Monitor refresh rate. <!-- plan:184 -->
+- [x] Cooling configuration. <!-- plan:185 -->
+- [x] Power supply. <!-- plan:186 -->
+- [x] Case. <!-- plan:187 -->
 - [x] Notes. <!-- plan:188 -->
 - [x] Extend the starter hardware suggestions into component search across the full database. <!-- plan:190 -->
 - [x] Allow manual entries for unknown or custom hardware. <!-- plan:192 -->
@@ -1172,70 +1172,70 @@ These checks apply to current features and must be repeated for new endpoints. C
 
 ## 26. Windows RigScope Agent
 
-- [ ] Plan and implement an optional lightweight Windows companion application. <!-- plan:1105 -->
-- [ ] Its purpose is to detect real PC hardware automatically and register that hardware with the RigScope server. <!-- plan:1107 -->
+- [x] Plan and implement an optional lightweight Windows companion application. <!-- plan:1105 -->
+- [x] Its purpose is to detect real PC hardware automatically and register that hardware with the RigScope server. <!-- plan:1107 -->
 
 **Technology preference** <!-- plan:1109 -->
 
-- [ ] Python initially, with the option to package into a standalone Windows executable. <!-- plan:1110 -->
+- [x] Python initially, with the option to package into a standalone Windows executable. <!-- plan:1110 -->
 - [ ] PySide6 for a lightweight desktop interface if needed. <!-- plan:1111 -->
-- [ ] Hardware detection through reliable Windows APIs and established libraries. <!-- plan:1112 -->
+- [x] Hardware detection through reliable Windows APIs and established libraries. <!-- plan:1112 -->
 
 **Detect** <!-- plan:1114 -->
 
-- [ ] CPU model. <!-- plan:1115 -->
-- [ ] CPU cores and threads. <!-- plan:1116 -->
-- [ ] CPU frequency where available. <!-- plan:1117 -->
-- [ ] GPU model. <!-- plan:1118 -->
-- [ ] GPU VRAM. <!-- plan:1119 -->
-- [ ] Multiple GPUs. <!-- plan:1120 -->
-- [ ] Installed RAM. <!-- plan:1121 -->
-- [ ] RAM modules where accessible. <!-- plan:1122 -->
-- [ ] Motherboard. <!-- plan:1123 -->
-- [ ] BIOS information. <!-- plan:1124 -->
-- [ ] Storage devices. <!-- plan:1125 -->
-- [ ] Windows version. <!-- plan:1126 -->
-- [ ] Display resolution. <!-- plan:1127 -->
-- [ ] Monitor refresh rate where accessible. <!-- plan:1128 -->
+- [x] CPU model. <!-- plan:1115 -->
+- [x] CPU cores and threads. <!-- plan:1116 -->
+- [x] CPU frequency where available. <!-- plan:1117 -->
+- [x] GPU model. <!-- plan:1118 -->
+- [x] GPU VRAM. <!-- plan:1119 -->
+- [x] Multiple GPUs. <!-- plan:1120 -->
+- [x] Installed RAM. <!-- plan:1121 -->
+- [x] RAM modules where accessible. <!-- plan:1122 -->
+- [x] Motherboard. <!-- plan:1123 -->
+- [x] BIOS information. <!-- plan:1124 -->
+- [x] Storage devices. <!-- plan:1125 -->
+- [x] Windows version. <!-- plan:1126 -->
+- [x] Display resolution. <!-- plan:1127 -->
+- [x] Monitor refresh rate where accessible. <!-- plan:1128 -->
 
 **Optional** <!-- plan:1130 -->
 
-- [ ] GPU driver version. <!-- plan:1131 -->
+- [x] GPU driver version. <!-- plan:1131 -->
 - [ ] CPU and GPU temperature where available. <!-- plan:1132 -->
 - [ ] Current CPU/GPU utilisation. <!-- plan:1133 -->
 - [ ] RAM utilisation. <!-- plan:1134 -->
 - [ ] Storage utilisation. <!-- plan:1135 -->
-- [ ] Do not require administrator permissions for basic hardware detection unless absolutely necessary. <!-- plan:1137 -->
+- [x] Do not require administrator permissions for basic hardware detection unless absolutely necessary. <!-- plan:1137 -->
 
 <!-- plan:1139 -->
 
 ### Agent security
 
-- [ ] Each registered PC must have its own unique enrollment credential. <!-- plan:1141 -->
+- [x] Each registered PC must have its own unique enrollment credential. <!-- plan:1141 -->
 
 **Use** <!-- plan:1143 -->
 
-- [ ] One-time enrollment tokens. <!-- plan:1144 -->
-- [ ] Revocable device credentials. <!-- plan:1145 -->
-- [ ] HTTPS-only communication. <!-- plan:1146 -->
-- [ ] Signed or authenticated requests. <!-- plan:1147 -->
-- [ ] Device identity. <!-- plan:1148 -->
-- [ ] Rate limiting. <!-- plan:1149 -->
-- [ ] User ownership verification. <!-- plan:1150 -->
-- [ ] Never embed a shared server-wide API key in the executable. <!-- plan:1152 -->
-- [ ] Do not transmit files, browsing history, personal documents, passwords, or unrelated system information. <!-- plan:1154 -->
+- [x] One-time enrollment tokens. <!-- plan:1144 -->
+- [x] Revocable device credentials. <!-- plan:1145 -->
+- [x] HTTPS-only communication. <!-- plan:1146 -->
+- [x] Signed or authenticated requests. <!-- plan:1147 -->
+- [x] Device identity. <!-- plan:1148 -->
+- [x] Rate limiting. <!-- plan:1149 -->
+- [x] User ownership verification. <!-- plan:1150 -->
+- [x] Never embed a shared server-wide API key in the executable. <!-- plan:1152 -->
+- [x] Do not transmit files, browsing history, personal documents, passwords, or unrelated system information. <!-- plan:1154 -->
 - [ ] The user must explicitly enable optional telemetry. <!-- plan:1156 -->
 - [ ] Provide a visible pause/disable control. <!-- plan:1158 -->
 
 **Prohibited agent behaviours · verify each remains impossible** <!-- plan:1160 -->
 
-- [ ] Overclock hardware. <!-- plan:1161 -->
-- [ ] Change BIOS settings. <!-- plan:1162 -->
-- [ ] Install drivers. <!-- plan:1163 -->
-- [ ] Modify Windows configuration. <!-- plan:1164 -->
-- [ ] Run benchmarks without permission. <!-- plan:1165 -->
-- [ ] Execute remote commands. <!-- plan:1166 -->
-- [ ] Act as a remote administration tool. <!-- plan:1167 -->
+- [x] Overclock hardware. <!-- plan:1161 -->
+- [x] Change BIOS settings. <!-- plan:1162 -->
+- [x] Install drivers. <!-- plan:1163 -->
+- [x] Modify Windows configuration. <!-- plan:1164 -->
+- [x] Run benchmarks without permission. <!-- plan:1165 -->
+- [x] Execute remote commands. <!-- plan:1166 -->
+- [x] Act as a remote administration tool. <!-- plan:1167 -->
 
 <!-- plan:1169 -->
 
@@ -1243,15 +1243,15 @@ These checks apply to current features and must be repeated for new endpoints. C
 
 **The web interface should show** <!-- plan:1171 -->
 
-- [ ] Registered devices. <!-- plan:1172 -->
-- [ ] Last seen. <!-- plan:1173 -->
-- [ ] Hardware changes. <!-- plan:1174 -->
-- [ ] Agent version. <!-- plan:1175 -->
+- [x] Registered devices. <!-- plan:1172 -->
+- [x] Last seen. <!-- plan:1173 -->
+- [x] Hardware changes. <!-- plan:1174 -->
+- [x] Agent version. <!-- plan:1175 -->
 - [ ] Connection status. <!-- plan:1176 -->
 - [ ] Telemetry settings. <!-- plan:1177 -->
-- [ ] Device revocation controls. <!-- plan:1178 -->
-- [ ] If hardware changes, ask the user to confirm whether this is an upgrade or a replacement configuration. <!-- plan:1180 -->
-- [ ] Keep historical hardware snapshots. <!-- plan:1182 -->
+- [x] Device revocation controls. <!-- plan:1178 -->
+- [x] If hardware changes, ask the user to confirm whether this is an upgrade or a replacement configuration. <!-- plan:1180 -->
+- [x] Keep historical hardware snapshots. <!-- plan:1182 -->
 
 <!-- plan:1186 -->
 

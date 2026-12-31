@@ -19,6 +19,13 @@ import "./style.css";
 import { Forecast, BenchmarkAdmin, type Reviewed } from "./Forecast";
 import { Gpu } from "./Gpu";
 import {
+  Devices,
+  nestParts,
+  PartInputs,
+  PartList,
+  type Parts,
+} from "./Devices";
+import {
   GameAdmin,
   GameDetail,
   ResearchAdmin,
@@ -48,7 +55,7 @@ const suggestions =
 type Snapshot = {
   id: number;
   pc: number;
-  spec: typeof sample;
+  spec: typeof sample & { parts?: Parts };
   created: string;
   shared?: { owner: string; level: "view" | "edit"; id: number };
 };
@@ -935,7 +942,11 @@ function App() {
     try {
       const response = await request(
         path,
-        path === "results" ? { ...values, version: current?.id } : values,
+        path === "results"
+          ? { ...values, version: current?.id }
+          : path.startsWith("pcs")
+            ? nestParts(values)
+            : values,
       );
       askFactor(false);
       recover(false);
@@ -1173,7 +1184,19 @@ function App() {
                   Save your current hardware to track upgrades and compare game
                   performance.
                 </p>
-                {add("Add PC")}
+                <div className="filters">
+                  <button className="primary" onClick={() => go(3)}>
+                    Detect my specs
+                  </button>
+                  <button
+                    onClick={() => {
+                      warn("");
+                      open("Add PC");
+                    }}
+                  >
+                    Type them in
+                  </button>
+                </div>
               </section>
             ) : (
               <>
@@ -1214,6 +1237,7 @@ function App() {
                   })}
                 </div>
                 {spec.notes && <p>{spec.notes}</p>}
+                <PartList parts={spec.parts} />
                 {current && (
                   <Sharing
                     key={current.pc}
@@ -1444,6 +1468,13 @@ function App() {
                   {send("Save profile")}
                 </form>
               </section>
+              <Devices
+                builds={latest
+                  .filter((v) => !v.shared)
+                  .map((v) => ({ pc: v.pc, name: v.spec.name }))}
+                request={request}
+                reload={async () => set(await request("dashboard"))}
+              />
               <AccountSecurity
                 data={data}
                 request={request}
@@ -1572,9 +1603,20 @@ function App() {
             ) : (
               <>
                 {modal === "Add PC" && (
-                  <button type="button" onClick={() => usePreset(true)}>
-                    Use Main Gaming PC preset
-                  </button>
+                  <div className="filters">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        open("");
+                        go(3);
+                      }}
+                    >
+                      Detect my specs
+                    </button>
+                    <button type="button" onClick={() => usePreset(true)}>
+                      Use Main Gaming PC preset
+                    </button>
+                  </div>
                 )}
                 <div className="fields" key={String(preset)}>
                   {(Object.keys(sample) as (keyof typeof sample)[]).map((k) => (
@@ -1603,6 +1645,10 @@ function App() {
                     </label>
                   ))}
                 </div>
+                <PartInputs
+                  key={"parts" + preset}
+                  parts={modal === "Upgrade PC" ? spec?.parts : undefined}
+                />
               </>
             )}
             {message}

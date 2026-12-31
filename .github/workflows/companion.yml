@@ -1,0 +1,33 @@
+name: Companion app
+on:
+  push:
+    tags: ["companion-v*"]
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: The tag must match the app version
+        shell: bash
+        run: grep -q "^VERSION = \"${GITHUB_REF_NAME#companion-v}\"$" agent/rigscope_agent.py
+      - run: uv sync --frozen
+      - run: uv run pytest -q test_devices.py
+      - run: uv run agent/build.py
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/RigScope-Companion.exe
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist && sha256sum RigScope-Companion.exe > RigScope-Companion.exe.sha256
+          gh release create "$GITHUB_REF_NAME" RigScope-Companion.exe RigScope-Companion.exe.sha256 \
+            --title "RigScope Companion ${GITHUB_REF_NAME#companion-v}" \
+            --notes "Reads this PC's hardware models and sends them to your RigScope account when you ask. Windows 10 and 11. The app is not code-signed, so Windows may ask you to confirm. Check the build with: gh attestation verify RigScope-Companion.exe --repo $GITHUB_REPOSITORY"
