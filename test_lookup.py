@@ -147,12 +147,16 @@ def test_model_can_search_and_read(web, monkeypatch):
     ]
     web["replies"] = [
         {"content": None, "tool_calls": calls},
+        {"content": ""},
         "Here is the answer:\n```json\n" + answer((1, 71)) + "\n```",
     ]
     assert ask()["basis"] == "direct"
     results = [m["content"] for m in web["sent"][1]["messages"] if m["role"] == "tool"]
     assert "www.techspot.com" in results[0] and "71 fps" in results[1]
     assert results[2] == "Unknown source" and "could not" in results[3]
+    # An empty reply after tools gets a fresh request that still holds the findings.
+    last = web["sent"][-1]
+    assert "tools" not in last and "71 fps" in last["messages"][-2]["content"]
     # Only addresses that a search returned can be opened, and four calls per turn run.
     assert pages == ["https://www.techspot.com/5050"] and len(results) == 4
 

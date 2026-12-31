@@ -373,7 +373,7 @@ export function Forecast({
               ) : (
                 <span>
                   {item.state === "unknown"
-                    ? "No estimate · press Estimate to try again"
+                    ? "No estimate · not out on PC, or no usable data"
                     : item.state === "failed"
                       ? "Unavailable · retry after 1 min"
                       : "Queued"}

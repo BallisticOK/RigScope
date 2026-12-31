@@ -187,6 +187,8 @@ The model must list the FPS values it relied on. RigScope keeps a value only whe
 - **Based on similar results**: verified numbers from other hardware, settings or less reliable sites.
 - **No matching test found**: general knowledge only. Treat it as a guess.
 
+A game whose Platforms field in Admin lists no PC is never estimated. Fan sites publish predicted numbers for unreleased games.
+
 A verified number shows that the source says it, not that the test matches your settings. Failed and empty estimates can be requested again after a minute. A full library can take around 15 minutes.
 
 Compose includes a [SearXNG](https://docs.searxng.org) service that only the RigScope containers can reach. It sends game titles and part names to public search engines, one at a time in turn, and results are cached for a week. Change `SEARCH_ENGINES` if an engine blocks your server. Set `SEARCH_PROVIDER=brave` with `SEARCH_KEY` to use the Brave API, or `SEARCH_PROVIDER=none` to turn lookups off.

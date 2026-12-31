@@ -29,13 +29,13 @@ Snapshot of past work only. Current user instructions and newer commits take pre
 
 - devices.py pairs the Windows companion in agent/. Detected changes wait in devices.pending for the owner. agent/build.py must use Python 3.12 because PyInstaller 6.16 cannot bundle Tcl 9, and it starts the finished file to prove it works. Tag companion-vX.Y.Z to release.
 - submissions.py takes measured FPS from members. Results join the findings queue with submitter set and no run, and only an admin approval publishes them. Published member results carry member: true and no source URL, so rechecks skip them. One active result per member and configuration.
-- lookup.py gives AI estimates live web evidence through the bundled SearXNG `search` service. predictions.converse() runs the tool loop, grounded() keeps only FPS values found in the cited text and sets the basis label. Never trust the model for either. Bing returned unrelated decoy pages and several engines block servers, so engines are asked by name in rotation. Prediction revision is 3 and older or empty estimates refresh on request.
+- lookup.py gives AI estimates live web evidence through the bundled SearXNG `search` service. predictions.converse() runs the tool loop, grounded() keeps only FPS values found in the cited text and sets the basis label. Never trust the model for either. Bing returned unrelated decoy pages and several engines block servers, so engines are asked by name in rotation. Games whose details.platforms has no PC entry are skipped (GTA VI is set to consoles). Prediction revision is 3 and older or empty estimates refresh on request.
 - Database work in background loops runs through asyncio.to_thread. SQLite allows one writer, so waiting on the event loop would block the request that holds the lock.
 - sharing.py manages shared PCs. Use core.owned(..., edit=True) for writes and core.usable_games() when attaching a game to a build, so private titles never cross accounts.
 
 ## Verification
 
-Last local run passed 79 pytest tests, Ruff, build and SQLite migrations. CI repeats them, adds the 6 Playwright tests and PostgreSQL, builds the Compose stack and rehearses a backup and restore. Extraction ran against the real provider in a read-only check. No real article has been published through it yet.
+Last local run passed 80 pytest tests, Ruff, build and SQLite migrations. CI repeats them, adds the 6 Playwright tests and PostgreSQL, builds the Compose stack and rehearses a backup and restore. Extraction ran against the real provider in a read-only check. No real article has been published through it yet.
 
 Run in PowerShell from the repository root. Use a fresh terminal without production variables. The migration check below uses a fresh ignored database.
 

@@ -584,3 +584,25 @@ def test_community_estimates_api(client, monkeypatch):
     # The library request skips covered games. Choosing one still asks the provider.
     assert post("estimates", version=version).json() == {"queued": 1}
     assert post("estimates", version=version, game=known).json() == {"queued": 1}
+
+
+def test_console_games_are_not_estimated(client, monkeypatch):
+    import predictions
+    from test_data import BUILD, account
+
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1")
+    monkeypatch.setenv("LLM_API_KEY", secrets.token_hex())
+    post = account(client, "owner")
+    with db.engine.begin() as c:
+        c.execute(db.users.update().values(admin=True))
+    version = post("pcs", BUILD).json()["version"]
+    console = {"title": "Console Game", "platforms": "PS5, Xbox Series X|S"}
+    game = post("admin/games/save", console).json()["game"]
+    post("admin/games/save", {"title": "PC Game", "platforms": "Windows"})
+    ask = {"version": version, "game": game}
+    assert post("estimates", ask).status_code == 422
+    assert post("estimates", {"version": version}).json() == {"queued": 1}
+    saved = {**console, "platforms": "PC, PS5"}
+    assert post(f"admin/games/save?gid={game}", saved).is_success
+    assert post("estimates", ask).json() == {"queued": 1}
+    assert predictions.on_pc({}) and predictions.on_pc(None)

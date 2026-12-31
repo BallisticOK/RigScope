@@ -730,12 +730,17 @@ def estimate(data: EstimateRequest, c: DB, u: User):
     # The PC owner's hourly quota applies, whoever asks. Serialize it on PostgreSQL.
     c.scalar(s.select(users.c.id).where(users.c.id == owner).with_for_update())
     t = int(time.time())
-    target = s.select(games.c.id).where(usable_games(c, data.version, u))
+    target = s.select(games.c.id, games.c.details).where(
+        usable_games(c, data.version, u)
+    )
     if data.game is not None:
         target = target.where(games.c.id == data.game)
-    ids = set(c.scalars(target))
-    if not ids:
+    listed = c.execute(target).all()
+    if not listed:
         raise HTTPException(404, "Game unavailable")
+    ids = {r.id for r in listed if predictions.on_pc(r.details)}
+    if not ids:
+        raise HTTPException(422, "This game is not out on PC yet")
     ids.difference_update(
         r["game"] for r in evidence.matches(c, spec) if r["preset"] == data.preset
     )
