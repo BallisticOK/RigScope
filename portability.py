@@ -10,7 +10,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, Field, StringConstraints, model_serializer
 
 from core import DB, Text, User, limit
-from db import estimates, games, pcs, results, users, versions
+from db import apps, estimates, games, owned, pcs, results, users, versions
 
 router = APIRouter()
 
@@ -83,7 +83,9 @@ def export_json(c: DB, u: User, response: Response):
         )
     response.headers["Content-Disposition"] = 'attachment; filename="rigscope.json"'
     account = c.execute(
-        s.select(users.c.username, users.c.display).where(users.c.id == u)
+        s.select(users.c.username, users.c.display, users.c.steam_id).where(
+            users.c.id == u
+        )
     ).one()
     return {
         "format": 1,
@@ -96,6 +98,21 @@ def export_json(c: DB, u: User, response: Response):
                 s.select(games.c.title, games.c.url, games.c.category).where(
                     games.c.owner == u
                 )
+            ).mappings()
+        ],
+        "steam": [
+            dict(r)
+            for r in c.execute(
+                s.select(
+                    owned.c.app,
+                    apps.c.name,
+                    owned.c.minutes,
+                    owned.c.recent,
+                    owned.c.played,
+                )
+                .join(apps, apps.c.app == owned.c.app)
+                .where(owned.c.owner == u)
+                .order_by(apps.c.name)
             ).mappings()
         ],
         "results": [

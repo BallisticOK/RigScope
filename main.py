@@ -32,6 +32,7 @@ import research
 import research_api
 import search
 import sharing
+import steam
 import submissions
 from core import (
     DB,
@@ -76,6 +77,7 @@ app.include_router(sharing.router)
 app.include_router(devices.router)
 app.include_router(submissions.router)
 app.include_router(search.router)
+app.include_router(steam.router)
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 hasher = PasswordHasher()
 dummy = hasher.hash(secrets.token_hex())
@@ -158,7 +160,8 @@ def authenticate(
             users.select().where(users.c.username == name).with_for_update()
         ).first()
         try:
-            hasher.verify(account.password if account else dummy, password)
+            # Steam-only accounts have no password, and look like an unknown name.
+            hasher.verify((account and account.password) or dummy, password)
         except VerifyMismatchError:
             raise HTTPException(401, "Invalid credentials")
         if account.suspended:
@@ -230,6 +233,8 @@ def verify_current(c, uid, data, request):
     row = c.execute(users.select().where(users.c.id == uid).with_for_update()).one()
     if identity(request, c) != uid:
         raise HTTPException(401, "Sign in again")
+    if not row.password:
+        raise HTTPException(409, "Set a password in your profile first")
     try:
         hasher.verify(row.password, data.current.get_secret_value())
     except VerifyMismatchError:
@@ -334,6 +339,35 @@ def change_password(
     account = verify_current(c, u, data, request)
     factors.check(c, account, data.factor)
     return replace_password(request, response, c, account, data.password)
+
+
+class FirstPassword(BaseModel):
+    password: SecretStr = Field(min_length=12, max_length=128)
+
+
+@app.post("/api/account/password/first")
+@limit.limit("5/minute")
+def first_password(
+    request: Request, response: Response, c: DB, u: User, data: FirstPassword
+):
+    """For accounts made with Steam. A recent sign-in replaces the current password."""
+    account = c.execute(users.select().where(users.c.id == u).with_for_update()).one()
+    expires = c.scalar(
+        s.select(sessions.c.expires).where(
+            sessions.c.owner == u,
+            sessions.c.digest == digest(request.cookies.get(cookie, "")),
+        )
+    )
+    if account.password:
+        raise HTTPException(409, "This account already has a password")
+    if not expires or expires - 86400 < time.time() - 900:
+        raise HTTPException(
+            403, "Sign out and in with Steam again, then set the password"
+        )
+    new = hasher.hash(data.password.get_secret_value())
+    c.execute(users.update().where(users.c.id == u).values(password=new))
+    rotate_sessions(request, response, c, u)
+    return {"ok": True}
 
 
 @app.post("/api/account/reset")
@@ -649,6 +683,8 @@ def dashboard(c: DB, u: User, request: Request):
         if admin
         else [],
         "mfa": c.scalar(s.select(users.c.mfa.is_not(None)).where(users.c.id == u)),
+        "username": c.scalar(s.select(users.c.username).where(users.c.id == u)),
+        "password": c.scalar(s.select(users.c.password != "").where(users.c.id == u)),
         "mfaAvailable": bool(os.getenv("MFA_KEY")),
         "recoveryUntil": c.scalar(
             s.select(users.c.recovery_until).where(users.c.id == u)

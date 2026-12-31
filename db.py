@@ -50,6 +50,11 @@ users = table(
     s.Column("mfa", s.String),
     s.Column("recovery_digest", s.String),
     s.Column("recovery_until", s.BigInteger),
+    # An empty password means the account only signs in with Steam.
+    s.Column("steam_id", s.String),
+    s.Column("steam_name", s.String),
+    s.Column("steam_synced", s.BigInteger),
+    s.Index("uq_users_steam_id", "steam_id", unique=True),
 )
 sessions = table(
     "sessions",
@@ -57,6 +62,32 @@ sessions = table(
     field("digest", unique=True),
     field("expires", s.BigInteger),
     field("device", server_default="Browser"),
+)
+# One browser's attempt to sign in or connect. Removed once used.
+steam_logins = table(
+    "steam_logins",
+    field("digest", unique=True),
+    field("kind"),
+    s.Column("owner", s.ForeignKey("users.id")),
+    s.Column("session", s.String),
+    s.Column("steam", s.String),
+    field("expires", s.BigInteger),
+)
+# Titles found in members' Steam libraries, and what the admins decided.
+apps = table(
+    "apps",
+    field("app", s.BigInteger, unique=True),
+    field("name"),
+    field("state", index=True),
+)
+owned = table(
+    "owned",
+    ref("owner", "users"),
+    field("app", s.BigInteger, index=True),
+    field("minutes", s.BigInteger),
+    field("recent", s.BigInteger),
+    field("played", s.BigInteger),
+    s.UniqueConstraint("owner", "app"),
 )
 pcs = table("pcs", ref("owner", "users"))
 shares = table(
