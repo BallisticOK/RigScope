@@ -103,7 +103,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [22. Testing and quality assurance](#22-testing-and-quality-assurance) | 3 | 12 |
 | [23. Development workflow and deliverables](#23-development-workflow-and-deliverables) | 22 | 2 |
 | [24. Advanced security, privacy and protection requirements](#24-advanced-security-privacy-and-protection-requirements) | 51 | 22 |
-| [25. Data integrity, provenance and benchmark trust](#25-data-integrity-provenance-and-benchmark-trust) | 42 | 0 |
+| [25. Data integrity, provenance and benchmark trust](#25-data-integrity-provenance-and-benchmark-trust) | 14 | 28 |
 | [26. Windows RigScope Agent](#26-windows-rigscope-agent) | 9 | 44 |
 | [27. Optional real benchmark collection](#27-optional-real-benchmark-collection) | 6 | 18 |
 | [28. Smart hardware upgrade recommendations](#28-smart-hardware-upgrade-recommendations) | 19 | 1 |
@@ -1121,52 +1121,52 @@ These checks apply to current features and must be repeated for new endpoints. C
 
 **Every benchmark record must retain** <!-- plan:1046 -->
 
-- [ ] Original source URL. <!-- plan:1047 -->
+- [x] Original source URL. <!-- plan:1047 -->
 - [ ] Source name. <!-- plan:1048 -->
 - [ ] Source type. <!-- plan:1049 -->
-- [ ] Original publication date where known. <!-- plan:1050 -->
-- [ ] Date collected. <!-- plan:1051 -->
-- [ ] Collection method. <!-- plan:1052 -->
-- [ ] Hardware tested. <!-- plan:1053 -->
-- [ ] CPU. <!-- plan:1054 -->
-- [ ] GPU. <!-- plan:1055 -->
-- [ ] RAM. <!-- plan:1056 -->
-- [ ] Resolution. <!-- plan:1057 -->
-- [ ] Graphics settings. <!-- plan:1058 -->
-- [ ] Average FPS. <!-- plan:1059 -->
-- [ ] 1% lows. <!-- plan:1060 -->
-- [ ] 0.1% lows when available. <!-- plan:1061 -->
+- [x] Original publication date where known. <!-- plan:1050 -->
+- [x] Date collected. <!-- plan:1051 -->
+- [x] Collection method. <!-- plan:1052 -->
+- [x] Hardware tested. <!-- plan:1053 -->
+- [x] CPU. <!-- plan:1054 -->
+- [x] GPU. <!-- plan:1055 -->
+- [x] RAM. <!-- plan:1056 -->
+- [x] Resolution. <!-- plan:1057 -->
+- [x] Graphics settings. <!-- plan:1058 -->
+- [x] Average FPS. <!-- plan:1059 -->
+- [x] 1% lows. <!-- plan:1060 -->
+- [x] 0.1% lows when available. <!-- plan:1061 -->
 - [ ] Upscaling configuration. <!-- plan:1062 -->
 - [ ] Ray tracing configuration. <!-- plan:1063 -->
-- [ ] Game version where available. <!-- plan:1064 -->
-- [ ] Driver version where available. <!-- plan:1065 -->
+- [x] Game version where available. <!-- plan:1064 -->
+- [x] Driver version where available. <!-- plan:1065 -->
 - [ ] Measurement or estimation classification. <!-- plan:1066 -->
 - [ ] Confidence level. <!-- plan:1067 -->
-- [ ] Never silently replace benchmark information. <!-- plan:1069 -->
+- [x] Never silently replace benchmark information. <!-- plan:1069 -->
 - [ ] Store revisions so that previous results can be inspected. <!-- plan:1071 -->
 
 **Allow sources to be** <!-- plan:1073 -->
 
 - [ ] Unverified. <!-- plan:1074 -->
-- [ ] Pending review. <!-- plan:1075 -->
-- [ ] Verified. <!-- plan:1076 -->
-- [ ] Questionable. <!-- plan:1077 -->
-- [ ] Rejected. <!-- plan:1078 -->
-- [ ] Create duplicate detection for benchmark records. <!-- plan:1080 -->
-- [ ] Do not treat repeated copies of the same original benchmark as independent sources. <!-- plan:1082 -->
+- [x] Pending review. <!-- plan:1075 -->
+- [x] Verified. <!-- plan:1076 -->
+- [x] Questionable. <!-- plan:1077 -->
+- [x] Rejected. <!-- plan:1078 -->
+- [x] Create duplicate detection for benchmark records. <!-- plan:1080 -->
+- [x] Do not treat repeated copies of the same original benchmark as independent sources. <!-- plan:1082 -->
 
 **Build a source reliability scoring system that considers** <!-- plan:1084 -->
 
-- [ ] Source reputation. <!-- plan:1085 -->
-- [ ] Methodology transparency. <!-- plan:1086 -->
+- [x] Source reputation. <!-- plan:1085 -->
+- [x] Methodology transparency. <!-- plan:1086 -->
 - [ ] Hardware matching. <!-- plan:1087 -->
 - [ ] Game version matching. <!-- plan:1088 -->
-- [ ] Recency. <!-- plan:1089 -->
+- [x] Recency. <!-- plan:1089 -->
 - [ ] Availability of actual measured results. <!-- plan:1090 -->
 - [ ] Reproducibility. <!-- plan:1091 -->
-- [ ] Display a clear explanation of why a result received its confidence rating. <!-- plan:1093 -->
-- [ ] Do not create false precision. A benchmark estimate of 73.42 FPS is not justified if the evidence only supports an approximate range. <!-- plan:1095 -->
-- [ ] Allow estimates to be displayed as ranges such as 60–75 FPS. <!-- plan:1097,1099 -->
+- [x] Display a clear explanation of why a result received its confidence rating. <!-- plan:1093 -->
+- [x] Do not create false precision. A benchmark estimate of 73.42 FPS is not justified if the evidence only supports an approximate range. <!-- plan:1095 -->
+- [x] Allow estimates to be displayed as ranges such as 60–75 FPS. <!-- plan:1097,1099 -->
 
 <!-- plan:1103 -->
 
