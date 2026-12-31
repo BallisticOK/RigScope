@@ -11,7 +11,11 @@ from pathlib import Path
 path = Path("TODO.md")
 lines = path.read_text(encoding="utf8").split("\n")
 for wanted in sys.argv[1:]:
-    hits = [i for i, x in enumerate(lines) if re.search(rf"<!-- plan:(\d+,)*{wanted}(,\d+)* -->", x)]
+    hits = [
+        i
+        for i, x in enumerate(lines)
+        if re.search(rf"<!-- plan:(\d+,)*{wanted}(,\d+)* -->", x)
+    ]
     hits = [i for i in hits if lines[i].startswith("- [")]
     if len(hits) != 1:
         raise SystemExit(f"plan:{wanted} matches {len(hits)} checklist entries")
