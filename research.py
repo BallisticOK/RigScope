@@ -10,7 +10,6 @@ Runs inside the web process by default, or alone with `python research.py`.
 import asyncio
 import json
 import logging
-import os
 import re
 import time
 from datetime import UTC, date, datetime
@@ -23,6 +22,7 @@ import db
 import evidence
 import fetch
 import importer
+import lookup
 import predictions
 from db import benchmarks, findings, games, runs, settings
 
@@ -66,32 +66,11 @@ def store(c, name, value):
         c.execute(settings.insert().values(name=name, value=value))
 
 
-def search_enabled():
-    provider = os.getenv("SEARCH_PROVIDER", "")
-    return (provider == "searxng" and bool(os.getenv("SEARCH_URL"))) or (
-        provider == "brave" and bool(os.getenv("SEARCH_KEY"))
-    )
+search_enabled = lookup.enabled
 
 
 async def search(query):
-    """Query the operator's own search service. Its address is trusted configuration."""
-    async with httpx.AsyncClient(timeout=20, trust_env=False) as client:
-        if os.environ["SEARCH_PROVIDER"] == "brave":
-            r = await client.get(
-                "https://api.search.brave.com/res/v1/web/search",
-                params={"q": query, "count": 20},
-                headers={"X-Subscription-Token": os.environ["SEARCH_KEY"]},
-            )
-            r.raise_for_status()
-            found = r.json().get("web", {}).get("results", [])
-        else:
-            r = await client.get(
-                os.environ["SEARCH_URL"].rstrip("/") + "/search",
-                params={"q": query, "format": "json"},
-            )
-            r.raise_for_status()
-            found = r.json().get("results", [])
-    return [x["url"] for x in found if str(x.get("url", "")).startswith("https://")]
+    return [x["url"] for x in await lookup.hits(query)]
 
 
 def listed(url, domains):

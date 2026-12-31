@@ -41,7 +41,11 @@ test("save and reopen build", async ({ page }) => {
                   limit: "GPU",
                   cpu: [65, 80],
                   gpu: [30, 50],
-                  revision: 2,
+                  revision: 3,
+                  basis: "direct",
+                  sources: [
+                    { url: "https://a.example/", title: "Review", fps: 41 },
+                  ],
                 },
               },
             ]
@@ -62,6 +66,9 @@ test("save and reopen build", async ({ page }) => {
   await page.getByRole("button", { name: "Estimate library" }).click();
   await expect(page.getByText("30–50 FPS", { exact: true })).toBeVisible();
   await expect(page.getByText("42 FPS")).toBeVisible();
+  await expect(page.getByText(/backed by tests of your GPU/)).toBeVisible();
+  await page.getByText("Web results it used (1)").click();
+  await expect(page.getByRole("link", { name: /Review/ })).toBeVisible();
   await page.getByText(/CPU and GPU breakdown/).click();
   await expect(page.getByText(/CPU and RAM ceiling/)).toBeVisible();
   await page.setViewportSize({ width: 375, height: 812 });

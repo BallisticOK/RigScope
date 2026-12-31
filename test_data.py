@@ -90,3 +90,37 @@ def test_hardware_search_and_headers(client):
     assert headers["x-frame-options"] == "DENY"
     big = client.post("/api/import", content=b"x" * 1_000_001)
     assert big.status_code == 413
+
+
+def test_local_transactions_wait_for_each_other(tmp_path):
+    import threading
+
+    import sqlalchemy as sa
+
+    import db
+
+    engine = sa.create_engine(f"sqlite:///{tmp_path / 'busy.db'}")
+    db.share_sqlite(engine)
+    with engine.begin() as c:
+        c.exec_driver_sql("create table t (n integer)")
+        c.exec_driver_sql("insert into t values (0)")
+    failures = []
+
+    def add():
+        try:
+            for _ in range(10):
+                with engine.begin() as c:
+                    n = c.exec_driver_sql("select n from t").scalar()
+                    c.exec_driver_sql("update t set n = ?", (n + 1,))
+        except sa.exc.OperationalError as e:
+            failures.append(e)
+
+    threads = [threading.Thread(target=add) for _ in range(6)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    with engine.begin() as c:
+        assert not failures
+        assert c.exec_driver_sql("select n from t").scalar() == 60
+    engine.dispose()

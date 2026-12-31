@@ -29,15 +29,24 @@ services:
       LLM_MODEL: ${LLM_MODEL:-auto}
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
       RESEARCH: worker
-      SEARCH_PROVIDER: ${SEARCH_PROVIDER:-}
-      SEARCH_URL: ${SEARCH_URL:-}
+      SEARCH_PROVIDER: ${SEARCH_PROVIDER:-searxng}
+      SEARCH_URL: ${SEARCH_URL:-http://search:8080}
       SEARCH_KEY: ${SEARCH_KEY:-}
+      SEARCH_ENGINES: ${SEARCH_ENGINES:-yahoo,google cse,yandex}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=4)"]
       interval: 30s
       timeout: 6s
       retries: 3
       start_period: 40s
+  search:
+    # Finds benchmark pages for estimates and research. Internal only, no published port.
+    image: searxng/searxng:2026.11.14-a7128d5d1
+    restart: unless-stopped
+    volumes:
+      - ./search/settings.yml:/etc/searxng/settings.yml:ro
+    mem_limit: ${SEARCH_MEMORY:-384m}
+    security_opt: ["no-new-privileges:true"]
   worker:
     build: .
     restart: unless-stopped
@@ -53,9 +62,10 @@ services:
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_BASE_URL: ${LLM_BASE_URL:-}
       LLM_MODEL: ${LLM_MODEL:-auto}
-      SEARCH_PROVIDER: ${SEARCH_PROVIDER:-}
-      SEARCH_URL: ${SEARCH_URL:-}
+      SEARCH_PROVIDER: ${SEARCH_PROVIDER:-searxng}
+      SEARCH_URL: ${SEARCH_URL:-http://search:8080}
       SEARCH_KEY: ${SEARCH_KEY:-}
+      SEARCH_ENGINES: ${SEARCH_ENGINES:-yahoo,google cse,yandex}
     mem_limit: ${WORKER_MEMORY:-384m}
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]

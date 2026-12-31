@@ -758,8 +758,9 @@ def estimate(data: EstimateRequest, c: DB, u: User):
     retry = []
     for row in existing:
         ids.discard(row.game)
-        if (row.state == "failed" and row.updated <= t - 60) or (
-            row.state in ("ready", "unknown") and row.prediction.get("revision") != 2
+        if (row.state in ("failed", "unknown") and row.updated <= t - 60) or (
+            row.state in ("ready", "unknown")
+            and row.prediction.get("revision") != predictions.REVISION
         ):
             retry.append(row)
     count = len(ids) + len(retry)

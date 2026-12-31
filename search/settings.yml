@@ -1,0 +1,20 @@
+# Bundled search service. Only the RigScope containers can reach it.
+use_default_settings: true
+general:
+  instance_name: RigScope search
+server:
+  # Signs image proxy links, which are off. Nothing here is published.
+  secret_key: rigscope-internal-not-published
+  limiter: false
+  image_proxy: false
+search:
+  formats: [html, json]
+engines:
+  # RigScope asks these by name, one at a time. See SEARCH_ENGINES.
+  - name: yahoo
+    disabled: false
+  - name: google cse
+    disabled: false
+  - name: yandex
+    disabled: false
+    inactive: false

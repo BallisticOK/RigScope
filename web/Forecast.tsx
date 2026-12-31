@@ -18,6 +18,8 @@ type Item = {
     gpu?: number[];
     revision?: number;
     reused?: string[];
+    basis?: "direct" | "similar" | "inferred";
+    sources?: { url: string; title: string; fps: number }[];
   };
 };
 type Reference = {
@@ -75,6 +77,12 @@ type Props = {
   games: { id: number; title: string }[];
   readOnly?: boolean;
   request: (path: string, body?: object) => Promise<Feed & { queued: number }>;
+};
+
+const basis = {
+  direct: "AI range · backed by tests of your GPU",
+  similar: "AI range · based on similar web results",
+  inferred: "AI range · no matching test found, treat as a guess",
 };
 
 export function Forecast({
@@ -233,8 +241,9 @@ export function Forecast({
       </div>
       <p className="disclosure">
         Requesting estimates sends the selected titles, CPU, GPU, memory,
-        resolution and preset to the configured AI provider. Results are private
-        to this PC version.
+        resolution and preset to the configured AI provider, and searches the
+        web for the titles and parts. Results are private to this PC version. A
+        full library can take around 15 minutes.
       </p>
       <div role="status">
         {notice}
@@ -300,6 +309,30 @@ export function Forecast({
                     ).toLocaleDateString()}
                   </small>
                 )}
+                {item.state === "ready" && v.basis && (
+                  <small>{basis[v.basis]}</small>
+                )}
+                {item.state === "ready" && !!v.sources?.length && (
+                  <details>
+                    <summary>Web results it used ({v.sources.length})</summary>
+                    <p>
+                      RigScope checked that each number appears in the result.
+                      Settings and hardware can differ from yours.
+                    </p>
+                    {v.sources.map((x) => (
+                      <p key={x.url}>
+                        {x.fps} FPS ·{" "}
+                        <a
+                          href={x.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {x.title || new URL(x.url).hostname} ↗
+                        </a>
+                      </p>
+                    ))}
+                  </details>
+                )}
                 {item.state === "ready" && v.cpu && v.gpu && (
                   <details>
                     <summary>AI estimate · CPU and GPU breakdown</summary>
@@ -340,7 +373,7 @@ export function Forecast({
               ) : (
                 <span>
                   {item.state === "unknown"
-                    ? "Insufficient benchmark data"
+                    ? "No estimate · press Estimate to try again"
                     : item.state === "failed"
                       ? "Unavailable · retry after 1 min"
                       : "Queued"}

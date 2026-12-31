@@ -5,6 +5,26 @@ import sqlalchemy as s
 engine = s.create_engine(
     os.getenv("DATABASE_URL", "sqlite:///rigscope.db"), pool_pre_ping=True
 )
+
+
+def share_sqlite(target):
+    """Make local transactions wait for each other instead of failing as locked.
+
+    A transaction that starts by reading cannot wait for the write lock later.
+    """
+
+    @s.event.listens_for(target, "connect")
+    def connect(raw, record):
+        raw.isolation_level = None
+        raw.execute("PRAGMA busy_timeout = 15000")
+
+    @s.event.listens_for(target, "begin")
+    def begin(c):
+        c.exec_driver_sql("BEGIN IMMEDIATE")
+
+
+if engine.dialect.name == "sqlite":
+    share_sqlite(engine)
 metadata = s.MetaData()
 
 

@@ -91,7 +91,7 @@ To update, take a backup, copy the new source over the old one while keeping `.e
 
 **Admin → Benchmark research** reads a benchmark article and lists the results it can support. An AI provider proposes results. RigScope then drops any result unless its quote appears word for word on the page, contains the FPS value and names that exact CPU or GPU model, and the other part, game and resolution also appear on the page. Remaining results wait for review with a 0 to 100 evidence score and the reasons behind it. The score measures how completely the test is described. It is not a probability.
 
-Turn on the schedule to recheck published sources, refresh store details and search for new articles, weekly by default. Search needs `SEARCH_PROVIDER`. Without it, paste addresses by hand. Sources that vanish or no longer show their number are flagged as questionable and leave comparisons until an admin verifies them. The page reader identifies itself as `RigScopeBot/1.0` and follows robots.txt.
+Turn on the schedule to recheck published sources, refresh store details and search for new articles, weekly by default. Search uses the bundled service described under Web lookup. You can also paste addresses by hand. Sources that vanish or no longer show their number are flagged as questionable and leave comparisons until an admin verifies them. The page reader identifies itself as `RigScopeBot/1.0` and follows robots.txt.
 
 Pages are fetched only from public addresses. Every redirect is resolved and checked again, and the connection goes to the checked address. Credentials, unusual ports, large pages and other content types are refused.
 
@@ -175,4 +175,18 @@ A single Uvicorn process runs one background consumer. Jobs persist in the datab
 
 The model estimates the CPU and RAM ceiling assuming a fast GPU, and the GPU ceiling assuming a fast CPU. For each endpoint RigScope takes the lower of those two estimates. Overlap makes the limiting component uncertain. Within an account, a matching component can reuse its prior estimate for the same game, preset, memory, resolution and model route. The method does not simulate interactions or establish a statistical confidence interval.
 
-The range describes estimated average FPS. The endpoints of the range are not percentile lows. The likely limiting component is an AI inference. These low-confidence predictions have no verified citations or live benchmark lookup. The app shows insufficient data when the provider returns null and rejects malformed batches. Model errors remain possible. Estimates stay separate from the manual journal.
+The range describes estimated average FPS. The endpoints of the range are not percentile lows. The likely limiting component is an AI inference. Model errors remain possible. Estimates stay separate from the manual journal.
+
+### Web lookup
+
+Language models often do not know recent hardware. Before each request RigScope searches the web for the GPU, the CPU and each game, drops FPS calculators and unrelated pages, and gives the model numbered results. The model can search again or read a page from those results, up to three rounds. It cannot open any other address.
+
+The model must list the FPS values it relied on. RigScope keeps a value only when that number appears in the cited text, then labels the estimate itself:
+
+- **Backed by tests of your GPU**: a testing site or recording states an FPS value for this GPU in this game.
+- **Based on similar results**: verified numbers from other hardware, settings or less reliable sites.
+- **No matching test found**: general knowledge only. Treat it as a guess.
+
+A verified number shows that the source says it, not that the test matches your settings. Failed and empty estimates can be requested again after a minute. A full library can take around 15 minutes.
+
+Compose includes a [SearXNG](https://docs.searxng.org) service that only the RigScope containers can reach. It sends game titles and part names to public search engines, one at a time in turn, and results are cached for a week. Change `SEARCH_ENGINES` if an engine blocks your server. Set `SEARCH_PROVIDER=brave` with `SEARCH_KEY` to use the Brave API, or `SEARCH_PROVIDER=none` to turn lookups off.
