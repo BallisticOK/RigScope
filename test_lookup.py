@@ -193,3 +193,41 @@ def test_games_without_an_answer_are_asked_again(web):
     assert "Cyberpunk 2077" in web["sent"][-1]["messages"][-1]["content"]
     web["replies"] = ['{"0": null}', '{"0": null}']
     assert "low" not in ask()
+
+
+def test_failed_batch_is_retried_one_game_at_a_time(monkeypatch):
+    first = type("Job", (), {"preset": "High", "model": "auto"})
+    rows = [type("Row", (), {"title": t}) for t in ("Rust", "Broken", "Doom")]
+    asked, saved = [], {}
+
+    async def predict(spec, titles, preset, model):
+        asked.append(list(titles.values()))
+        if len(titles) > 1:
+            raise httpx.ReadTimeout("slow")
+        if "Broken" in titles.values():
+            raise ValueError("bad answer")
+        return {k: {"low": 60} for k in titles}
+
+    monkeypatch.setattr(predictions, "predict", predict)
+    monkeypatch.setattr(predictions, "take_batch", lambda: (first, rows, SPEC, {}))
+    monkeypatch.setattr(
+        predictions, "save_batch", lambda rows, values, prior: saved.update(values)
+    )
+    assert asyncio.run(predictions.process_batch())
+    assert asked == [["Rust", "Broken", "Doom"], ["Rust"], ["Broken"], ["Doom"]]
+    assert saved == {"0": {"low": 60}, "1": None, "2": {"low": 60}}
+
+
+def test_failed_lookup_round_still_gets_an_answer(monkeypatch):
+    calls = []
+
+    async def complete(messages, model=None, seconds=45, tools=None):
+        calls.append(bool(tools))
+        if len(calls) < 3:
+            raise httpx.ReadTimeout("slow")
+        return {"content": '{"0": null}'}
+
+    monkeypatch.setattr(predictions, "complete", complete)
+    talk = [{"role": "user", "content": "x"}]
+    assert asyncio.run(predictions.converse(talk, None, object())) == {"0": None}
+    assert calls == [True, False, False]

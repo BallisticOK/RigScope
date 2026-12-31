@@ -137,8 +137,16 @@ def setting(c, name):
 async def converse(messages, model, notebook):
     """Let the model look things up a few times, then insist on an answer."""
     talk, looked = list(messages), []
+    started = time.monotonic()
     for _ in range(ROUNDS if notebook else 0):
-        reply = await complete(talk, model, 75, lookup.TOOLS)
+        # Leave enough of the job's time for the answer itself.
+        if time.monotonic() - started > 100:
+            break
+        try:
+            reply = await complete(talk, model, 75, lookup.TOOLS)
+        except httpx.HTTPError as error:
+            logger.warning("Lookup round failed: %s", type(error).__name__)
+            break
         calls = (reply.get("tool_calls") or [])[:4]
         if not calls:
             try:
@@ -164,10 +172,9 @@ async def converse(messages, model, notebook):
     if notebook:
         final.append({"role": "user", "content": "Return only the JSON object now."})
     for attempt in range(3):
-        reply = await complete(final, model, 75)
         try:
-            return parse(reply.get("content"))
-        except ValueError:
+            return parse((await complete(final, model, 75)).get("content"))
+        except (httpx.HTTPError, ValueError):
             if attempt == 2:
                 raise
     return None
@@ -337,16 +344,10 @@ def take_batch():
     return first, rows, spec, prior
 
 
-async def process_batch():
-    # Waiting for the database on the event loop would block the request holding it.
-    batch = await asyncio.to_thread(take_batch)
-    if not batch:
-        return False
-    first, rows, spec, prior = batch
-    # Local batch indices keep database IDs out of the request.
-    titles = {str(i): row.title for i, row in enumerate(rows)}
+async def attempt(spec, titles, first):
+    """Estimate these titles. Games without a usable answer are None."""
     try:
-        predictions = await asyncio.wait_for(
+        return await asyncio.wait_for(
             predict(spec, titles, first.preset, first.model), timeout=300
         )
     except (
@@ -357,9 +358,29 @@ async def process_batch():
         TypeError,
         IndexError,
         AttributeError,
-    ):
-        logger.warning("Estimate provider unavailable or returned invalid data")
-        predictions = None
+    ) as error:
+        # The type only: provider messages can hold request details.
+        logger.warning("Estimate failed: %s", type(error).__name__)
+        return dict.fromkeys(titles)
+
+
+async def process_batch():
+    # Waiting for the database on the event loop would block the request holding it.
+    batch = await asyncio.to_thread(take_batch)
+    if not batch:
+        return False
+    first, rows, spec, prior = batch
+    # Local batch indices keep database IDs out of the request.
+    titles = {str(i): row.title for i, row in enumerate(rows)}
+    predictions = await attempt(spec, titles, first)
+    # One bad answer must not fail its neighbours, so ask again game by game.
+    failed = [k for k in titles if predictions[k] is None]
+    if len(titles) > 1:
+        again = await asyncio.gather(
+            *(attempt(spec, {k: titles[k]}, first) for k in failed)
+        )
+        for one in again:
+            predictions |= one
     await asyncio.to_thread(save_batch, rows, predictions, prior)
     return True
 
@@ -367,7 +388,7 @@ async def process_batch():
 def save_batch(rows, predictions, prior):
     with db.engine.begin() as c:
         for i, row in enumerate(rows):
-            value = predictions[str(i)] if predictions else None
+            value = predictions[str(i)]
             if value and "low" in value and row.game in prior:
                 stable = prior[row.game]
                 value |= Prediction(

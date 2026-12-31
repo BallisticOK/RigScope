@@ -176,10 +176,13 @@ def test_estimate_queue(client, monkeypatch):
     reply = {"0": {"cpu": [60, 80], "gpu": [30, 50]}, "1": None}
 
     expected_preset = "High"
+    asked = []
 
     async def simulate(self, url, **opts):
         assert url == "https://example.invalid/v1/chat/completions"
         sent = json.loads(opts["json"]["messages"][1]["content"])
+        titles = sent.pop("games")
+        asked.append(titles)
         assert sent == {
             "hardware": {
                 "cpu": "Intel Core i7-6700",
@@ -188,12 +191,12 @@ def test_estimate_queue(client, monkeypatch):
                 "resolution": "1080p",
             },
             "preset": expected_preset,
-            "games": {"0": "Game A", "1": "Game B"},
         }
+        answers = {k: reply[k] for k in titles}
         return predictions.httpx.Response(
             200,
             request=predictions.httpx.Request("POST", url),
-            json={"choices": [{"message": {"content": json.dumps(reply)}}]},
+            json={"choices": [{"message": {"content": json.dumps(answers)}}]},
         )
 
     monkeypatch.setattr(predictions.httpx.AsyncClient, "post", simulate)
@@ -212,6 +215,9 @@ def test_estimate_queue(client, monkeypatch):
         for r in client.get(path).json()["items"]
         if r["preset"] == "Ultra" and r["game"] == game
     )
+    # Only the game with the bad answer is asked again.
+    both = {"0": "Game A", "1": "Game B"}
+    assert asked == [both, both, {"0": "Game A"}]
     other = register("neighbour")
     assert client.get(path).status_code == 404
     assert post("estimates", version=version).status_code == 404
