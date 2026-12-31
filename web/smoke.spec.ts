@@ -73,9 +73,10 @@ test("save and reopen build", async ({ page }) => {
   await expect(page.getByText(/CPU and RAM ceiling/)).toBeVisible();
   await page.setViewportSize({ width: 375, height: 812 });
   await expect(page.getByText("30–50 FPS", { exact: true })).toBeVisible();
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth),
-  ).toBeLessThanOrEqual(375);
+  // Charts resize a moment after the window does.
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(375);
 
   await expect(page.getByText(/Estimate · High/)).toBeVisible();
 });
@@ -215,9 +216,10 @@ test("compare an upgrade in analytics", async ({ page }) => {
   );
   await page.getByRole("combobox", { name: /^Preset/ }).selectOption("Ultra");
   await page.setViewportSize({ width: 375, height: 812 });
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth),
-  ).toBeLessThanOrEqual(375);
+  // Charts resize a moment after the window does.
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(375);
   expect(errors).toEqual([]);
 });
 
@@ -297,7 +299,8 @@ test("connect a PC with the companion app", async ({ page }) => {
   // The section stays open across the save.
   await expect(page.getByRole("cell", { name: "650W" })).toBeVisible();
   await page.setViewportSize({ width: 375, height: 812 });
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth),
-  ).toBeLessThanOrEqual(375);
+  // Charts resize a moment after the window does.
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(375);
 });
