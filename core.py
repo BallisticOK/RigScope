@@ -12,7 +12,7 @@ from slowapi import Limiter
 from slowapi.util import get_remote_address
 
 import db
-from db import audit, games, pcs, sessions, users, versions
+from db import audit, games, pcs, sessions, shares, users, versions
 
 limit = Limiter(key_func=get_remote_address)
 secure = os.getenv("COOKIE_SECURE", "true") == "true"
@@ -77,12 +77,30 @@ def log_action(c, u, event, target):
     )
 
 
-def owned(version, u, c):
-    spec = c.scalar(
-        s.select(versions.c.spec)
+def reachable(u, edit=False):
+    """PCs the account owns or that were shared with it."""
+    shared = s.select(shares.c.pc).where(shares.c.member == u)
+    if edit:
+        shared = shared.where(shares.c.level == "edit")
+    return s.or_(pcs.c.owner == u, pcs.c.id.in_(shared))
+
+
+def owned(version, u, c, edit=False):
+    """Specification of a reachable version. Anything else looks like it is missing."""
+    row = c.execute(
+        s.select(versions.c.spec, pcs.c.owner)
         .join(pcs)
-        .where(versions.c.id == version, pcs.c.owner == u)
-    )
-    if not spec:
+        .where(versions.c.id == version, reachable(u, edit))
+    ).first()
+    if not row:
         raise HTTPException(404, "Build unavailable")
-    return spec
+    # Notes stay with the owner.
+    return row.spec if row.owner == u else {**row.spec, "notes": ""}
+
+
+def usable_games(c, version, u):
+    """Games allowed on a build. Private titles must not cross between accounts."""
+    owner = c.scalar(
+        s.select(pcs.c.owner).join(versions).where(versions.c.id == version)
+    )
+    return visible_games(u) if owner == u else games.c.status == "global"

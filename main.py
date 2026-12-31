@@ -27,6 +27,7 @@ import importer
 import portability
 import predictions
 import research_api
+import sharing
 from core import (
     DB,
     Admin,
@@ -39,7 +40,9 @@ from core import (
     limit,
     log_action,
     owned,
+    reachable,
     secure,
+    usable_games,
     visible_games,
 )
 from db import (
@@ -51,6 +54,7 @@ from db import (
     pcs,
     results,
     sessions,
+    shares,
     users,
     versions,
 )
@@ -63,6 +67,7 @@ app.state.limiter = limit
 app.include_router(research_api.router)
 app.include_router(analytics.router)
 app.include_router(portability.router)
+app.include_router(sharing.router)
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 hasher = PasswordHasher()
 dummy = hasher.hash(secrets.token_hex())
@@ -525,17 +530,42 @@ class Result(BaseModel):
 
 @app.post("/api/results")
 def record(data: Result, c: DB, u: User):
+    owned(data.version, u, c, edit=True)
     if not c.scalar(
-        s.select(versions.c.id)
-        .join(pcs)
-        .where(versions.c.id == data.version, pcs.c.owner == u)
-    ) or not c.scalar(
-        s.select(games.c.id).where(games.c.id == data.game, visible_games(u))
+        s.select(games.c.id).where(
+            games.c.id == data.game, usable_games(c, data.version, u)
+        )
     ):
         raise HTTPException(404)
     return c.execute(results.insert().values(**data.model_dump())).inserted_primary_key[
         0
     ]
+
+
+def saved_versions(c, u):
+    """Own and shared builds, newest first. Shared ones name the owner, not the notes."""
+    query = (
+        s.select(
+            versions,
+            pcs.c.owner,
+            users.c.username,
+            shares.c.level,
+            shares.c.id.label("share"),
+        )
+        .join(pcs, versions.c.pc == pcs.c.id)
+        .join(users, pcs.c.owner == users.c.id)
+        .outerjoin(shares, (shares.c.pc == pcs.c.id) & (shares.c.member == u))
+        .where(reachable(u))
+        .order_by((pcs.c.owner == u).desc(), versions.c.id.desc())
+    )
+    found = []
+    for r in c.execute(query):
+        item = {"id": r.id, "pc": r.pc, "spec": r.spec, "created": r.created}
+        if r.owner != u:
+            item["spec"] = {**r.spec, "notes": ""}
+            item["shared"] = {"owner": r.username, "level": r.level, "id": r.share}
+        found.append(item)
+    return found
 
 
 @app.get("/api/dashboard")
@@ -615,18 +645,16 @@ def dashboard(c: DB, u: User, request: Request):
         if admin
         else [],
         "display": c.scalar(s.select(users.c.display).where(users.c.id == u)),
-        "versions": rows(
-            versions.select()
-            .join(pcs)
-            .where(pcs.c.owner == u)
-            .order_by(versions.c.id.desc())
-        ),
+        "versions": saved_versions(c, u),
         "games": rows(game_fields.where(visible_games(u)).order_by(games.c.title)),
         "results": rows(
             results.select()
             .join(versions, results.c.version == versions.c.id)
             .join(pcs, versions.c.pc == pcs.c.id)
-            .where(pcs.c.owner == u)
+            .where(
+                reachable(u),
+                results.c.game.in_(s.select(games.c.id).where(visible_games(u))),
+            )
             .order_by(results.c.id.desc())
         ),
         "hardware": rows(hardware.select()),
@@ -662,7 +690,10 @@ class EstimateRequest(BaseModel):
 def estimates_for(version: int, c: DB, u: User):
     spec = owned(version, u, c)
     rows = c.execute(
-        estimates.select().where(estimates.c.version == version)
+        estimates.select().where(
+            estimates.c.version == version,
+            estimates.c.game.in_(s.select(games.c.id).where(visible_games(u))),
+        )
     ).mappings()
     library = c.execute(
         s.select(games.c.id, games.c.title).where(visible_games(u))
@@ -685,14 +716,17 @@ def method(u: User):
 
 @app.post("/api/estimates")
 def estimate(data: EstimateRequest, c: DB, u: User):
-    spec = owned(data.version, u, c)
+    spec = owned(data.version, u, c, edit=True)
+    owner = c.scalar(
+        s.select(pcs.c.owner).join(versions).where(versions.c.id == data.version)
+    )
     evidence.validate_spec(spec)
     if not predictions.enabled():
         raise HTTPException(503, "AI estimates are disabled")
-    # Serialize quota checks per account on PostgreSQL.
-    c.scalar(s.select(users.c.id).where(users.c.id == u).with_for_update())
+    # The PC owner's hourly quota applies, whoever asks. Serialize it on PostgreSQL.
+    c.scalar(s.select(users.c.id).where(users.c.id == owner).with_for_update())
     t = int(time.time())
-    target = s.select(games.c.id).where(visible_games(u))
+    target = s.select(games.c.id).where(usable_games(c, data.version, u))
     if data.game is not None:
         target = target.where(games.c.id == data.game)
     ids = set(c.scalars(target))
@@ -731,7 +765,7 @@ def estimate(data: EstimateRequest, c: DB, u: User):
             .select_from(estimates)
             .join(versions)
             .join(pcs)
-            .where(pcs.c.owner == u, estimates.c.updated >= t - 3600)
+            .where(pcs.c.owner == owner, estimates.c.updated >= t - 3600)
         )
         if recent + count > 240:
             raise HTTPException(

@@ -15,7 +15,7 @@ A checked box describes a working feature. Open boxes include unfinished portion
 - [x] Change passwords, reset with a saved single-use code, list active sessions and revoke individual sessions.
 - [x] Enroll a time-based authenticator, verify sign-in and recovery, and issue single-use backup codes.
 - [x] Manage member and admin roles, suspend and restore accounts and record administrative actions.
-- [ ] Add sharing permissions and shared PC access management.
+- [x] Share a PC with view or edit access, revoke it, and leave a shared PC.
 - [ ] Complete onboarding, profile preferences and account deletion with explicit confirmation.
 - [ ] Structure CPU, GPU, VRAM, RAM modules, drives, motherboard, OS, display, cooling, power and clock settings. Preserve historical snapshots.
 - [ ] Replace the three-model starter set with searchable hardware specifications, aliases and deduplication. Add hardware administration.
@@ -79,10 +79,10 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | Section | Open | Checked |
 | --- | ---: | ---: |
 | [Product acceptance](#product-acceptance) | 5 | 0 |
-| [1. Main concept](#1-main-concept) | 12 | 8 |
+| [1. Main concept](#1-main-concept) | 10 | 10 |
 | [2. Technology stack](#2-technology-stack) | 7 | 13 |
 | [3. Design and appearance](#3-design-and-appearance) | 10 | 6 |
-| [4. User accounts and permissions](#4-user-accounts-and-permissions) | 8 | 8 |
+| [4. User accounts and permissions](#4-user-accounts-and-permissions) | 6 | 10 |
 | [5. Hardware and PC management](#5-hardware-and-pc-management) | 38 | 12 |
 | [6. Hardware database](#6-hardware-database) | 4 | 16 |
 | [7. Game database and universal game URL importer](#7-game-database-and-universal-game-url-importer) | 9 | 20 |
@@ -96,13 +96,13 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [15. Search and filtering](#15-search-and-filtering) | 18 | 0 |
 | [16. Export and import](#16-export-and-import) | 2 | 6 |
 | [17. API](#17-api) | 7 | 9 |
-| [18. Docker and Dockge deployment](#18-docker-and-dockge-deployment) | 9 | 27 |
+| [18. Docker and Dockge deployment](#18-docker-and-dockge-deployment) | 6 | 30 |
 | [19. Security and reliability](#19-security-and-reliability) | 8 | 7 |
 | [20. Performance and scalability](#20-performance-and-scalability) | 9 | 3 |
 | [21. Initial hardware and game data](#21-initial-hardware-and-game-data) | 3 | 35 |
-| [22. Testing and quality assurance](#22-testing-and-quality-assurance) | 5 | 10 |
+| [22. Testing and quality assurance](#22-testing-and-quality-assurance) | 3 | 12 |
 | [23. Development workflow and deliverables](#23-development-workflow-and-deliverables) | 22 | 2 |
-| [24. Advanced security, privacy and protection requirements](#24-advanced-security-privacy-and-protection-requirements) | 53 | 20 |
+| [24. Advanced security, privacy and protection requirements](#24-advanced-security-privacy-and-protection-requirements) | 51 | 22 |
 | [25. Data integrity, provenance and benchmark trust](#25-data-integrity-provenance-and-benchmark-trust) | 42 | 0 |
 | [26. Windows RigScope Agent](#26-windows-rigscope-agent) | 53 | 0 |
 | [27. Optional real benchmark collection](#27-optional-real-benchmark-collection) | 24 | 0 |
@@ -146,7 +146,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 - [ ] Monitor new game releases and benchmark information. <!-- plan:27 -->
 - [x] Maintain sources and confidence ratings for every performance estimate. <!-- plan:28 -->
 - [ ] View everything through an advanced, modern analytics dashboard. <!-- plan:29 -->
-- [ ] The platform should support individual accounts with isolated personal data, alongside optional shared PCs and builds. <!-- plan:31 -->
+- [x] The platform should support individual accounts with isolated personal data, alongside optional shared PCs and builds. <!-- plan:31 -->
 
 **Example household scenarios** <!-- plan:33 -->
 
@@ -162,7 +162,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 - [ ] Gaming PC <!-- plan:42 -->
 - [ ] Laptop <!-- plan:43 -->
 - [ ] Future PC Build <!-- plan:44 -->
-- [ ] Each user manages their own hardware and can optionally share a PC with another user. <!-- plan:46 -->
+- [x] Each user manages their own hardware and can optionally share a PC with another user. <!-- plan:46 -->
 
 <!-- plan:50 -->
 
@@ -247,8 +247,8 @@ Profile includes password changes, offline recovery codes and session management
 - [ ] Optional email verification. <!-- plan:125 -->
 - [x] Admin role. <!-- plan:126 -->
 - [x] Normal user role. <!-- plan:127 -->
-- [ ] Shared PC permissions. <!-- plan:128 -->
-- [ ] Users must only see their own private PCs and data unless a PC has explicitly been shared. <!-- plan:130 -->
+- [x] Shared PC permissions. <!-- plan:128 -->
+- [x] Users must only see their own private PCs and data unless a PC has explicitly been shared. <!-- plan:130 -->
 - [x] Provide a separate admin dashboard for game publication and moderation. See §12 for remaining modules. <!-- plan:132 -->
 - [ ] Exercise backend authorization checks across every protected endpoint as roles and sharing expand. <!-- plan:134 -->
 
@@ -813,7 +813,7 @@ The current stack has two services. Recheck persistence, startup and health poli
 **Required files** <!-- plan:694 -->
 
 - [x] Dockerfile <!-- plan:696 -->
-- [ ] Supply the requested docker-compose.yml entry point or document the equivalent compose.yaml for all planned services. <!-- plan:697 -->
+- [x] Supply the requested docker-compose.yml entry point or document the equivalent compose.yaml for all planned services. <!-- plan:697 -->
 - [x] .env.example <!-- plan:698 -->
 - [x] .dockerignore <!-- plan:699 -->
 - [x] README.md <!-- plan:700 -->
@@ -821,8 +821,8 @@ The current stack has two services. Recheck persistence, startup and health poli
 - [x] Database migrations <!-- plan:702 -->
 - [x] Health checks <!-- plan:703 -->
 - [ ] Startup scripts <!-- plan:704 -->
-- [ ] Backup scripts <!-- plan:705 -->
-- [ ] Restore scripts <!-- plan:706 -->
+- [x] Backup scripts <!-- plan:705 -->
+- [x] Restore scripts <!-- plan:706 -->
 
 **Services** <!-- plan:708 -->
 
@@ -951,7 +951,7 @@ Checked PC fields describe the available preset. No personal account data is req
 
 - [x] Test registration, authentication, logout and rate limits. <!-- plan:845 -->
 - [x] User isolation. <!-- plan:846 -->
-- [ ] Shared PC permissions. <!-- plan:847 -->
+- [x] Shared PC permissions. <!-- plan:847 -->
 - [ ] Hardware management. <!-- plan:848 -->
 - [x] Exercise platform URL import and metadata extraction beyond the tested JSON batch path. <!-- plan:849 -->
 - [x] Benchmark creation. <!-- plan:850 -->
@@ -962,7 +962,7 @@ Checked PC fields describe the available preset. No personal account data is req
 - [x] Run migrations on an empty SQLite database in the automated suite. <!-- plan:855 -->
 - [x] Exercise Compose startup on the existing deployment. <!-- plan:857 -->
 - [x] Ensure the frontend builds successfully. <!-- plan:859 -->
-- [ ] Verify clean migrations against PostgreSQL as well as the tested SQLite path. <!-- plan:861 -->
+- [x] Verify clean migrations against PostgreSQL as well as the tested SQLite path. <!-- plan:861 -->
 - [ ] Fix errors rather than documenting them as known issues. <!-- plan:863 -->
 
 <!-- plan:867 -->
@@ -1049,12 +1049,12 @@ These checks apply to current features and must be repeated for new endpoints. C
 - [ ] API keys. <!-- plan:963 -->
 - [ ] Use backend authorization checks for every protected resource. <!-- plan:965 -->
 - [x] Never trust user IDs supplied by the frontend. <!-- plan:967 -->
-- [ ] Implement explicit ownership checks and shared-resource permissions. <!-- plan:969 -->
+- [x] Implement explicit ownership checks and shared-resource permissions. <!-- plan:969 -->
 
 **Support** <!-- plan:971 -->
 
 - [x] Private. <!-- plan:972 -->
-- [ ] Shared with selected users. <!-- plan:973 -->
+- [x] Shared with selected users. <!-- plan:973 -->
 - [ ] Administrator-managed. <!-- plan:974 -->
 - [ ] Administrators should not automatically have unrestricted access to private user content unless explicitly required for an administrative operation and appropriately audited. <!-- plan:976 -->
 

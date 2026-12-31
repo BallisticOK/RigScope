@@ -72,6 +72,7 @@ type Props = {
   memory: string;
   resolution: string;
   games: { id: number; title: string }[];
+  readOnly?: boolean;
   request: (path: string, body?: object) => Promise<Feed & { queued: number }>;
 };
 
@@ -82,6 +83,7 @@ export function Forecast({
   memory,
   resolution,
   games,
+  readOnly,
   request,
 }: Props) {
   const [feed, setFeed] = useState<Feed>();
@@ -222,7 +224,7 @@ export function Forecast({
         </label>
         <button
           className="primary"
-          disabled={busy || !feed?.enabled}
+          disabled={busy || readOnly || !feed?.enabled}
           onClick={start}
         >
           {busy ? "Queuing…" : selection ? "Estimate FPS" : "Estimate library"}

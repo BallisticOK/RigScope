@@ -210,3 +210,32 @@ test("compare an upgrade in analytics", async ({ page }) => {
   ).toBeLessThanOrEqual(375);
   expect(errors).toEqual([]);
 });
+
+test("share a PC and revoke access", async ({ page, browser }) => {
+  const root = "http://127.0.0.1:8764";
+  const headers = { "X-RigScope": "1" };
+  const guest = await (await browser.newContext()).newPage();
+  const names = [0, 1].map(() => randomUUID().slice(0, 16));
+  for (const [i, tab] of [page, guest].entries())
+    await tab.request.post(root + "/api/auth/register", {
+      data: { username: names[i], password: randomUUID() },
+      headers,
+    });
+  await page.goto(root);
+  await page.getByText("Add PC").first().click();
+  await page.getByText("Use Main Gaming PC preset").click();
+  await page.getByText("Save", { exact: true }).click();
+  await page.getByText(/Share this PC/).click();
+  await page.getByLabel("Share with username").fill(names[1]);
+  await page.getByRole("button", { name: "Share PC" }).click();
+  await expect(page.getByRole("status").first()).toContainText("Access saved");
+  await guest.goto(root);
+  await expect(guest.getByText("Shared by " + names[0])).toBeVisible();
+  await expect(guest.getByRole("button", { name: "Upgrade PC" })).toHaveCount(
+    0,
+  );
+  await page.getByRole("button", { name: "Remove access" }).click();
+  await expect(page.getByText("Share this PC (0)")).toBeVisible();
+  await guest.reload();
+  await expect(guest.getByText("Start with your PC")).toBeVisible();
+});

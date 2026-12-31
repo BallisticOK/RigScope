@@ -85,6 +85,8 @@ Pages are fetched only from public addresses. Every redirect is resolved and che
 
 **Analytics** compares up to four build versions by game, preset and resolution. Each value uses the best available evidence in this order: your own measurement, reviewed test, player reports, AI estimate. Averages between builds only use games where every build has the same kind of evidence.
 
+**Overview → Share this PC** gives another account view access, or access to add results and request AI estimates. Every version of that PC is shared. Notes and private games stay hidden, and only the owner can change hardware or access. Estimates requested by others count against the owner's hourly limit.
+
 **Profile → Your data** exports everything as JSON or results as CSV, and imports PCs from an export.
 
 See TODO.md for outstanding requirements.

@@ -177,7 +177,7 @@ class Ask(BaseModel):
 @router.post("/api/research")
 @limit.limit("10/hour")
 def ask(request: Request, data: Ask, c: DB, u: User):
-    spec = owned(data.version, u, c)
+    spec = owned(data.version, u, c, edit=True)
     evidence.validate_spec(spec)
     title = c.scalar(
         s.select(games.c.title).where(

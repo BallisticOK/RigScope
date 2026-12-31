@@ -101,7 +101,8 @@ def cells(c, version, spec, library):
             mine.setdefault((r.game, preset), []).append(r.fps)
     for (game, preset), values in mine.items():
         put(game, preset, native, "Your measurement", round(median(values), 1))
-    return list(found.values())
+    # A shared build can hold results for its owner's private games.
+    return [x for x in found.values() if x["game"] in ids]
 
 
 @router.get("/api/compare")

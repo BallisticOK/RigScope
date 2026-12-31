@@ -5,11 +5,11 @@ Snapshot of past work only. Current user instructions and newer commits take pre
 
 ## Resume here
 
-- Last **deployed** release is [e25d35e](https://github.com/BallisticOK/RigScope/commit/e25d35e4c4a5fac48ce055e62c4681b2fac44caa). Everything after it on main is tested but not deployed, including migration 5c1f0a7be934 and a new `worker` service. Deploying needs operator approval for sudo.
+- Last **deployed** release is [e25d35e](https://github.com/BallisticOK/RigScope/commit/e25d35e4c4a5fac48ce055e62c4681b2fac44caa). Everything after it on main is tested but not deployed, including migrations 5c1f0a7be934 and 7ad20c94e6b1 and a new `worker` service. Deploying needs operator approval for sudo.
 - [plan.md](plan.md) is the 39-section specification. [TODO.md](TODO.md) is the public checklist with a phase overview, per-section counts and source line comments. Keep the counts and checkboxes in sync. Entries overlap and include optional requirements. Counts do not measure product completion.
 - Phase 1 is incomplete despite some later features being live. The user wants continued implementation, frequent progress updates, working deployments and an accurate public TODO. Their highest recent priority is trustworthy FPS estimates for each CPU and GPU combination without requiring users to run tests.
 - FPS accuracy now has a measured baseline. See README and data/README.md. Next steps for accuracy: configure SEARCH_PROVIDER, collect reviewed results for hardware newer than mid-2020, then recalibrate against them. The AI ranges themselves have never been validated.
-- Other major gaps: shared PCs and permissions, structured PC fields beyond CPU and GPU lookup, admin editing of hardware, 4K and upscaling estimates, notifications, PDF reports, global search, desktop agent, encrypted off-host backups and the release security review.
+- Other major gaps: structured PC fields beyond CPU and GPU lookup, admin editing of hardware, 4K and upscaling estimates, notifications, PDF reports, global search, desktop agent, encrypted off-host backups and the release security review.
 - Tick items with `uv run tools/todo.py LINE...`, which also refreshes the counts.
 
 ## What works
@@ -26,9 +26,11 @@ Snapshot of past work only. Current user instructions and newer commits take pre
 - fetch.py is the only client for untrusted URLs. It checks every hop and pins the connection. importer.py reads store pages. research.py runs the queue inline, or alone in the worker service when the app has RESEARCH=worker. Claims are atomic. The AI estimate queue in predictions.py is still single consumer.
 - research.check() rejects any proposed result whose quote is not on the page. evidence.py owns publication, matching and change history. analytics.py ranks evidence per cell. portability.py exports and imports account data.
 
+- sharing.py manages shared PCs. Use core.owned(..., edit=True) for writes and core.usable_games() when attaching a game to a build, so private titles never cross accounts.
+
 ## Verification
 
-Last local run passed 61 pytest and 4 Playwright tests, Ruff, build and SQLite migrations. CI repeats them, adds PostgreSQL, builds the Compose stack and rehearses a backup and restore. Page reading was tested with a fake AI provider. It has not yet run against the real one.
+Last local run passed 63 pytest tests, Ruff, build and SQLite migrations. CI repeats them, adds the 5 Playwright tests and PostgreSQL, builds the Compose stack and rehearses a backup and restore. Page reading was tested with a fake AI provider. It has not yet run against the real one.
 
 Run in PowerShell from the repository root. Use a fresh terminal without production variables. The migration check below uses a fresh ignored database.
 

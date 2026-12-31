@@ -50,6 +50,7 @@ type Snapshot = {
   pc: number;
   spec: typeof sample;
   created: string;
+  shared?: { owner: string; level: "view" | "edit"; id: number };
 };
 type Game = {
   id: number;
@@ -187,6 +188,121 @@ function DataTools({
         <button>Import PCs</button>
       </form>
       {notice && <p role="status">{notice}</p>}
+    </section>
+  );
+}
+type Access = { id: number; username: string; level: "view" | "edit" };
+function Sharing({
+  build,
+  request,
+  reload,
+}: {
+  build: Snapshot;
+  request: (path: string, body?: object) => Promise<any>;
+  reload: () => Promise<void>;
+}) {
+  const [list, set] = useState<Access[]>([]);
+  const [notice, tell] = useState("");
+  const [busy, wait] = useState(false);
+  const path = `pcs/${build.pc}/shares`;
+  useEffect(() => {
+    if (!build.shared)
+      request(path)
+        .then((rows) => set(rows ?? []))
+        .catch((e) => tell(e.message));
+  }, [build.pc]);
+  async function act(target: string, body: object, done: string) {
+    wait(true);
+    tell("");
+    try {
+      await request(target, body);
+      if (build.shared) await reload();
+      else set(await request(path));
+      tell(done);
+    } catch (e) {
+      tell((e as Error).message);
+    } finally {
+      wait(false);
+    }
+  }
+  if (build.shared)
+    return (
+      <section>
+        <div className="row">
+          <p>
+            Shared by {build.shared.owner} ·{" "}
+            {build.shared.level === "edit"
+              ? "You can add results and request estimates"
+              : "View only"}
+          </p>
+          <button
+            disabled={busy}
+            onClick={() =>
+              act(`shares/${build.shared!.id}/remove`, {}, "Removed.")
+            }
+          >
+            Leave shared PC
+          </button>
+        </div>
+        {notice && <p role="alert">{notice}</p>}
+      </section>
+    );
+  return (
+    <section className="stack">
+      <details>
+        <summary>Share this PC ({list.length})</summary>
+        <p>
+          Shared accounts see every version, its results and estimates. Your
+          notes and private games stay hidden.
+        </p>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const form = e.currentTarget;
+            act(path, Object.fromEntries(new FormData(form)), "Access saved.");
+            form.reset();
+          }}
+        >
+          <div className="fields">
+            <label>
+              Share with username
+              <input
+                name="username"
+                required
+                pattern="[a-zA-Z0-9_\\-]{3,32}"
+                autoComplete="off"
+              />
+            </label>
+            <label>
+              Access
+              <select name="level">
+                <option value="view">View only</option>
+                <option value="edit">Add results and estimates</option>
+              </select>
+            </label>
+          </div>
+          <button className="primary" disabled={busy}>
+            Share PC
+          </button>
+        </form>
+        {notice && <p role="status">{notice}</p>}
+        {list.map((a) => (
+          <div className="row line" key={a.id}>
+            <strong>{a.username}</strong>
+            <small>
+              {a.level === "edit" ? "Can add results" : "View only"}
+            </small>
+            <button
+              disabled={busy}
+              onClick={() =>
+                act(`shares/${a.id}/remove`, {}, "Access removed.")
+              }
+            >
+              Remove access
+            </button>
+          </div>
+        ))}
+      </details>
     </section>
   );
 }
@@ -1032,6 +1148,7 @@ function App() {
             {latest.map((v) => (
               <option key={v.pc} value={v.pc}>
                 {v.spec.name}
+                {v.shared ? ` (${v.shared.owner})` : ""}
               </option>
             ))}
           </select>
@@ -1072,7 +1189,7 @@ function App() {
                     {spec.resolution} · {spec.motherboard}
                   </p>
                   {current === history[0] ? (
-                    add("Upgrade PC")
+                    !current.shared && add("Upgrade PC")
                   ) : (
                     <button onClick={() => choose(history[0].id)}>
                       Return to latest
@@ -1097,6 +1214,17 @@ function App() {
                   })}
                 </div>
                 {spec.notes && <p>{spec.notes}</p>}
+                {current && (
+                  <Sharing
+                    key={current.pc}
+                    build={current}
+                    request={request}
+                    reload={async () => {
+                      choose(0);
+                      set(await request("dashboard"));
+                    }}
+                  />
+                )}
                 {current && data.games.length > 0 && (
                   <Forecast
                     key={current.id}
@@ -1107,6 +1235,7 @@ function App() {
                     resolution={spec.resolution}
                     games={data.games}
                     request={request}
+                    readOnly={current.shared?.level === "view"}
                   />
                 )}
                 <section>
@@ -1115,7 +1244,8 @@ function App() {
                       <ChartColumn />
                       Performance
                     </h2>
-                    {data.games.length ? add("Log result") : add("Add game")}
+                    {current?.shared?.level !== "view" &&
+                      (data.games.length ? add("Log result") : add("Add game"))}
                   </div>
                   {!records.length && (
                     <p>

@@ -39,6 +39,14 @@ sessions = table(
     field("device", server_default="Browser"),
 )
 pcs = table("pcs", ref("owner", "users"))
+shares = table(
+    "shares",
+    ref("pc", "pcs"),
+    ref("member", "users"),
+    field("level"),
+    field("created", s.BigInteger),
+    s.UniqueConstraint("pc", "member"),
+)
 versions = table(
     "versions",
     ref("pc", "pcs"),
