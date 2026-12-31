@@ -148,6 +148,34 @@ test("change password and recover with a saved code", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("a late reply to an old session does not sign out", async ({ page }) => {
+  const [first, second] = [randomUUID(), randomUUID()];
+  let release = () => {};
+  const changed = new Promise<void>((done) => (release = done));
+  let calls = 0;
+  await page.route("**/api/devices", async (route) => {
+    if (calls++) return route.continue();
+    await changed;
+    await route.fulfill({ status: 401, json: { detail: "Sign in required" } });
+  });
+  await page.goto("http://127.0.0.1:8764");
+  await page.getByRole("button", { name: "Create account" }).click();
+  await page.getByLabel("Username").fill(randomUUID().slice(0, 16));
+  await page.getByLabel("Password").fill(first);
+  await page.getByRole("button", { name: "Create account" }).click();
+  await page.getByRole("button", { name: "Profile" }).click();
+  await page
+    .locator('form[data-path="account/password"] input[name=current]')
+    .fill(first);
+  await page.getByLabel("New password", { exact: true }).fill(second);
+  await page.getByLabel("Confirm new password").fill(second);
+  await page.getByRole("button", { name: "Change password" }).click();
+  await expect(page.getByText(/^Password changed/)).toBeVisible();
+  release();
+  await expect.poll(() => calls).toBeGreaterThan(1);
+  await expect(page.getByText(/^Password changed/)).toBeVisible();
+});
+
 test("enroll an authenticator and sign in with a backup", async ({ page }) => {
   const name = randomUUID().slice(0, 16);
   const password = randomUUID();

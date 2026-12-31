@@ -880,6 +880,28 @@ function AccessPanel({
   );
 }
 
+let posts = 0;
+let posting: Promise<unknown> = Promise.resolve();
+/** Changing a password or signing in replaces the session, so a read that was
+ * already on its way can be refused. Ask again before treating it as signed out. */
+async function callApi(path: string, body?: object) {
+  if (body) {
+    const reply = fetch("/api/" + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-RigScope": "1" },
+      body: JSON.stringify(body),
+    });
+    posting = reply.catch(() => {}).then(() => posts++);
+    return reply;
+  }
+  for (;;) {
+    const before = posts;
+    const reply = await fetch("/api/" + path);
+    if (reply.status !== 401) return reply;
+    await posting;
+    if (before === posts) return reply;
+  }
+}
 function App() {
   const [challenge, askFactor] = useState(false);
   const [reset, recover] = useState(false);
@@ -895,16 +917,7 @@ function App() {
     [preset, usePreset] = useState(false),
     [register, signup] = useState(false);
   async function request(path: string, body?: object) {
-    const r = await fetch(
-      "/api/" + path,
-      body
-        ? {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "X-RigScope": "1" },
-            body: JSON.stringify(body),
-          }
-        : {},
-    );
+    const r = await callApi(path, body);
     if (r.status === 401) {
       set(null);
       open("");
