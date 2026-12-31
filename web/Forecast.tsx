@@ -38,7 +38,26 @@ export type Reviewed = {
   withdrawn: number | null;
   created: number;
 };
-type Feed = { enabled: boolean; matches?: Reference[]; items: Item[] };
+export type Community = {
+  game: number;
+  preset: string;
+  typical: number;
+  low: number;
+  high: number;
+  limit: string;
+  cpu_ceiling: number;
+  gpu_ceiling: number;
+  cpu: string;
+  gpu: string;
+  confidence: string;
+  reasons: string[];
+};
+type Feed = {
+  enabled: boolean;
+  matches?: Reference[];
+  community?: Community[];
+  items: Item[];
+};
 type Props = {
   version: number;
   cpu: string;
@@ -107,7 +126,14 @@ export function Forecast({
   }
   if (!feed && !notice) return null;
   const references = feed?.matches ?? [];
-  if (feed && !feed.enabled && !feed.items.length && !references.length)
+  const community = feed?.community ?? [];
+  if (
+    feed &&
+    !feed.enabled &&
+    !feed.items.length &&
+    !references.length &&
+    !community.length
+  )
     return null;
   const results = new Map(
     feed?.items.filter((r) => r.preset === preset).map((r) => [r.game, r]),
@@ -118,8 +144,15 @@ export function Forecast({
   const matchedGames = games.filter((g) =>
     matched.some((r) => r.game === g.id),
   );
+  const reported = community.filter(
+    (r) =>
+      r.preset === preset &&
+      (!selection || selection === r.game) &&
+      !matchedGames.some((g) => g.id === r.game),
+  );
   const visible = games.filter(
     (g) =>
+      !reported.some((r) => r.game === g.id) &&
       (!selection || selection === g.id) &&
       results.has(g.id) &&
       !matchedGames.includes(g),
@@ -141,8 +174,8 @@ export function Forecast({
       </p>
       <p>
         Average FPS at native resolution with ray tracing, upscaling and frame
-        generation off. Reviewed tests take priority. AI ranges have low
-        confidence and can vary by scene, patch and driver.
+        generation off. Reviewed tests come first, then ranges built from player
+        reports, then AI ranges. AI ranges have low confidence.
       </p>
       <div className="forecastControls">
         <label>
@@ -204,6 +237,14 @@ export function Forecast({
           name={g.title}
           refs={matched.filter((r) => r.game === g.id)}
           prior={results.get(g.id)}
+        />
+      ))}
+      {reported.map((r) => (
+        <CommunityCard
+          key={r.game}
+          name={games.find((g) => g.id === r.game)?.title ?? ""}
+          row={r}
+          ai={results.get(r.game)}
         />
       ))}
       <div className="forecastList">
@@ -274,6 +315,62 @@ export function Forecast({
         })}
       </div>
     </section>
+  );
+}
+
+function CommunityCard({
+  name,
+  row: r,
+  ai,
+}: {
+  name: string;
+  row: Community;
+  ai?: Item;
+}) {
+  const v = ai?.state === "ready" ? ai.prediction : undefined;
+  return (
+    <div className="line reference">
+      <div className="row">
+        <strong>{name}</strong>
+        <b>
+          {r.low}–{r.high} FPS
+        </b>
+      </div>
+      <small>
+        Estimate from player reports · around {r.typical} FPS · {r.confidence}{" "}
+        confidence ·{" "}
+        {r.limit === "Mixed" ? "CPU and GPU balanced" : r.limit + " limited"}
+      </small>
+      <details>
+        <summary>How this was estimated</summary>
+        <p>
+          About 8 in 10 player reports for comparable PCs fall inside this
+          range. Nobody has verified a test of your exact PC.
+        </p>
+        <ul>
+          {r.reasons.map((reason) => (
+            <li key={reason}>{reason}</li>
+          ))}
+        </ul>
+        <p>
+          CPU ceiling about {r.cpu_ceiling} FPS ({r.cpu}) · GPU ceiling about{" "}
+          {r.gpu_ceiling} FPS ({r.gpu})
+        </p>
+        <a
+          href="https://www.openml.org/d/42737"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Peeters et al., OpenML 42737, CC BY ↗
+        </a>
+      </details>
+      {v?.low && v.high && (
+        <small>
+          AI second opinion · {v.low}–{v.high} FPS
+        </small>
+      )}
+      {ai?.state === "queued" && <small>AI second opinion queued</small>}
+    </div>
   );
 }
 

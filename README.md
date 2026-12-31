@@ -82,9 +82,23 @@ Use **Admin → Benchmark sources** to enter a published, measured average for a
 
 Matching uses the global game ID, CPU model, GPU variant, memory description, resolution and preset. Some vendor prefixes, whitespace and common resolution aliases are normalised. Include laptop and VRAM suffixes. Unspecified details, patches, scenes, cooling, power limits and driver differences can affect comparisons. Matching tests appear automatically on Overview even without AI. A single result is shown as published and multiple matches use the median. Links and individual results remain visible. No public benchmark dataset is bundled.
 
+## FPS estimates from player reports
+
+For 16 games at 720p, 1080p and 1440p, RigScope estimates a range from about 400,000 player reports collected in June 2020. No AI provider is needed. See [data/README.md](data/README.md) for the source, licence and exclusions.
+
+The model learns a CPU ceiling and a GPU ceiling per game and takes a smooth lower limit of the two. It was tested on CPU and GPU pairs that it never saw in training.
+
+| Held-out check | Median error | 90th percentile error | Reports inside the 80% range |
+| --- | ---: | ---: | ---: |
+| 1,886 configurations with unseen CPU and GPU pairs | 10.6% | 29.6% | 81.0% |
+| Baseline using only game, preset and resolution | 19.2% | 60.8% | 64.9% |
+| 2,189 configurations with GPUs never seen at all | 13.5% | 31.7% | 76.2% |
+
+Error is measured against the median of at least five player reports, which is itself imprecise. Accuracy varies by game, from 6% for Rust (15 configurations) to 34% for Minecraft. `GET /api/method` returns the full table. These figures describe 2020 game versions. They say nothing about newer hardware, later patches, 4K or upscaling. RigScope shows no player-report estimate for hardware it cannot match exactly, and never maps a report to a successor such as Counter-Strike 2.
+
 ## Optional AI performance estimates
 
-With a saved PC and at least one game, open **Overview ? AI performance estimates**. Choose a game or the whole library, select Low, Medium, High or Ultra, and request estimates. Each request uses the selected version's resolution at native rendering with ray tracing, upscaling and frame generation disabled. No user measurement is required.
+With a saved PC and at least one game, open **Overview → AI performance estimates**. Choose a game or the whole library, select Low, Medium, High or Ultra, and request estimates. Each request uses the selected version's resolution at native rendering with ray tracing, upscaling and frame generation disabled. No user measurement is required.
 
 Configure the following server environment variables in the private Compose environment and recreate the app service.
 

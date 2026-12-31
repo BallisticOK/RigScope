@@ -1,0 +1,7972 @@
+{
+"cpu": {
+"AMD A4-5150M": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2700,
+"boost_mhz": 3300,
+"tdp_w": 35,
+"process_nm": 32
+},
+"AMD A6-5350M": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2900,
+"boost_mhz": 3500,
+"tdp_w": 35,
+"process_nm": 32
+},
+"AMD Athlon 200GE": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3200,
+"boost_mhz": 3200,
+"l3_mb": 4,
+"tdp_w": 35,
+"process_nm": 14
+},
+"AMD Athlon 240GE": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3500,
+"boost_mhz": 3500,
+"l3_mb": 4,
+"tdp_w": 35,
+"process_nm": 14
+},
+"AMD Athlon 64 3000+": {
+"cores": 1,
+"threads": 1,
+"base_mhz": 1800,
+"boost_mhz": 1800,
+"tdp_w": 62,
+"process_nm": 90
+},
+"AMD Athlon 64 3500+ (F3)": {
+"cores": 1,
+"threads": 1,
+"base_mhz": 2200,
+"boost_mhz": 2200,
+"tdp_w": 59,
+"process_nm": 90
+},
+"AMD Athlon 64 X2 3600+": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 1900,
+"boost_mhz": 1900,
+"tdp_w": 65,
+"process_nm": 65
+},
+"AMD Athlon 64 X2 3800+": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2000,
+"boost_mhz": 2000,
+"tdp_w": 89,
+"process_nm": 90
+},
+"AMD Athlon II X2 215": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2700,
+"boost_mhz": 2700,
+"tdp_w": 65,
+"process_nm": 45
+},
+"AMD Athlon II X2 220": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2800,
+"boost_mhz": 2800,
+"tdp_w": 65,
+"process_nm": 45
+},
+"AMD Athlon II X2 235e": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2700,
+"boost_mhz": 2700,
+"tdp_w": 45,
+"process_nm": 45
+},
+"AMD Athlon II X2 240": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2800,
+"boost_mhz": 2800,
+"tdp_w": 65,
+"process_nm": 45
+},
+"AMD Athlon II X2 245": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2900,
+"boost_mhz": 2900,
+"tdp_w": 65,
+"process_nm": 45
+},
+"AMD Athlon II X2 250": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3000,
+"boost_mhz": 3000,
+"tdp_w": 65,
+"process_nm": 45
+},
+"AMD Athlon II X2 250u": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 1600,
+"boost_mhz": 1600,
+"tdp_w": 25,
+"process_nm": 45
+},
+"AMD Athlon II X2 255": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3100,
+"boost_mhz": 3100,
+"tdp_w": 65,
+"process_nm": 45
+},
+"AMD Athlon II X2 260": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3200,
+"boost_mhz": 3200,
+"tdp_w": 65,
+"process_nm": 45
+},
+"AMD Athlon II X2 265": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3300,
+"boost_mhz": 3300,
+"tdp_w": 65,
+"process_nm": 45
+},
+"AMD Athlon II X2 270": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3400,
+"boost_mhz": 3400,
+"tdp_w": 65,
+"process_nm": 45
+},
+"AMD Athlon II X2 280": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3600,
+"boost_mhz": 3600,
+"tdp_w": 65,
+"process_nm": 45
+},
+"AMD Athlon II X3 400e": {
+"cores": 3,
+"threads": 3,
+"base_mhz": 2200,
+"boost_mhz": 2200,
+"tdp_w": 45,
+"process_nm": 45
+},
+"AMD Athlon II X3 425": {
+"cores": 3,
+"threads": 3,
+"base_mhz": 2700,
+"boost_mhz": 2700,
+"tdp_w": 95,
+"process_nm": 45
+},
+"AMD Athlon II X3 435": {
+"cores": 3,
+"threads": 3,
+"base_mhz": 2900,
+"boost_mhz": 2900,
+"tdp_w": 95,
+"process_nm": 45
+},
+"AMD Athlon II X3 440": {
+"cores": 3,
+"threads": 3,
+"base_mhz": 3000,
+"boost_mhz": 3000,
+"tdp_w": 95,
+"process_nm": 45
+},
+"AMD Athlon II X3 445": {
+"cores": 3,
+"threads": 3,
+"base_mhz": 3100,
+"boost_mhz": 3100,
+"tdp_w": 95,
+"process_nm": 45
+},
+"AMD Athlon II X3 450": {
+"cores": 3,
+"threads": 3,
+"base_mhz": 3200,
+"boost_mhz": 3200,
+"tdp_w": 95,
+"process_nm": 45
+},
+"AMD Athlon II X3 455": {
+"cores": 3,
+"threads": 3,
+"base_mhz": 3300,
+"boost_mhz": 3300,
+"tdp_w": 95,
+"process_nm": 45
+},
+"AMD Athlon II X3 460": {
+"cores": 3,
+"threads": 3,
+"base_mhz": 3400,
+"boost_mhz": 3400,
+"tdp_w": 95,
+"process_nm": 45
+},
+"AMD Athlon II X4 610e": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2400,
+"boost_mhz": 2400,
+"tdp_w": 45,
+"process_nm": 45
+},
+"AMD Athlon II X4 615e": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2500,
+"boost_mhz": 2500,
+"tdp_w": 45,
+"process_nm": 45
+},
+"AMD Athlon II X4 620": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2600,
+"boost_mhz": 2600,
+"tdp_w": 95,
+"process_nm": 45
+},
+"AMD Athlon II X4 630": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2800,
+"boost_mhz": 2800,
+"tdp_w": 95,
+"process_nm": 45
+},
+"AMD Athlon II X4 631": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2600,
+"boost_mhz": 2600,
+"tdp_w": 100,
+"process_nm": 32
+},
+"AMD Athlon II X4 635": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2900,
+"boost_mhz": 2900,
+"tdp_w": 95,
+"process_nm": 45
+},
+"AMD Athlon II X4 640": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3000,
+"boost_mhz": 3000,
+"tdp_w": 95,
+"process_nm": 45
+},
+"AMD Athlon II X4 641": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2800,
+"boost_mhz": 2800,
+"tdp_w": 100,
+"process_nm": 32
+},
+"AMD Athlon II X4 645": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3100,
+"boost_mhz": 3100,
+"tdp_w": 95,
+"process_nm": 45
+},
+"AMD Athlon II X4 651": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3000,
+"boost_mhz": 3000,
+"tdp_w": 100,
+"process_nm": 32
+},
+"AMD Athlon X2 4450e": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2300,
+"boost_mhz": 2300,
+"tdp_w": 45,
+"process_nm": 65
+},
+"AMD Athlon X2 5050e": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2600,
+"boost_mhz": 2600,
+"tdp_w": 45,
+"process_nm": 65
+},
+"AMD Athlon X2 7750 BE": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2700,
+"boost_mhz": 2700,
+"l3_mb": 2,
+"tdp_w": 95,
+"process_nm": 65
+},
+"AMD Athlon X2 7850 BE": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2800,
+"boost_mhz": 2800,
+"l3_mb": 2,
+"tdp_w": 95,
+"process_nm": 65
+},
+"AMD Athlon X4 950": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3500,
+"boost_mhz": 3800,
+"tdp_w": 65,
+"process_nm": 28
+},
+"AMD FX-4100": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3600,
+"boost_mhz": 3900,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 32
+},
+"AMD FX-4170": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 4200,
+"boost_mhz": 4300,
+"l3_mb": 8,
+"tdp_w": 125,
+"process_nm": 32
+},
+"AMD FX-4300": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3800,
+"boost_mhz": 4000,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 32
+},
+"AMD FX-4320": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 4000,
+"boost_mhz": 4200,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 32
+},
+"AMD FX-4350": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 4200,
+"boost_mhz": 4300,
+"l3_mb": 8,
+"tdp_w": 125,
+"process_nm": 32
+},
+"AMD FX-6100": {
+"cores": 6,
+"threads": 6,
+"base_mhz": 3300,
+"boost_mhz": 3900,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 32
+},
+"AMD FX-6120": {
+"cores": 6,
+"threads": 6,
+"base_mhz": 3600,
+"boost_mhz": 4200,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 32
+},
+"AMD FX-6200": {
+"cores": 6,
+"threads": 6,
+"base_mhz": 3800,
+"boost_mhz": 4100,
+"l3_mb": 8,
+"tdp_w": 125,
+"process_nm": 32
+},
+"AMD FX-6300": {
+"cores": 6,
+"threads": 6,
+"base_mhz": 3500,
+"boost_mhz": 4100,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 32
+},
+"AMD FX-6330": {
+"cores": 6,
+"threads": 6,
+"base_mhz": 3600,
+"boost_mhz": 4200,
+"l3_mb": 8,
+"tdp_w": 125,
+"process_nm": 32
+},
+"AMD FX-8100": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 2800,
+"boost_mhz": 3700,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 32
+},
+"AMD FX-8120": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 3100,
+"boost_mhz": 4000,
+"l3_mb": 8,
+"tdp_w": 125,
+"process_nm": 32
+},
+"AMD FX-8150": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 3600,
+"boost_mhz": 4200,
+"l3_mb": 8,
+"tdp_w": 125,
+"process_nm": 32
+},
+"AMD FX-8300": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 3300,
+"boost_mhz": 3900,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 32
+},
+"AMD FX-8320": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 3500,
+"boost_mhz": 4000,
+"l3_mb": 8,
+"tdp_w": 125,
+"process_nm": 32
+},
+"AMD FX-8320E": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 3200,
+"boost_mhz": 4000,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 32
+},
+"AMD FX-8350": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 4000,
+"boost_mhz": 4200,
+"l3_mb": 8,
+"tdp_w": 125,
+"process_nm": 32
+},
+"AMD FX-8370": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 4000,
+"boost_mhz": 4300,
+"l3_mb": 8,
+"tdp_w": 125,
+"process_nm": 32
+},
+"AMD FX-8370E": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 3300,
+"boost_mhz": 4300,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 32
+},
+"AMD FX-9370": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 4400,
+"boost_mhz": 4700,
+"l3_mb": 8,
+"tdp_w": 220,
+"process_nm": 32
+},
+"AMD FX-9590": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 4700,
+"boost_mhz": 5000,
+"l3_mb": 8,
+"tdp_w": 220,
+"process_nm": 32
+},
+"AMD Ryzen 3 1200": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3100,
+"boost_mhz": 3400,
+"l3_mb": 8,
+"tdp_w": 65,
+"process_nm": 14
+},
+"AMD Ryzen 3 1300": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3200,
+"boost_mhz": 3500,
+"l3_mb": 8,
+"tdp_w": 65,
+"process_nm": 14
+},
+"AMD Ryzen 3 1300X": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3400,
+"boost_mhz": 3700,
+"l3_mb": 8,
+"tdp_w": 65,
+"process_nm": 14
+},
+"AMD Ryzen 3 2200G": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3500,
+"boost_mhz": 3700,
+"l3_mb": 4,
+"tdp_w": 65,
+"process_nm": 14
+},
+"AMD Ryzen 3 2200U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2500,
+"boost_mhz": 3400,
+"l3_mb": 4,
+"tdp_w": 15,
+"process_nm": 14
+},
+"AMD Ryzen 3 2300X": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3500,
+"boost_mhz": 4200,
+"l3_mb": 4,
+"tdp_w": 65,
+"process_nm": 14
+},
+"AMD Ryzen 3 3200G": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3600,
+"boost_mhz": 4000,
+"l3_mb": 4,
+"tdp_w": 65,
+"process_nm": 12
+},
+"AMD Ryzen 5 1400": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3200,
+"boost_mhz": 3400,
+"l3_mb": 8,
+"tdp_w": 65,
+"process_nm": 14
+},
+"AMD Ryzen 5 1500X": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3500,
+"boost_mhz": 3700,
+"l3_mb": 16,
+"tdp_w": 65,
+"process_nm": 14
+},
+"AMD Ryzen 5 1600": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3200,
+"boost_mhz": 3600,
+"l3_mb": 16,
+"tdp_w": 65,
+"process_nm": 14
+},
+"AMD Ryzen 5 1600X": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3600,
+"boost_mhz": 4000,
+"l3_mb": 16,
+"tdp_w": 95,
+"process_nm": 14
+},
+"AMD Ryzen 5 2400G": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3600,
+"boost_mhz": 3900,
+"l3_mb": 4,
+"tdp_w": 65,
+"process_nm": 14
+},
+"AMD Ryzen 5 2500X": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3600,
+"boost_mhz": 4000,
+"l3_mb": 16,
+"tdp_w": 65,
+"process_nm": 12
+},
+"AMD Ryzen 5 2600": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3400,
+"boost_mhz": 3900,
+"l3_mb": 16,
+"tdp_w": 65,
+"process_nm": 12
+},
+"AMD Ryzen 5 2600X": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3600,
+"boost_mhz": 4250,
+"l3_mb": 16,
+"tdp_w": 95,
+"process_nm": 12
+},
+"AMD Ryzen 5 3400G": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3700,
+"boost_mhz": 4200,
+"l3_mb": 4,
+"tdp_w": 65,
+"process_nm": 12
+},
+"AMD Ryzen 5 3500U": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2100,
+"boost_mhz": 3700,
+"l3_mb": 4,
+"tdp_w": 15,
+"process_nm": 12
+},
+"AMD Ryzen 5 3550H": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2100,
+"boost_mhz": 3700,
+"l3_mb": 4,
+"tdp_w": 35,
+"process_nm": 12
+},
+"AMD Ryzen 5 3600": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3600,
+"boost_mhz": 4200,
+"l3_mb": 32,
+"tdp_w": 65,
+"process_nm": 7
+},
+"AMD Ryzen 5 3600X": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3800,
+"boost_mhz": 4400,
+"l3_mb": 32,
+"tdp_w": 95,
+"process_nm": 7
+},
+"AMD Ryzen 7 1700": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3000,
+"boost_mhz": 3700,
+"l3_mb": 16,
+"tdp_w": 65,
+"process_nm": 14
+},
+"AMD Ryzen 7 1700X": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3400,
+"boost_mhz": 3800,
+"l3_mb": 16,
+"tdp_w": 95,
+"process_nm": 14
+},
+"AMD Ryzen 7 1800X": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3600,
+"boost_mhz": 4000,
+"l3_mb": 16,
+"tdp_w": 95,
+"process_nm": 14
+},
+"AMD Ryzen 7 2700": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3200,
+"boost_mhz": 4100,
+"l3_mb": 16,
+"tdp_w": 65,
+"process_nm": 12
+},
+"AMD Ryzen 7 2700U": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2200,
+"boost_mhz": 3800,
+"l3_mb": 4,
+"tdp_w": 15,
+"process_nm": 14
+},
+"AMD Ryzen 7 2700X": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3700,
+"boost_mhz": 4350,
+"l3_mb": 16,
+"tdp_w": 105,
+"process_nm": 12
+},
+"AMD Ryzen 7 3700X": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3600,
+"boost_mhz": 4400,
+"l3_mb": 32,
+"tdp_w": 65,
+"process_nm": 7
+},
+"AMD Ryzen 7 3750H": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2300,
+"boost_mhz": 4000,
+"l3_mb": 4,
+"tdp_w": 35,
+"process_nm": 12
+},
+"AMD Ryzen 7 3800X": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3900,
+"boost_mhz": 4500,
+"l3_mb": 32,
+"tdp_w": 105,
+"process_nm": 7
+},
+"AMD Ryzen 9 3900X": {
+"cores": 12,
+"threads": 24,
+"base_mhz": 3800,
+"boost_mhz": 4600,
+"l3_mb": 64,
+"tdp_w": 105,
+"process_nm": 7
+},
+"AMD Ryzen Threadripper 1900X": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3800,
+"boost_mhz": 4000,
+"l3_mb": 32,
+"tdp_w": 125,
+"process_nm": 14
+},
+"AMD Ryzen Threadripper 1920X": {
+"cores": 12,
+"threads": 24,
+"base_mhz": 3500,
+"boost_mhz": 4200,
+"l3_mb": 32,
+"tdp_w": 180,
+"process_nm": 14
+},
+"AMD Ryzen Threadripper 1950X": {
+"cores": 16,
+"threads": 32,
+"base_mhz": 3400,
+"boost_mhz": 4000,
+"l3_mb": 32,
+"tdp_w": 180,
+"process_nm": 14
+},
+"AMD Ryzen Threadripper 2920X": {
+"cores": 12,
+"threads": 24,
+"base_mhz": 3500,
+"boost_mhz": 4300,
+"l3_mb": 32,
+"tdp_w": 180,
+"process_nm": 12
+},
+"AMD Ryzen Threadripper 2950X": {
+"cores": 16,
+"threads": 32,
+"base_mhz": 3500,
+"boost_mhz": 4400,
+"l3_mb": 32,
+"tdp_w": 180,
+"process_nm": 12
+},
+"AMD Ryzen Threadripper 2970WX": {
+"cores": 24,
+"threads": 48,
+"base_mhz": 3000,
+"boost_mhz": 4200,
+"l3_mb": 64,
+"tdp_w": 250,
+"process_nm": 12
+},
+"AMD Ryzen Threadripper 2990WX": {
+"cores": 32,
+"threads": 64,
+"base_mhz": 3000,
+"boost_mhz": 4200,
+"l3_mb": 64,
+"tdp_w": 250,
+"process_nm": 12
+},
+"Intel Core i3-2100": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3100,
+"boost_mhz": 3100,
+"l3_mb": 3,
+"tdp_w": 65,
+"process_nm": 32
+},
+"Intel Core i3-2105": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3100,
+"boost_mhz": 3100,
+"l3_mb": 3,
+"tdp_w": 65,
+"process_nm": 32
+},
+"Intel Core i3-2120": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3300,
+"boost_mhz": 3300,
+"l3_mb": 3,
+"tdp_w": 65,
+"process_nm": 32
+},
+"Intel Core i3-2130": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3400,
+"boost_mhz": 3400,
+"l3_mb": 3,
+"tdp_w": 65,
+"process_nm": 32
+},
+"Intel Core i3-2310M": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2100,
+"boost_mhz": 2100,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Core i3-2330M": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2200,
+"boost_mhz": 2200,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Core i3-2350M": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2300,
+"boost_mhz": 2300,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Core i3-2370M": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2400,
+"boost_mhz": 2400,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Core i3-3210": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3200,
+"boost_mhz": 3200,
+"l3_mb": 3,
+"tdp_w": 55,
+"process_nm": 22
+},
+"Intel Core i3-3217U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 1800,
+"boost_mhz": 1800,
+"l3_mb": 3,
+"tdp_w": 17,
+"process_nm": 22
+},
+"Intel Core i3-3220": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3300,
+"boost_mhz": 3300,
+"l3_mb": 3,
+"tdp_w": 55,
+"process_nm": 22
+},
+"Intel Core i3-3220T": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2800,
+"boost_mhz": 2800,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 22
+},
+"Intel Core i3-3225": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3300,
+"boost_mhz": 3300,
+"l3_mb": 3,
+"tdp_w": 55,
+"process_nm": 22
+},
+"Intel Core i3-3240": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3400,
+"boost_mhz": 3400,
+"l3_mb": 3,
+"tdp_w": 55,
+"process_nm": 22
+},
+"Intel Core i3-3240T": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3000,
+"boost_mhz": 3000,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 22
+},
+"Intel Core i3-4000M": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2400,
+"boost_mhz": 2400,
+"l3_mb": 3,
+"tdp_w": 37,
+"process_nm": 22
+},
+"Intel Core i3-4005U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 1700,
+"boost_mhz": 1700,
+"l3_mb": 3,
+"tdp_w": 15,
+"process_nm": 22
+},
+"Intel Core i3-4010U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 1700,
+"boost_mhz": 1700,
+"l3_mb": 3,
+"tdp_w": 15,
+"process_nm": 22
+},
+"Intel Core i3-4130": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3400,
+"boost_mhz": 3400,
+"l3_mb": 3,
+"tdp_w": 54,
+"process_nm": 22
+},
+"Intel Core i3-4130T": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2900,
+"boost_mhz": 2900,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 22
+},
+"Intel Core i3-4150T": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2900,
+"boost_mhz": 2900,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 22
+},
+"Intel Core i3-4160": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3600,
+"boost_mhz": 3600,
+"l3_mb": 3,
+"tdp_w": 54,
+"process_nm": 22
+},
+"Intel Core i3-4330": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3500,
+"boost_mhz": 3500,
+"l3_mb": 4,
+"tdp_w": 54,
+"process_nm": 22
+},
+"Intel Core i3-4350": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3600,
+"boost_mhz": 3600,
+"l3_mb": 4,
+"tdp_w": 54,
+"process_nm": 22
+},
+"Intel Core i3-4360": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3700,
+"boost_mhz": 3700,
+"l3_mb": 4,
+"tdp_w": 54,
+"process_nm": 22
+},
+"Intel Core i3-5005U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2000,
+"boost_mhz": 2000,
+"l3_mb": 3,
+"tdp_w": 15,
+"process_nm": 14
+},
+"Intel Core i3-5010U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2100,
+"boost_mhz": 2100,
+"l3_mb": 3,
+"tdp_w": 15,
+"process_nm": 14
+},
+"Intel Core i3-5157U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2500,
+"boost_mhz": 2500,
+"l3_mb": 3,
+"tdp_w": 28,
+"process_nm": 14
+},
+"Intel Core i3-530": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2933,
+"boost_mhz": 2933,
+"l3_mb": 4,
+"tdp_w": 73,
+"process_nm": 32
+},
+"Intel Core i3-540": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3066,
+"boost_mhz": 3066,
+"l3_mb": 4,
+"tdp_w": 73,
+"process_nm": 32
+},
+"Intel Core i3-550": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3200,
+"boost_mhz": 3200,
+"l3_mb": 4,
+"tdp_w": 73,
+"process_nm": 32
+},
+"Intel Core i3-560": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3333,
+"boost_mhz": 3333,
+"l3_mb": 4,
+"tdp_w": 73,
+"process_nm": 32
+},
+"Intel Core i3-6100": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3700,
+"boost_mhz": 3700,
+"l3_mb": 4,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Core i3-6300": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3800,
+"boost_mhz": 3800,
+"l3_mb": 4,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Core i3-6320": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3900,
+"boost_mhz": 3900,
+"l3_mb": 4,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Core i3-7100": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3900,
+"boost_mhz": 3900,
+"l3_mb": 3,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Core i3-7300": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 4000,
+"boost_mhz": 4000,
+"l3_mb": 4,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Core i3-7320": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 4100,
+"boost_mhz": 4100,
+"l3_mb": 4,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Core i3-7350K": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 4200,
+"boost_mhz": 4200,
+"l3_mb": 4,
+"tdp_w": 60,
+"process_nm": 14
+},
+"Intel Core i3-8100": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2800,
+"boost_mhz": 3600,
+"l3_mb": 6,
+"tdp_w": 62,
+"process_nm": 14
+},
+"Intel Core i3-8130U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2400,
+"boost_mhz": 3400,
+"l3_mb": 4,
+"tdp_w": 15,
+"process_nm": 14
+},
+"Intel Core i3-8300": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3700,
+"boost_mhz": 3700,
+"l3_mb": 8,
+"tdp_w": 62,
+"process_nm": 14
+},
+"Intel Core i3-8350K": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 4000,
+"boost_mhz": 4000,
+"l3_mb": 8,
+"tdp_w": 91,
+"process_nm": 14
+},
+"Intel Core i3-9100F": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3600,
+"boost_mhz": 4200,
+"l3_mb": 6,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i5-2300": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2800,
+"boost_mhz": 3100,
+"l3_mb": 6,
+"tdp_w": 95,
+"process_nm": 32
+},
+"Intel Core i5-2310": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2900,
+"boost_mhz": 3200,
+"l3_mb": 6,
+"tdp_w": 95,
+"process_nm": 32
+},
+"Intel Core i5-2320": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3000,
+"boost_mhz": 3300,
+"l3_mb": 6,
+"tdp_w": 95,
+"process_nm": 32
+},
+"Intel Core i5-2380P": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3100,
+"boost_mhz": 3400,
+"l3_mb": 6,
+"tdp_w": 95,
+"process_nm": 32
+},
+"Intel Core i5-2400": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3100,
+"boost_mhz": 3400,
+"l3_mb": 6,
+"tdp_w": 95,
+"process_nm": 32
+},
+"Intel Core i5-2400S": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2500,
+"boost_mhz": 3300,
+"l3_mb": 6,
+"tdp_w": 65,
+"process_nm": 32
+},
+"Intel Core i5-2410M": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2300,
+"boost_mhz": 2300,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Core i5-2430M": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2400,
+"boost_mhz": 2400,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Core i5-2500": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3300,
+"boost_mhz": 3700,
+"l3_mb": 6,
+"tdp_w": 95,
+"process_nm": 32
+},
+"Intel Core i5-2500K": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3300,
+"boost_mhz": 3700,
+"l3_mb": 6,
+"tdp_w": 95,
+"process_nm": 32
+},
+"Intel Core i5-2520M": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2500,
+"boost_mhz": 2500,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Core i5-2550K": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3400,
+"boost_mhz": 3800,
+"l3_mb": 6,
+"tdp_w": 95,
+"process_nm": 32
+},
+"Intel Core i5-3317U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 1700,
+"boost_mhz": 2600,
+"l3_mb": 3,
+"tdp_w": 17,
+"process_nm": 22
+},
+"Intel Core i5-3330": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3000,
+"boost_mhz": 3200,
+"l3_mb": 6,
+"tdp_w": 77,
+"process_nm": 22
+},
+"Intel Core i5-3337U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 1800,
+"boost_mhz": 2800,
+"l3_mb": 3,
+"tdp_w": 17,
+"process_nm": 22
+},
+"Intel Core i5-3350P": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3100,
+"boost_mhz": 3300,
+"l3_mb": 6,
+"tdp_w": 69,
+"process_nm": 22
+},
+"Intel Core i5-3450": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3100,
+"boost_mhz": 3500,
+"l3_mb": 6,
+"tdp_w": 77,
+"process_nm": 22
+},
+"Intel Core i5-3470": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3200,
+"boost_mhz": 3600,
+"l3_mb": 6,
+"tdp_w": 77,
+"process_nm": 22
+},
+"Intel Core i5-3470S": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2900,
+"boost_mhz": 3600,
+"l3_mb": 6,
+"tdp_w": 65,
+"process_nm": 22
+},
+"Intel Core i5-3550": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3300,
+"boost_mhz": 3700,
+"l3_mb": 6,
+"tdp_w": 77,
+"process_nm": 22
+},
+"Intel Core i5-3570": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3400,
+"boost_mhz": 3800,
+"l3_mb": 6,
+"tdp_w": 77,
+"process_nm": 22
+},
+"Intel Core i5-3570K": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3400,
+"boost_mhz": 3800,
+"l3_mb": 6,
+"tdp_w": 77,
+"process_nm": 22
+},
+"Intel Core i5-4200U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 1600,
+"boost_mhz": 2600,
+"l3_mb": 3,
+"tdp_w": 15,
+"process_nm": 22
+},
+"Intel Core i5-4210U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 1700,
+"boost_mhz": 2700,
+"l3_mb": 3,
+"tdp_w": 15,
+"process_nm": 22
+},
+"Intel Core i5-430M": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2267,
+"boost_mhz": 2534,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Core i5-4430": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3000,
+"boost_mhz": 3200,
+"l3_mb": 6,
+"tdp_w": 84,
+"process_nm": 22
+},
+"Intel Core i5-4440": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3100,
+"boost_mhz": 3300,
+"l3_mb": 6,
+"tdp_w": 84,
+"process_nm": 22
+},
+"Intel Core i5-4570": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3200,
+"boost_mhz": 3600,
+"l3_mb": 6,
+"tdp_w": 84,
+"process_nm": 22
+},
+"Intel Core i5-4590": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3300,
+"boost_mhz": 3700,
+"l3_mb": 6,
+"tdp_w": 84,
+"process_nm": 22
+},
+"Intel Core i5-460M": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2534,
+"boost_mhz": 2800,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Core i5-4670": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3400,
+"boost_mhz": 3800,
+"l3_mb": 6,
+"tdp_w": 84,
+"process_nm": 22
+},
+"Intel Core i5-4670K": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3400,
+"boost_mhz": 3800,
+"l3_mb": 6,
+"tdp_w": 84,
+"process_nm": 22
+},
+"Intel Core i5-4690": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3400,
+"boost_mhz": 3800,
+"l3_mb": 6,
+"tdp_w": 84,
+"process_nm": 22
+},
+"Intel Core i5-4690K": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3500,
+"boost_mhz": 3900,
+"l3_mb": 6,
+"tdp_w": 88,
+"process_nm": 22
+},
+"Intel Core i5-480M": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2667,
+"boost_mhz": 2933,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Core i5-5200U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2200,
+"boost_mhz": 2700,
+"l3_mb": 3,
+"tdp_w": 15,
+"process_nm": 14
+},
+"Intel Core i5-5257U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2700,
+"boost_mhz": 3100,
+"l3_mb": 3,
+"tdp_w": 28,
+"process_nm": 14
+},
+"Intel Core i5-540M": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2533,
+"boost_mhz": 3073,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Core i5-560M": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2667,
+"boost_mhz": 3200,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Core i5-6400": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2700,
+"boost_mhz": 3300,
+"l3_mb": 6,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i5-650": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3200,
+"boost_mhz": 3466,
+"l3_mb": 4,
+"tdp_w": 73,
+"process_nm": 32
+},
+"Intel Core i5-6500": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3200,
+"boost_mhz": 3600,
+"l3_mb": 6,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i5-6600": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3300,
+"boost_mhz": 3900,
+"l3_mb": 6,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i5-6600K": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3500,
+"boost_mhz": 3900,
+"l3_mb": 6,
+"tdp_w": 95,
+"process_nm": 14
+},
+"Intel Core i5-7300HQ": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2500,
+"boost_mhz": 3500,
+"l3_mb": 6,
+"tdp_w": 45,
+"process_nm": 14
+},
+"Intel Core i5-7400": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3000,
+"boost_mhz": 3500,
+"l3_mb": 6,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i5-750": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2666,
+"boost_mhz": 3200,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 45
+},
+"Intel Core i5-7500": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3400,
+"boost_mhz": 3800,
+"l3_mb": 6,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i5-760": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 2800,
+"boost_mhz": 3333,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 45
+},
+"Intel Core i5-7600": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3500,
+"boost_mhz": 4100,
+"l3_mb": 6,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i5-7600K": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3800,
+"boost_mhz": 4200,
+"l3_mb": 6,
+"tdp_w": 91,
+"process_nm": 14
+},
+"Intel Core i5-7640X": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 3900,
+"boost_mhz": 4300,
+"l3_mb": 6,
+"tdp_w": 112,
+"process_nm": 14
+},
+"Intel Core i5-8250U": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 1600,
+"boost_mhz": 3400,
+"l3_mb": 6,
+"tdp_w": 15,
+"process_nm": 14
+},
+"Intel Core i5-8265U": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 1600,
+"boost_mhz": 4100,
+"l3_mb": 6,
+"tdp_w": 28,
+"process_nm": 14
+},
+"Intel Core i5-8300H": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2300,
+"boost_mhz": 3900,
+"l3_mb": 12,
+"tdp_w": 45,
+"process_nm": 14
+},
+"Intel Core i5-8400": {
+"cores": 6,
+"threads": 6,
+"base_mhz": 2800,
+"boost_mhz": 4000,
+"l3_mb": 9,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i5-8500": {
+"cores": 6,
+"threads": 6,
+"base_mhz": 3000,
+"boost_mhz": 4100,
+"l3_mb": 9,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i5-8600": {
+"cores": 6,
+"threads": 6,
+"base_mhz": 3100,
+"boost_mhz": 4300,
+"l3_mb": 9,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i5-8600K": {
+"cores": 6,
+"threads": 6,
+"base_mhz": 3600,
+"boost_mhz": 4300,
+"l3_mb": 9,
+"tdp_w": 95,
+"process_nm": 14
+},
+"Intel Core i5-9400": {
+"cores": 6,
+"threads": 6,
+"base_mhz": 2900,
+"boost_mhz": 4100,
+"l3_mb": 9,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i5-9400F": {
+"cores": 6,
+"threads": 6,
+"base_mhz": 2900,
+"boost_mhz": 4100,
+"l3_mb": 9,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i5-9600K": {
+"cores": 6,
+"threads": 6,
+"base_mhz": 3700,
+"boost_mhz": 4600,
+"l3_mb": 9,
+"tdp_w": 95,
+"process_nm": 14
+},
+"Intel Core i5-9600KF": {
+"cores": 6,
+"threads": 6,
+"base_mhz": 3700,
+"boost_mhz": 4600,
+"l3_mb": 9,
+"tdp_w": 95,
+"process_nm": 14
+},
+"Intel Core i7-2600": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3400,
+"boost_mhz": 3800,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 32
+},
+"Intel Core i7-2600K": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3400,
+"boost_mhz": 3800,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 32
+},
+"Intel Core i7-2630QM": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2000,
+"boost_mhz": 2900,
+"l3_mb": 6,
+"tdp_w": 45,
+"process_nm": 32
+},
+"Intel Core i7-2670QM": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2200,
+"boost_mhz": 3100,
+"l3_mb": 6,
+"tdp_w": 45,
+"process_nm": 32
+},
+"Intel Core i7-2700K": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3500,
+"boost_mhz": 3900,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 32
+},
+"Intel Core i7-3537U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2000,
+"boost_mhz": 3200,
+"l3_mb": 4,
+"tdp_w": 17,
+"process_nm": 22
+},
+"Intel Core i7-3610QM": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2300,
+"boost_mhz": 3300,
+"l3_mb": 6,
+"tdp_w": 45,
+"process_nm": 22
+},
+"Intel Core i7-3630QM": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2400,
+"boost_mhz": 3400,
+"l3_mb": 6,
+"tdp_w": 45,
+"process_nm": 22
+},
+"Intel Core i7-3770": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3400,
+"boost_mhz": 3900,
+"l3_mb": 8,
+"tdp_w": 77,
+"process_nm": 22
+},
+"Intel Core i7-3770K": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3500,
+"boost_mhz": 3900,
+"l3_mb": 8,
+"tdp_w": 77,
+"process_nm": 22
+},
+"Intel Core i7-3820": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3600,
+"boost_mhz": 3800,
+"l3_mb": 10,
+"tdp_w": 130,
+"process_nm": 32
+},
+"Intel Core i7-3930K": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3200,
+"boost_mhz": 3800,
+"l3_mb": 12,
+"tdp_w": 130,
+"process_nm": 32
+},
+"Intel Core i7-3960X": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3300,
+"boost_mhz": 3900,
+"l3_mb": 15,
+"tdp_w": 130,
+"process_nm": 32
+},
+"Intel Core i7-3970X": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3500,
+"boost_mhz": 4000,
+"l3_mb": 15,
+"tdp_w": 150,
+"process_nm": 32
+},
+"Intel Core i7-4500U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 1800,
+"boost_mhz": 3000,
+"l3_mb": 4,
+"tdp_w": 15,
+"process_nm": 22
+},
+"Intel Core i7-4600U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2100,
+"boost_mhz": 3300,
+"l3_mb": 4,
+"tdp_w": 15,
+"process_nm": 22
+},
+"Intel Core i7-4700HQ": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2400,
+"boost_mhz": 3400,
+"l3_mb": 8,
+"tdp_w": 47,
+"process_nm": 22
+},
+"Intel Core i7-4700MQ": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2400,
+"boost_mhz": 3400,
+"l3_mb": 6,
+"tdp_w": 47,
+"process_nm": 22
+},
+"Intel Core i7-4702MQ": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2200,
+"boost_mhz": 3200,
+"l3_mb": 8,
+"tdp_w": 37,
+"process_nm": 22
+},
+"Intel Core i7-4710HQ": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2500,
+"boost_mhz": 3500,
+"l3_mb": 8,
+"tdp_w": 47,
+"process_nm": 22
+},
+"Intel Core i7-4710MQ": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2500,
+"boost_mhz": 3500,
+"l3_mb": 6,
+"tdp_w": 47,
+"process_nm": 22
+},
+"Intel Core i7-4770": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3400,
+"boost_mhz": 3900,
+"l3_mb": 8,
+"tdp_w": 84,
+"process_nm": 22
+},
+"Intel Core i7-4770K": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3500,
+"boost_mhz": 3900,
+"l3_mb": 8,
+"tdp_w": 84,
+"process_nm": 22
+},
+"Intel Core i7-4770S": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3100,
+"boost_mhz": 3900,
+"l3_mb": 8,
+"tdp_w": 65,
+"process_nm": 22
+},
+"Intel Core i7-4771": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3500,
+"boost_mhz": 3900,
+"l3_mb": 8,
+"tdp_w": 84,
+"process_nm": 22
+},
+"Intel Core i7-4790": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3600,
+"boost_mhz": 4000,
+"l3_mb": 8,
+"tdp_w": 84,
+"process_nm": 22
+},
+"Intel Core i7-4790K": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 4000,
+"boost_mhz": 4400,
+"l3_mb": 8,
+"tdp_w": 88,
+"process_nm": 22
+},
+"Intel Core i7-4800MQ": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2700,
+"boost_mhz": 3700,
+"l3_mb": 8,
+"tdp_w": 47,
+"process_nm": 22
+},
+"Intel Core i7-4810MQ": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2800,
+"boost_mhz": 3800,
+"l3_mb": 8,
+"tdp_w": 47,
+"process_nm": 22
+},
+"Intel Core i7-4820K": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3700,
+"boost_mhz": 3900,
+"l3_mb": 10,
+"tdp_w": 130,
+"process_nm": 22
+},
+"Intel Core i7-4900MQ": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2800,
+"boost_mhz": 3800,
+"l3_mb": 8,
+"tdp_w": 47,
+"process_nm": 22
+},
+"Intel Core i7-4930K": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3400,
+"boost_mhz": 3900,
+"l3_mb": 12,
+"tdp_w": 130,
+"process_nm": 22
+},
+"Intel Core i7-4960X": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3600,
+"boost_mhz": 4000,
+"l3_mb": 15,
+"tdp_w": 130,
+"process_nm": 22
+},
+"Intel Core i7-5500U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2400,
+"boost_mhz": 3000,
+"l3_mb": 4,
+"tdp_w": 15,
+"process_nm": 14
+},
+"Intel Core i7-5600U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2600,
+"boost_mhz": 3200,
+"l3_mb": 4,
+"tdp_w": 15,
+"process_nm": 14
+},
+"Intel Core i7-5650U": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2200,
+"boost_mhz": 3200,
+"l3_mb": 4,
+"tdp_w": 15,
+"process_nm": 14
+},
+"Intel Core i7-5775C": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3300,
+"boost_mhz": 3600,
+"l3_mb": 6,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i7-5820K": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3300,
+"boost_mhz": 3600,
+"l3_mb": 15,
+"tdp_w": 140,
+"process_nm": 22
+},
+"Intel Core i7-5930K": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3500,
+"boost_mhz": 3700,
+"l3_mb": 15,
+"tdp_w": 140,
+"process_nm": 22
+},
+"Intel Core i7-5960X": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3000,
+"boost_mhz": 3500,
+"l3_mb": 20,
+"tdp_w": 140,
+"process_nm": 22
+},
+"Intel Core i7-6700": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3400,
+"boost_mhz": 4000,
+"l3_mb": 8,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i7-6700K": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 4000,
+"boost_mhz": 4200,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 14
+},
+"Intel Core i7-6700T": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2800,
+"boost_mhz": 3600,
+"l3_mb": 8,
+"tdp_w": 35,
+"process_nm": 14
+},
+"Intel Core i7-6800K": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3400,
+"boost_mhz": 3800,
+"l3_mb": 15,
+"tdp_w": 140,
+"process_nm": 14
+},
+"Intel Core i7-6850K": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3600,
+"boost_mhz": 3800,
+"l3_mb": 15,
+"tdp_w": 140,
+"process_nm": 14
+},
+"Intel Core i7-6900K": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3200,
+"boost_mhz": 3700,
+"l3_mb": 20,
+"tdp_w": 140,
+"process_nm": 14
+},
+"Intel Core i7-6950X": {
+"cores": 10,
+"threads": 20,
+"base_mhz": 3000,
+"boost_mhz": 3500,
+"l3_mb": 25,
+"tdp_w": 140,
+"process_nm": 14
+},
+"Intel Core i7-7700": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3600,
+"boost_mhz": 4200,
+"l3_mb": 8,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i7-7700K": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 4200,
+"boost_mhz": 4500,
+"l3_mb": 8,
+"tdp_w": 91,
+"process_nm": 14
+},
+"Intel Core i7-7700T": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2900,
+"boost_mhz": 3800,
+"l3_mb": 8,
+"tdp_w": 35,
+"process_nm": 14
+},
+"Intel Core i7-7740X": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 4300,
+"boost_mhz": 4600,
+"l3_mb": 8,
+"tdp_w": 112,
+"process_nm": 14
+},
+"Intel Core i7-7800X": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3500,
+"boost_mhz": 4000,
+"l3_mb": 8,
+"tdp_w": 140,
+"process_nm": 14
+},
+"Intel Core i7-7820X": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3600,
+"boost_mhz": 4500,
+"l3_mb": 11,
+"tdp_w": 140,
+"process_nm": 14
+},
+"Intel Core i7-8086K": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 4000,
+"boost_mhz": 5000,
+"l3_mb": 12,
+"tdp_w": 95,
+"process_nm": 14
+},
+"Intel Core i7-8550U": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 1800,
+"boost_mhz": 4000,
+"l3_mb": 8,
+"tdp_w": 15,
+"process_nm": 14
+},
+"Intel Core i7-8565U": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 1800,
+"boost_mhz": 4600,
+"l3_mb": 8,
+"tdp_w": 28,
+"process_nm": 14
+},
+"Intel Core i7-860": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2800,
+"boost_mhz": 3466,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 45
+},
+"Intel Core i7-8650U": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 1900,
+"boost_mhz": 4200,
+"l3_mb": 8,
+"tdp_w": 15,
+"process_nm": 14
+},
+"Intel Core i7-870": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2933,
+"boost_mhz": 3600,
+"l3_mb": 8,
+"tdp_w": 95,
+"process_nm": 45
+},
+"Intel Core i7-8700": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3200,
+"boost_mhz": 4600,
+"l3_mb": 12,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i7-8700K": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3700,
+"boost_mhz": 4700,
+"l3_mb": 12,
+"tdp_w": 95,
+"process_nm": 14
+},
+"Intel Core i7-8750H": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 2200,
+"boost_mhz": 4100,
+"l3_mb": 12,
+"tdp_w": 45,
+"process_nm": 14
+},
+"Intel Core i7-920": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2666,
+"boost_mhz": 2933,
+"l3_mb": 8,
+"tdp_w": 130,
+"process_nm": 45
+},
+"Intel Core i7-930": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 2800,
+"boost_mhz": 3066,
+"l3_mb": 8,
+"tdp_w": 130,
+"process_nm": 45
+},
+"Intel Core i7-950": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3066,
+"boost_mhz": 3333,
+"l3_mb": 8,
+"tdp_w": 130,
+"process_nm": 45
+},
+"Intel Core i7-960": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3200,
+"boost_mhz": 3466,
+"l3_mb": 8,
+"tdp_w": 130,
+"process_nm": 45
+},
+"Intel Core i7-970": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3200,
+"boost_mhz": 3466,
+"l3_mb": 12,
+"tdp_w": 130,
+"process_nm": 32
+},
+"Intel Core i7-9700": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 3000,
+"boost_mhz": 4700,
+"l3_mb": 12,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i7-9700F": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 3000,
+"boost_mhz": 4700,
+"l3_mb": 12,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i7-9700K": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 3600,
+"boost_mhz": 4900,
+"l3_mb": 12,
+"tdp_w": 95,
+"process_nm": 14
+},
+"Intel Core i7-9700KF": {
+"cores": 8,
+"threads": 8,
+"base_mhz": 3600,
+"boost_mhz": 4900,
+"l3_mb": 12,
+"tdp_w": 95,
+"process_nm": 14
+},
+"Intel Core i7-975": {
+"cores": 4,
+"threads": 8,
+"base_mhz": 3333,
+"boost_mhz": 3600,
+"l3_mb": 8,
+"tdp_w": 130,
+"process_nm": 45
+},
+"Intel Core i7-9750H": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 2600,
+"boost_mhz": 4500,
+"l3_mb": 12,
+"tdp_w": 45,
+"process_nm": 14
+},
+"Intel Core i7-980": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3333,
+"boost_mhz": 3600,
+"l3_mb": 12,
+"tdp_w": 130,
+"process_nm": 32
+},
+"Intel Core i7-980X": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3333,
+"boost_mhz": 3600,
+"l3_mb": 12,
+"tdp_w": 130,
+"process_nm": 32
+},
+"Intel Core i7-990X": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 3466,
+"boost_mhz": 3733,
+"l3_mb": 12,
+"tdp_w": 130,
+"process_nm": 32
+},
+"Intel Core i9-7900X": {
+"cores": 10,
+"threads": 20,
+"base_mhz": 3300,
+"boost_mhz": 4500,
+"l3_mb": 14,
+"tdp_w": 140,
+"process_nm": 14
+},
+"Intel Core i9-7920X": {
+"cores": 12,
+"threads": 24,
+"base_mhz": 2900,
+"boost_mhz": 4400,
+"l3_mb": 16,
+"tdp_w": 140,
+"process_nm": 14
+},
+"Intel Core i9-7940X": {
+"cores": 14,
+"threads": 28,
+"base_mhz": 3100,
+"boost_mhz": 4400,
+"l3_mb": 19,
+"tdp_w": 165,
+"process_nm": 14
+},
+"Intel Core i9-7960X": {
+"cores": 16,
+"threads": 32,
+"base_mhz": 2800,
+"boost_mhz": 4400,
+"l3_mb": 22,
+"tdp_w": 165,
+"process_nm": 14
+},
+"Intel Core i9-7980XE": {
+"cores": 18,
+"threads": 36,
+"base_mhz": 2600,
+"boost_mhz": 4400,
+"l3_mb": 24,
+"tdp_w": 165,
+"process_nm": 14
+},
+"Intel Core i9-8950HK": {
+"cores": 6,
+"threads": 12,
+"base_mhz": 2900,
+"boost_mhz": 4700,
+"l3_mb": 12,
+"tdp_w": 95,
+"process_nm": 14
+},
+"Intel Core i9-9820X": {
+"cores": 10,
+"threads": 20,
+"base_mhz": 3300,
+"boost_mhz": 4200,
+"l3_mb": 16,
+"tdp_w": 165,
+"process_nm": 14
+},
+"Intel Core i9-9880H": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 2300,
+"boost_mhz": 4800,
+"l3_mb": 16,
+"tdp_w": 45,
+"process_nm": 14
+},
+"Intel Core i9-9900": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3100,
+"boost_mhz": 5000,
+"l3_mb": 16,
+"tdp_w": 65,
+"process_nm": 14
+},
+"Intel Core i9-9900K": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3600,
+"boost_mhz": 5000,
+"l3_mb": 16,
+"tdp_w": 95,
+"process_nm": 14
+},
+"Intel Core i9-9900KF": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 3600,
+"boost_mhz": 5000,
+"l3_mb": 16,
+"tdp_w": 95,
+"process_nm": 14
+},
+"Intel Core i9-9900KS": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 4000,
+"boost_mhz": 5000,
+"l3_mb": 16,
+"tdp_w": 127,
+"process_nm": 14
+},
+"Intel Core i9-9900X": {
+"cores": 10,
+"threads": 20,
+"base_mhz": 3500,
+"boost_mhz": 4500,
+"l3_mb": 19,
+"tdp_w": 165,
+"process_nm": 14
+},
+"Intel Core i9-9920X": {
+"cores": 12,
+"threads": 24,
+"base_mhz": 3500,
+"boost_mhz": 4500,
+"l3_mb": 19,
+"tdp_w": 165,
+"process_nm": 14
+},
+"Intel Core i9-9940X": {
+"cores": 14,
+"threads": 28,
+"base_mhz": 3300,
+"boost_mhz": 4500,
+"l3_mb": 19,
+"tdp_w": 165,
+"process_nm": 14
+},
+"Intel Core i9-9960X": {
+"cores": 16,
+"threads": 32,
+"base_mhz": 3100,
+"boost_mhz": 4500,
+"l3_mb": 22,
+"tdp_w": 165,
+"process_nm": 14
+},
+"Intel Core i9-9980HK": {
+"cores": 8,
+"threads": 16,
+"base_mhz": 2400,
+"boost_mhz": 5000,
+"l3_mb": 16,
+"tdp_w": 45,
+"process_nm": 14
+},
+"Intel Core i9-9980XE": {
+"cores": 18,
+"threads": 36,
+"base_mhz": 3000,
+"boost_mhz": 4500,
+"l3_mb": 24,
+"tdp_w": 165,
+"process_nm": 14
+},
+"Intel Pentium 2020M": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2400,
+"boost_mhz": 2400,
+"l3_mb": 2,
+"tdp_w": 35,
+"process_nm": 22
+},
+"Intel Pentium 3550M": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2300,
+"boost_mhz": 2300,
+"l3_mb": 2,
+"tdp_w": 37,
+"process_nm": 22
+},
+"Intel Pentium B950": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2100,
+"boost_mhz": 2100,
+"l3_mb": 2,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Pentium B960": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2200,
+"boost_mhz": 2200,
+"l3_mb": 2,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Pentium Dual-Core E2160": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 1800,
+"boost_mhz": 1800,
+"tdp_w": 65,
+"process_nm": 65
+},
+"Intel Pentium Dual-Core E2180": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2000,
+"boost_mhz": 2000,
+"tdp_w": 65,
+"process_nm": 65
+},
+"Intel Pentium Dual-Core E2200": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2200,
+"boost_mhz": 2200,
+"tdp_w": 65,
+"process_nm": 65
+},
+"Intel Pentium Dual-Core E2210": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2200,
+"boost_mhz": 2200,
+"tdp_w": 65,
+"process_nm": 45
+},
+"Intel Pentium Dual-Core T4200": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2000,
+"boost_mhz": 2000,
+"tdp_w": 35,
+"process_nm": 45
+},
+"Intel Pentium Dual-Core T4300": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2100,
+"boost_mhz": 2100,
+"tdp_w": 35,
+"process_nm": 45
+},
+"Intel Pentium Dual-Core T4500": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2300,
+"boost_mhz": 2300,
+"tdp_w": 35,
+"process_nm": 45
+},
+"Intel Pentium E5200": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2500,
+"boost_mhz": 2500,
+"tdp_w": 65,
+"process_nm": 45
+},
+"Intel Pentium E5300": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2600,
+"boost_mhz": 2600,
+"tdp_w": 65,
+"process_nm": 45
+},
+"Intel Pentium E5400": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2700,
+"boost_mhz": 2700,
+"tdp_w": 65,
+"process_nm": 45
+},
+"Intel Pentium E5500": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2800,
+"boost_mhz": 2800,
+"tdp_w": 65,
+"process_nm": 45
+},
+"Intel Pentium E5700": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3000,
+"boost_mhz": 3000,
+"tdp_w": 65,
+"process_nm": 45
+},
+"Intel Pentium E5800": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3200,
+"boost_mhz": 3200,
+"tdp_w": 65,
+"process_nm": 45
+},
+"Intel Pentium E6300": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2800,
+"boost_mhz": 2800,
+"tdp_w": 65,
+"process_nm": 45
+},
+"Intel Pentium E6500": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2933,
+"boost_mhz": 2933,
+"tdp_w": 65,
+"process_nm": 45
+},
+"Intel Pentium E6600": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3067,
+"boost_mhz": 3067,
+"tdp_w": 65,
+"process_nm": 45
+},
+"Intel Pentium E6700": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3200,
+"boost_mhz": 3200,
+"tdp_w": 65,
+"process_nm": 45
+},
+"Intel Pentium E6800": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3333,
+"boost_mhz": 3333,
+"tdp_w": 65,
+"process_nm": 45
+},
+"Intel Pentium G2010": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2800,
+"boost_mhz": 2800,
+"l3_mb": 3,
+"tdp_w": 55,
+"process_nm": 22
+},
+"Intel Pentium G2020": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2900,
+"boost_mhz": 2900,
+"l3_mb": 3,
+"tdp_w": 55,
+"process_nm": 22
+},
+"Intel Pentium G2020T": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2500,
+"boost_mhz": 2500,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 22
+},
+"Intel Pentium G2120": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3100,
+"boost_mhz": 3100,
+"l3_mb": 3,
+"tdp_w": 55,
+"process_nm": 22
+},
+"Intel Pentium G2130": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3200,
+"boost_mhz": 3200,
+"l3_mb": 3,
+"tdp_w": 55,
+"process_nm": 22
+},
+"Intel Pentium G3220": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3000,
+"boost_mhz": 3000,
+"l3_mb": 3,
+"tdp_w": 54,
+"process_nm": 22
+},
+"Intel Pentium G3220T": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2600,
+"boost_mhz": 2600,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 22
+},
+"Intel Pentium G3250": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3200,
+"boost_mhz": 3200,
+"l3_mb": 3,
+"tdp_w": 54,
+"process_nm": 22
+},
+"Intel Pentium G3258": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3200,
+"boost_mhz": 3200,
+"l3_mb": 3,
+"tdp_w": 54,
+"process_nm": 22
+},
+"Intel Pentium G3420": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3200,
+"boost_mhz": 3200,
+"l3_mb": 3,
+"tdp_w": 54,
+"process_nm": 22
+},
+"Intel Pentium G3430": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3300,
+"boost_mhz": 3300,
+"l3_mb": 3,
+"tdp_w": 54,
+"process_nm": 22
+},
+"Intel Pentium G3450": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3300,
+"boost_mhz": 3300,
+"l3_mb": 3,
+"tdp_w": 54,
+"process_nm": 22
+},
+"Intel Pentium G3460": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3500,
+"boost_mhz": 3500,
+"l3_mb": 3,
+"tdp_w": 54,
+"process_nm": 22
+},
+"Intel Pentium G4400": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3300,
+"boost_mhz": 3300,
+"l3_mb": 4,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Pentium G4500": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3500,
+"boost_mhz": 3500,
+"l3_mb": 4,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Pentium G4520": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3600,
+"boost_mhz": 3600,
+"l3_mb": 4,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Pentium G4560": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3500,
+"boost_mhz": 3500,
+"l3_mb": 3,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Pentium G4560T": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 2900,
+"boost_mhz": 2900,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 14
+},
+"Intel Pentium G4600": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3600,
+"boost_mhz": 3600,
+"l3_mb": 3,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Pentium G4620": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3700,
+"boost_mhz": 3700,
+"l3_mb": 3,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Pentium G620": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2600,
+"boost_mhz": 2600,
+"l3_mb": 3,
+"tdp_w": 65,
+"process_nm": 32
+},
+"Intel Pentium G630": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2700,
+"boost_mhz": 2700,
+"l3_mb": 3,
+"tdp_w": 65,
+"process_nm": 32
+},
+"Intel Pentium G640": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2800,
+"boost_mhz": 2800,
+"l3_mb": 3,
+"tdp_w": 65,
+"process_nm": 32
+},
+"Intel Pentium G645": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2900,
+"boost_mhz": 2900,
+"l3_mb": 3,
+"tdp_w": 65,
+"process_nm": 32
+},
+"Intel Pentium G6950": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2800,
+"boost_mhz": 2800,
+"l3_mb": 3,
+"tdp_w": 73,
+"process_nm": 32
+},
+"Intel Pentium G840": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2800,
+"boost_mhz": 2800,
+"l3_mb": 3,
+"tdp_w": 65,
+"process_nm": 32
+},
+"Intel Pentium G850": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2900,
+"boost_mhz": 2900,
+"l3_mb": 3,
+"tdp_w": 65,
+"process_nm": 32
+},
+"Intel Pentium G860": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3000,
+"boost_mhz": 3000,
+"l3_mb": 3,
+"tdp_w": 65,
+"process_nm": 32
+},
+"Intel Pentium G870": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 3100,
+"boost_mhz": 3100,
+"l3_mb": 3,
+"tdp_w": 65,
+"process_nm": 32
+},
+"Intel Pentium Gold G5400": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3700,
+"boost_mhz": 3700,
+"l3_mb": 4,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Pentium Gold G5500": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3800,
+"boost_mhz": 3800,
+"l3_mb": 4,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Pentium Gold G5600": {
+"cores": 2,
+"threads": 4,
+"base_mhz": 3900,
+"boost_mhz": 3900,
+"l3_mb": 4,
+"tdp_w": 51,
+"process_nm": 14
+},
+"Intel Pentium P6200": {
+"cores": 2,
+"threads": 2,
+"base_mhz": 2133,
+"boost_mhz": 2133,
+"l3_mb": 3,
+"tdp_w": 35,
+"process_nm": 32
+},
+"Intel Pentium Silver J5005": {
+"cores": 4,
+"threads": 4,
+"base_mhz": 1500,
+"boost_mhz": 2400,
+"tdp_w": 10,
+"process_nm": 14
+}
+},
+"gpu": {
+"AMD FirePro 2270": {
+"vram_mb": 512,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 80,
+"bandwidth_gbs": 9.6,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD FirePro M2000": {
+"vram_mb": 1024,
+"base_mhz": 500,
+"boost_mhz": 500,
+"shaders": 480,
+"bandwidth_gbs": 25.6,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD FirePro M3900": {
+"vram_mb": 1024,
+"base_mhz": 750,
+"boost_mhz": 750,
+"shaders": 160,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD FirePro M4000": {
+"vram_mb": 1024,
+"base_mhz": 675,
+"boost_mhz": 675,
+"shaders": 512,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD FirePro M4100": {
+"vram_mb": 2000,
+"base_mhz": 670,
+"boost_mhz": 670,
+"shaders": 384,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD FirePro M4150": {
+"vram_mb": 1024,
+"base_mhz": 715,
+"boost_mhz": 715,
+"shaders": 384,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD FirePro M5100": {
+"vram_mb": 2000,
+"base_mhz": 725,
+"boost_mhz": 775,
+"shaders": 640,
+"bandwidth_gbs": 72,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD FirePro M5950": {
+"vram_mb": 1024,
+"base_mhz": 725,
+"boost_mhz": 725,
+"shaders": 480,
+"bandwidth_gbs": 57.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD FirePro M6100": {
+"vram_mb": 2000,
+"base_mhz": 1075,
+"boost_mhz": 1075,
+"shaders": 768,
+"bandwidth_gbs": 88,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD FirePro V3900": {
+"vram_mb": 1024,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 480,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD FirePro V4900": {
+"vram_mb": 1024,
+"base_mhz": 800,
+"boost_mhz": 800,
+"shaders": 480,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD FirePro V5900": {
+"vram_mb": 2000,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 512,
+"bandwidth_gbs": 64,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "TeraScale 3",
+"memory_type": "GDDR5"
+},
+"AMD FirePro W2100": {
+"vram_mb": 2000,
+"base_mhz": 630,
+"boost_mhz": 680,
+"shaders": 320,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD FirePro W4100": {
+"vram_mb": 2000,
+"base_mhz": 630,
+"boost_mhz": 630,
+"shaders": 512,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD FirePro W4300": {
+"vram_mb": 4000,
+"base_mhz": 930,
+"boost_mhz": 930,
+"shaders": 768,
+"bandwidth_gbs": 96,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD FirePro W5000": {
+"vram_mb": 2000,
+"base_mhz": 825,
+"boost_mhz": 825,
+"shaders": 768,
+"bandwidth_gbs": 102.4,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD FirePro W5100": {
+"vram_mb": 4000,
+"base_mhz": 930,
+"boost_mhz": 930,
+"shaders": 768,
+"bandwidth_gbs": 96,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD FirePro W7000": {
+"vram_mb": 4000,
+"base_mhz": 950,
+"boost_mhz": 950,
+"shaders": 1280,
+"bandwidth_gbs": 153.6,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD FirePro W7100": {
+"vram_mb": 8000,
+"base_mhz": 920,
+"boost_mhz": 920,
+"shaders": 1792,
+"bandwidth_gbs": 160,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon 540": {
+"vram_mb": 2000,
+"base_mhz": 1100,
+"boost_mhz": 1124,
+"shaders": 512,
+"bandwidth_gbs": 56,
+"bus_bit": 64,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon 550": {
+"vram_mb": 2000,
+"base_mhz": 1100,
+"boost_mhz": 1183,
+"shaders": 512,
+"bandwidth_gbs": 56,
+"bus_bit": 64,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6230": {
+"vram_mb": 512,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 80,
+"bandwidth_gbs": 10.67,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR2"
+},
+"AMD Radeon HD 6350": {
+"vram_mb": 512,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 80,
+"bandwidth_gbs": 6.4,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD Radeon HD 6370M": {
+"vram_mb": 1024,
+"base_mhz": 750,
+"boost_mhz": 750,
+"shaders": 80,
+"bandwidth_gbs": 12.8,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD Radeon HD 6450 OEM": {
+"vram_mb": 512,
+"base_mhz": 625,
+"boost_mhz": 625,
+"shaders": 160,
+"bandwidth_gbs": 8.528,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD Radeon HD 6450A": {
+"vram_mb": 512,
+"base_mhz": 625,
+"boost_mhz": 625,
+"shaders": 160,
+"bandwidth_gbs": 8.528,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR3"
+},
+"AMD Radeon HD 6470M": {
+"vram_mb": 512,
+"base_mhz": 700,
+"boost_mhz": 700,
+"shaders": 160,
+"bandwidth_gbs": 12.8,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR3"
+},
+"AMD Radeon HD 6490M": {
+"vram_mb": 512,
+"base_mhz": 800,
+"boost_mhz": 800,
+"shaders": 160,
+"bandwidth_gbs": 25.6,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6630M": {
+"vram_mb": 1024,
+"base_mhz": 500,
+"boost_mhz": 500,
+"shaders": 480,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR3"
+},
+"AMD Radeon HD 6650M": {
+"vram_mb": 1024,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 480,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR3"
+},
+"AMD Radeon HD 6670": {
+"vram_mb": 1024,
+"base_mhz": 800,
+"boost_mhz": 800,
+"shaders": 480,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6730M": {
+"vram_mb": 1024,
+"base_mhz": 725,
+"boost_mhz": 725,
+"shaders": 480,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD Radeon HD 6750": {
+"vram_mb": 1024,
+"base_mhz": 700,
+"boost_mhz": 700,
+"shaders": 720,
+"bandwidth_gbs": 73.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6750M": {
+"vram_mb": 1024,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 480,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD Radeon HD 6770": {
+"vram_mb": 1024,
+"base_mhz": 850,
+"boost_mhz": 850,
+"shaders": 800,
+"bandwidth_gbs": 76.8,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6770M": {
+"vram_mb": 1024,
+"base_mhz": 725,
+"boost_mhz": 725,
+"shaders": 480,
+"bandwidth_gbs": 57.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6790": {
+"vram_mb": 1024,
+"base_mhz": 840,
+"boost_mhz": 840,
+"shaders": 800,
+"bandwidth_gbs": 134.4,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6850": {
+"vram_mb": 1024,
+"base_mhz": 775,
+"boost_mhz": 775,
+"shaders": 960,
+"bandwidth_gbs": 128,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6850M": {
+"vram_mb": 1024,
+"base_mhz": 675,
+"boost_mhz": 675,
+"shaders": 800,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD Radeon HD 6870": {
+"vram_mb": 1024,
+"base_mhz": 900,
+"boost_mhz": 900,
+"shaders": 1120,
+"bandwidth_gbs": 134.4,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6870M": {
+"vram_mb": 1024,
+"base_mhz": 675,
+"boost_mhz": 675,
+"shaders": 800,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6930": {
+"vram_mb": 1024,
+"base_mhz": 750,
+"boost_mhz": 750,
+"shaders": 1280,
+"bandwidth_gbs": 153.6,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "TeraScale 3",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6950": {
+"vram_mb": 2000,
+"base_mhz": 800,
+"boost_mhz": 800,
+"shaders": 1408,
+"bandwidth_gbs": 160,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "TeraScale 3",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6970": {
+"vram_mb": 2000,
+"base_mhz": 880,
+"boost_mhz": 880,
+"shaders": 1536,
+"bandwidth_gbs": 176,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "TeraScale 3",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6970M": {
+"vram_mb": 1024,
+"base_mhz": 680,
+"boost_mhz": 680,
+"shaders": 960,
+"bandwidth_gbs": 115.2,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 6990": {
+"vram_mb": 2000,
+"base_mhz": 830,
+"boost_mhz": 830,
+"shaders": 1536,
+"bandwidth_gbs": 160,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "TeraScale 3",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 7350 OEM": {
+"vram_mb": 512,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 80,
+"bandwidth_gbs": 12.8,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD Radeon HD 7450 OEM": {
+"vram_mb": 512,
+"base_mhz": 625,
+"boost_mhz": 625,
+"shaders": 160,
+"bandwidth_gbs": 8.528,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD Radeon HD 7450M": {
+"vram_mb": 1024,
+"base_mhz": 700,
+"boost_mhz": 700,
+"shaders": 160,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR3"
+},
+"AMD Radeon HD 7470 OEM": {
+"vram_mb": 1024,
+"base_mhz": 750,
+"boost_mhz": 750,
+"shaders": 160,
+"bandwidth_gbs": 28.8,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 7470M": {
+"vram_mb": 1024,
+"base_mhz": 750,
+"boost_mhz": 800,
+"shaders": 160,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR3"
+},
+"AMD Radeon HD 7570 OEM": {
+"vram_mb": 1024,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 400,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD Radeon HD 7610M": {
+"vram_mb": 1024,
+"base_mhz": 450,
+"boost_mhz": 450,
+"shaders": 400,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD Radeon HD 7650A": {
+"vram_mb": 1024,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 480,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR3"
+},
+"AMD Radeon HD 7670 OEM": {
+"vram_mb": 512,
+"base_mhz": 800,
+"boost_mhz": 800,
+"shaders": 480,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 7670M": {
+"vram_mb": 1024,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 480,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR3"
+},
+"AMD Radeon HD 7730": {
+"vram_mb": 1024,
+"base_mhz": 800,
+"boost_mhz": 800,
+"shaders": 384,
+"bandwidth_gbs": 72,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 7750": {
+"vram_mb": 1024,
+"base_mhz": 800,
+"boost_mhz": 800,
+"shaders": 512,
+"bandwidth_gbs": 72,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 7770M": {
+"vram_mb": 1024,
+"base_mhz": 675,
+"boost_mhz": 675,
+"shaders": 512,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 7790": {
+"vram_mb": 1024,
+"base_mhz": 1000,
+"boost_mhz": 1000,
+"shaders": 896,
+"bandwidth_gbs": 96,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 7850": {
+"vram_mb": 2000,
+"base_mhz": 860,
+"boost_mhz": 860,
+"shaders": 1024,
+"bandwidth_gbs": 153.6,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 7870M": {
+"vram_mb": 2000,
+"base_mhz": 800,
+"boost_mhz": 800,
+"shaders": 640,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 7950": {
+"vram_mb": 3000,
+"base_mhz": 800,
+"boost_mhz": 800,
+"shaders": 1792,
+"bandwidth_gbs": 240,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 7970": {
+"vram_mb": 3000,
+"base_mhz": 925,
+"boost_mhz": 925,
+"shaders": 2048,
+"bandwidth_gbs": 264,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 7970M": {
+"vram_mb": 2000,
+"base_mhz": 850,
+"boost_mhz": 850,
+"shaders": 1280,
+"bandwidth_gbs": 153.6,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 7990": {
+"vram_mb": 3000,
+"base_mhz": 950,
+"boost_mhz": 1000,
+"shaders": 2048,
+"bandwidth_gbs": 288,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 8350 OEM": {
+"vram_mb": 1024,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 80,
+"bandwidth_gbs": 10.67,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR3"
+},
+"AMD Radeon HD 8470 OEM": {
+"vram_mb": 1024,
+"base_mhz": 775,
+"boost_mhz": 775,
+"shaders": 160,
+"bandwidth_gbs": 25.6,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 8490 OEM": {
+"vram_mb": 1024,
+"base_mhz": 875,
+"boost_mhz": 875,
+"shaders": 160,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR3"
+},
+"AMD Radeon HD 8550 OEM": {
+"vram_mb": 1024,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 480,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"AMD Radeon HD 8570 OEM": {
+"vram_mb": 2000,
+"base_mhz": 730,
+"boost_mhz": 780,
+"shaders": 384,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR3"
+},
+"AMD Radeon HD 8670 OEM": {
+"vram_mb": 2000,
+"base_mhz": 1000,
+"boost_mhz": 1050,
+"shaders": 384,
+"bandwidth_gbs": 73.6,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 8730M": {
+"vram_mb": 1024,
+"base_mhz": 650,
+"boost_mhz": 700,
+"shaders": 384,
+"bandwidth_gbs": 32,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon HD 8750M": {
+"vram_mb": 1024,
+"base_mhz": 620,
+"boost_mhz": 775,
+"shaders": 384,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 8760 OEM": {
+"vram_mb": 2000,
+"base_mhz": 1000,
+"boost_mhz": 1000,
+"shaders": 640,
+"bandwidth_gbs": 72,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon HD 8850M": {
+"vram_mb": 2000,
+"base_mhz": 575,
+"boost_mhz": 625,
+"shaders": 640,
+"bandwidth_gbs": 32,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon HD 8870 OEM": {
+"vram_mb": 2000,
+"base_mhz": 1000,
+"boost_mhz": 1000,
+"shaders": 1280,
+"bandwidth_gbs": 153.6,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon Pro 555": {
+"vram_mb": 2000,
+"base_mhz": 850,
+"boost_mhz": 850,
+"shaders": 768,
+"bandwidth_gbs": 81.6,
+"bus_bit": 128,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon Pro 555X": {
+"vram_mb": 4000,
+"base_mhz": 907,
+"boost_mhz": 907,
+"shaders": 768,
+"bandwidth_gbs": 81.6,
+"bus_bit": 128,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon Pro 560": {
+"vram_mb": 4000,
+"base_mhz": 907,
+"boost_mhz": 907,
+"shaders": 1024,
+"bandwidth_gbs": 81.28,
+"bus_bit": 128,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon Pro 560X": {
+"vram_mb": 4000,
+"base_mhz": 1004,
+"boost_mhz": 1004,
+"shaders": 1024,
+"bandwidth_gbs": 81.28,
+"bus_bit": 128,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon Pro 570": {
+"vram_mb": 4000,
+"base_mhz": 1000,
+"boost_mhz": 1105,
+"shaders": 1792,
+"bandwidth_gbs": 217,
+"bus_bit": 256,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon Pro 575": {
+"vram_mb": 4000,
+"base_mhz": 1096,
+"boost_mhz": 1096,
+"shaders": 2048,
+"bandwidth_gbs": 217,
+"bus_bit": 256,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon Pro 580": {
+"vram_mb": 8000,
+"base_mhz": 1100,
+"boost_mhz": 1200,
+"shaders": 2304,
+"bandwidth_gbs": 217,
+"bus_bit": 256,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon Pro Duo": {
+"vram_mb": 4000,
+"base_mhz": 1000,
+"boost_mhz": 1000,
+"shaders": 4096,
+"bandwidth_gbs": 512,
+"bus_bit": 4096,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "HBM"
+},
+"AMD Radeon Pro Vega 20": {
+"vram_mb": 4000,
+"base_mhz": 815,
+"boost_mhz": 1283,
+"shaders": 1280,
+"bandwidth_gbs": 189.4,
+"bus_bit": 1024,
+"process_nm": 14,
+"architecture": "GCN 5.0",
+"memory_type": "HBM2"
+},
+"AMD Radeon Pro Vega 48": {
+"vram_mb": 8000,
+"base_mhz": 1200,
+"boost_mhz": 1300,
+"shaders": 3072,
+"bandwidth_gbs": 402.4,
+"bus_bit": 2048,
+"process_nm": 14,
+"architecture": "GCN 5.0",
+"memory_type": "HBM2"
+},
+"AMD Radeon Pro Vega 64": {
+"vram_mb": 16000,
+"base_mhz": 1250,
+"boost_mhz": 1350,
+"shaders": 4096,
+"bandwidth_gbs": 402.4,
+"bus_bit": 2048,
+"process_nm": 14,
+"architecture": "GCN 5.0",
+"memory_type": "HBM2"
+},
+"AMD Radeon Pro WX 3100": {
+"vram_mb": 4000,
+"base_mhz": 925,
+"boost_mhz": 1219,
+"shaders": 512,
+"bandwidth_gbs": 96,
+"bus_bit": 128,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon Pro WX 5100": {
+"vram_mb": 8000,
+"base_mhz": 713,
+"boost_mhz": 1086,
+"shaders": 1792,
+"bandwidth_gbs": 160,
+"bus_bit": 256,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon Pro WX 7100": {
+"vram_mb": 8000,
+"base_mhz": 1188,
+"boost_mhz": 1243,
+"shaders": 2304,
+"bandwidth_gbs": 224,
+"bus_bit": 256,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R5 220 OEM": {
+"vram_mb": 1024,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 80,
+"bandwidth_gbs": 8.528,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR3"
+},
+"AMD Radeon R5 230": {
+"vram_mb": 1024,
+"base_mhz": 625,
+"boost_mhz": 625,
+"shaders": 160,
+"bandwidth_gbs": 10.67,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR3"
+},
+"AMD Radeon R5 235 OEM": {
+"vram_mb": 1024,
+"base_mhz": 775,
+"boost_mhz": 775,
+"shaders": 160,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR3"
+},
+"AMD Radeon R5 240 OEM": {
+"vram_mb": 2000,
+"base_mhz": 730,
+"boost_mhz": 780,
+"shaders": 384,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R5 340X OEM": {
+"vram_mb": 2000,
+"base_mhz": 900,
+"boost_mhz": 900,
+"shaders": 384,
+"bandwidth_gbs": 16,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R5 430 OEM": {
+"vram_mb": 2000,
+"base_mhz": 730,
+"boost_mhz": 780,
+"shaders": 384,
+"bandwidth_gbs": 36.8,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R5 435 OEM": {
+"vram_mb": 2000,
+"base_mhz": 1030,
+"boost_mhz": 1030,
+"shaders": 320,
+"bandwidth_gbs": 16,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R5 M240": {
+"vram_mb": 1024,
+"base_mhz": 1000,
+"boost_mhz": 1030,
+"shaders": 320,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R5 M255": {
+"vram_mb": 1024,
+"base_mhz": 925,
+"boost_mhz": 940,
+"shaders": 384,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R5 M320": {
+"vram_mb": 4000,
+"base_mhz": 780,
+"boost_mhz": 855,
+"shaders": 320,
+"bandwidth_gbs": 16,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R5 M330": {
+"vram_mb": 2000,
+"base_mhz": 955,
+"boost_mhz": 1030,
+"shaders": 320,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R5 M435": {
+"vram_mb": 2000,
+"base_mhz": 780,
+"boost_mhz": 1030,
+"shaders": 320,
+"bandwidth_gbs": 36,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R7 250 OEM": {
+"vram_mb": 2000,
+"base_mhz": 1000,
+"boost_mhz": 1050,
+"shaders": 384,
+"bandwidth_gbs": 32,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R7 250E": {
+"vram_mb": 1024,
+"base_mhz": 800,
+"boost_mhz": 800,
+"shaders": 512,
+"bandwidth_gbs": 72,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R7 250X": {
+"vram_mb": 1024,
+"base_mhz": 950,
+"boost_mhz": 950,
+"shaders": 640,
+"bandwidth_gbs": 72,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R7 260X": {
+"vram_mb": 2000,
+"base_mhz": 1100,
+"boost_mhz": 1100,
+"shaders": 896,
+"bandwidth_gbs": 104,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R7 265": {
+"vram_mb": 2000,
+"base_mhz": 900,
+"boost_mhz": 925,
+"shaders": 1024,
+"bandwidth_gbs": 179.2,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R7 340 OEM": {
+"vram_mb": 2000,
+"base_mhz": 730,
+"boost_mhz": 780,
+"shaders": 384,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R7 350 OEM": {
+"vram_mb": 1024,
+"base_mhz": 1000,
+"boost_mhz": 1050,
+"shaders": 384,
+"bandwidth_gbs": 72,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R7 350X OEM": {
+"vram_mb": 4000,
+"base_mhz": 1000,
+"boost_mhz": 1050,
+"shaders": 384,
+"bandwidth_gbs": 32,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R7 360": {
+"vram_mb": 2000,
+"base_mhz": 1000,
+"boost_mhz": 1050,
+"shaders": 768,
+"bandwidth_gbs": 96,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R7 370": {
+"vram_mb": 2000,
+"base_mhz": 925,
+"boost_mhz": 975,
+"shaders": 1024,
+"bandwidth_gbs": 179.2,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R7 450 OEM": {
+"vram_mb": 2000,
+"base_mhz": 925,
+"boost_mhz": 925,
+"shaders": 512,
+"bandwidth_gbs": 72,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R7 M260": {
+"vram_mb": 2000,
+"base_mhz": 940,
+"boost_mhz": 980,
+"shaders": 384,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R7 M265": {
+"vram_mb": 2000,
+"base_mhz": 900,
+"boost_mhz": 980,
+"shaders": 384,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R7 M270": {
+"vram_mb": 2000,
+"base_mhz": 725,
+"boost_mhz": 825,
+"shaders": 384,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R7 M360": {
+"vram_mb": 2000,
+"base_mhz": 1100,
+"boost_mhz": 1125,
+"shaders": 384,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R7 M440": {
+"vram_mb": 4000,
+"base_mhz": 891,
+"boost_mhz": 891,
+"shaders": 320,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R7 M460": {
+"vram_mb": 2000,
+"base_mhz": 1100,
+"boost_mhz": 1125,
+"shaders": 384,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R9 255 OEM": {
+"vram_mb": 2000,
+"base_mhz": 900,
+"boost_mhz": 930,
+"shaders": 512,
+"bandwidth_gbs": 73.6,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 260 OEM": {
+"vram_mb": 1024,
+"base_mhz": 1100,
+"boost_mhz": 1100,
+"shaders": 896,
+"bandwidth_gbs": 104,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 270": {
+"vram_mb": 2000,
+"base_mhz": 900,
+"boost_mhz": 925,
+"shaders": 1280,
+"bandwidth_gbs": 179.2,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 270 1024SP": {
+"vram_mb": 2000,
+"base_mhz": 900,
+"boost_mhz": 925,
+"shaders": 1024,
+"bandwidth_gbs": 153.6,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 270X": {
+"vram_mb": 2000,
+"base_mhz": 1000,
+"boost_mhz": 1050,
+"shaders": 1280,
+"bandwidth_gbs": 179.2,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 280": {
+"vram_mb": 3000,
+"base_mhz": 827,
+"boost_mhz": 933,
+"shaders": 1792,
+"bandwidth_gbs": 240,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 280X": {
+"vram_mb": 3000,
+"base_mhz": 850,
+"boost_mhz": 1000,
+"shaders": 2048,
+"bandwidth_gbs": 288,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 285": {
+"vram_mb": 2000,
+"base_mhz": 918,
+"boost_mhz": 918,
+"shaders": 1792,
+"bandwidth_gbs": 176,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 290": {
+"vram_mb": 4000,
+"base_mhz": 947,
+"boost_mhz": 947,
+"shaders": 2560,
+"bandwidth_gbs": 320,
+"bus_bit": 512,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 290X": {
+"vram_mb": 4000,
+"base_mhz": 1000,
+"boost_mhz": 1000,
+"shaders": 2816,
+"bandwidth_gbs": 320,
+"bus_bit": 512,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 295X2": {
+"vram_mb": 4000,
+"base_mhz": 1018,
+"boost_mhz": 1018,
+"shaders": 2816,
+"bandwidth_gbs": 320,
+"bus_bit": 512,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 360 OEM": {
+"vram_mb": 2000,
+"base_mhz": 1000,
+"boost_mhz": 1050,
+"shaders": 768,
+"bandwidth_gbs": 104,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 370": {
+"vram_mb": 2000,
+"base_mhz": 925,
+"boost_mhz": 975,
+"shaders": 1280,
+"bandwidth_gbs": 179.2,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 380": {
+"vram_mb": 2000,
+"base_mhz": 970,
+"boost_mhz": 970,
+"shaders": 1792,
+"bandwidth_gbs": 176,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 380X": {
+"vram_mb": 4000,
+"base_mhz": 970,
+"boost_mhz": 970,
+"shaders": 2048,
+"bandwidth_gbs": 182.4,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 390": {
+"vram_mb": 8000,
+"base_mhz": 1000,
+"boost_mhz": 1000,
+"shaders": 2560,
+"bandwidth_gbs": 384,
+"bus_bit": 512,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 390X": {
+"vram_mb": 8000,
+"base_mhz": 1050,
+"boost_mhz": 1050,
+"shaders": 2816,
+"bandwidth_gbs": 384,
+"bus_bit": 512,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 ?o": {
+"vram_mb": 4000,
+"base_mhz": 1000,
+"boost_mhz": 1000,
+"shaders": 4096,
+"bandwidth_gbs": 512,
+"bus_bit": 4096,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "HBM"
+},
+"AMD Radeon R9 FURY": {
+"vram_mb": 4000,
+"base_mhz": 1000,
+"boost_mhz": 1000,
+"shaders": 3584,
+"bandwidth_gbs": 512,
+"bus_bit": 4096,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "HBM"
+},
+"AMD Radeon R9 FURY X": {
+"vram_mb": 4000,
+"base_mhz": 1050,
+"boost_mhz": 1050,
+"shaders": 4096,
+"bandwidth_gbs": 512,
+"bus_bit": 4096,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "HBM"
+},
+"AMD Radeon R9 M265X": {
+"vram_mb": 2000,
+"base_mhz": 575,
+"boost_mhz": 625,
+"shaders": 640,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 M275X": {
+"vram_mb": 2000,
+"base_mhz": 900,
+"boost_mhz": 925,
+"shaders": 640,
+"bandwidth_gbs": 72,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 M290X": {
+"vram_mb": 4000,
+"base_mhz": 850,
+"boost_mhz": 900,
+"shaders": 1280,
+"bandwidth_gbs": 153.6,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 M295X": {
+"vram_mb": 4000,
+"base_mhz": 723,
+"boost_mhz": 723,
+"shaders": 2048,
+"bandwidth_gbs": 160,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 M360": {
+"vram_mb": 4000,
+"base_mhz": 900,
+"boost_mhz": 925,
+"shaders": 512,
+"bandwidth_gbs": 72,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 M375": {
+"vram_mb": 2000,
+"base_mhz": 1000,
+"boost_mhz": 1015,
+"shaders": 640,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "DDR3"
+},
+"AMD Radeon R9 M375X": {
+"vram_mb": 2000,
+"base_mhz": 925,
+"boost_mhz": 1015,
+"shaders": 640,
+"bandwidth_gbs": 72,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 1.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 M380": {
+"vram_mb": 4000,
+"base_mhz": 900,
+"boost_mhz": 1000,
+"shaders": 768,
+"bandwidth_gbs": 96,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "GCN 2.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 M390X": {
+"vram_mb": 4000,
+"base_mhz": 723,
+"boost_mhz": 723,
+"shaders": 2048,
+"bandwidth_gbs": 160,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon R9 M395X": {
+"vram_mb": 8000,
+"base_mhz": 723,
+"boost_mhz": 723,
+"shaders": 2048,
+"bandwidth_gbs": 160,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "GCN 3.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon RX 460": {
+"vram_mb": 2000,
+"base_mhz": 1090,
+"boost_mhz": 1200,
+"shaders": 896,
+"bandwidth_gbs": 112,
+"bus_bit": 128,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon RX 470": {
+"vram_mb": 4000,
+"base_mhz": 926,
+"boost_mhz": 1206,
+"shaders": 2048,
+"bandwidth_gbs": 211.2,
+"bus_bit": 256,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon RX 480": {
+"vram_mb": 8000,
+"base_mhz": 1120,
+"boost_mhz": 1266,
+"shaders": 2304,
+"bandwidth_gbs": 256,
+"bus_bit": 256,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon RX 550": {
+"vram_mb": 2000,
+"base_mhz": 1100,
+"boost_mhz": 1183,
+"shaders": 512,
+"bandwidth_gbs": 112,
+"bus_bit": 128,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon RX 560": {
+"vram_mb": 4000,
+"base_mhz": 1175,
+"boost_mhz": 1275,
+"shaders": 1024,
+"bandwidth_gbs": 112,
+"bus_bit": 128,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon RX 560X": {
+"vram_mb": 4000,
+"base_mhz": 1175,
+"boost_mhz": 1275,
+"shaders": 1024,
+"bandwidth_gbs": 112,
+"bus_bit": 128,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon RX 570": {
+"vram_mb": 4000,
+"base_mhz": 1168,
+"boost_mhz": 1244,
+"shaders": 2048,
+"bandwidth_gbs": 224,
+"bus_bit": 256,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon RX 5700": {
+"vram_mb": 8000,
+"base_mhz": 1465,
+"boost_mhz": 1725,
+"shaders": 2304,
+"bandwidth_gbs": 448,
+"bus_bit": 256,
+"process_nm": 7,
+"architecture": "RDNA 1.0",
+"memory_type": "GDDR6"
+},
+"AMD Radeon RX 5700 XT": {
+"vram_mb": 8000,
+"base_mhz": 1605,
+"boost_mhz": 1905,
+"shaders": 2560,
+"bandwidth_gbs": 448,
+"bus_bit": 256,
+"process_nm": 7,
+"architecture": "RDNA 1.0",
+"memory_type": "GDDR6"
+},
+"AMD Radeon RX 5700 XT 50th Anniversary": {
+"vram_mb": 8000,
+"base_mhz": 1680,
+"boost_mhz": 1980,
+"shaders": 2560,
+"bandwidth_gbs": 448,
+"bus_bit": 256,
+"process_nm": 7,
+"architecture": "RDNA 1.0",
+"memory_type": "GDDR6"
+},
+"AMD Radeon RX 580": {
+"vram_mb": 8000,
+"base_mhz": 1257,
+"boost_mhz": 1340,
+"shaders": 2304,
+"bandwidth_gbs": 256,
+"bus_bit": 256,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon RX 580 2048SP": {
+"vram_mb": 4000,
+"base_mhz": 1168,
+"boost_mhz": 1284,
+"shaders": 2048,
+"bandwidth_gbs": 224,
+"bus_bit": 256,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon RX 580 OEM": {
+"vram_mb": 8000,
+"base_mhz": 1120,
+"boost_mhz": 1266,
+"shaders": 2304,
+"bandwidth_gbs": 256,
+"bus_bit": 256,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon RX 580X": {
+"vram_mb": 8000,
+"base_mhz": 1257,
+"boost_mhz": 1340,
+"shaders": 2304,
+"bandwidth_gbs": 256,
+"bus_bit": 256,
+"process_nm": 14,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon RX 590": {
+"vram_mb": 8000,
+"base_mhz": 1469,
+"boost_mhz": 1545,
+"shaders": 2304,
+"bandwidth_gbs": 256,
+"bus_bit": 256,
+"process_nm": 12,
+"architecture": "GCN 4.0",
+"memory_type": "GDDR5"
+},
+"AMD Radeon RX Vega 11": {
+"base_mhz": 300,
+"boost_mhz": 1240,
+"shaders": 704,
+"process_nm": 14,
+"architecture": "GCN 5.0"
+},
+"AMD Radeon RX Vega 11 Mobile": {
+"base_mhz": 300,
+"boost_mhz": 1250,
+"shaders": 704,
+"process_nm": 14,
+"architecture": "GCN 5.0"
+},
+"AMD Radeon RX Vega 56": {
+"vram_mb": 8000,
+"base_mhz": 1156,
+"boost_mhz": 1471,
+"shaders": 3584,
+"bandwidth_gbs": 409.6,
+"bus_bit": 2048,
+"process_nm": 14,
+"architecture": "GCN 5.0",
+"memory_type": "HBM2"
+},
+"AMD Radeon RX Vega 64": {
+"vram_mb": 8000,
+"base_mhz": 1247,
+"boost_mhz": 1546,
+"shaders": 4096,
+"bandwidth_gbs": 483.8,
+"bus_bit": 2048,
+"process_nm": 14,
+"architecture": "GCN 5.0",
+"memory_type": "HBM2"
+},
+"AMD Radeon RX Vega 64 Liquid Cooling": {
+"vram_mb": 8000,
+"base_mhz": 1408,
+"boost_mhz": 1668,
+"shaders": 4096,
+"bandwidth_gbs": 483.8,
+"bus_bit": 2048,
+"process_nm": 14,
+"architecture": "GCN 5.0",
+"memory_type": "HBM2"
+},
+"AMD Radeon VII": {
+"vram_mb": 16000,
+"base_mhz": 1400,
+"boost_mhz": 1750,
+"shaders": 3840,
+"bandwidth_gbs": 1024,
+"bus_bit": 4096,
+"process_nm": 7,
+"architecture": "GCN 5.1",
+"memory_type": "HBM2"
+},
+"AMD Radeon Vega 8": {
+"base_mhz": 300,
+"boost_mhz": 1100,
+"shaders": 512,
+"process_nm": 14,
+"architecture": "GCN 5.0"
+},
+"AMD Radeon Vega Frontier Edition": {
+"vram_mb": 16000,
+"base_mhz": 1382,
+"boost_mhz": 1600,
+"shaders": 4096,
+"bandwidth_gbs": 483.8,
+"bus_bit": 2048,
+"process_nm": 14,
+"architecture": "GCN 5.0",
+"memory_type": "HBM2"
+},
+"ATI FirePro V4800": {
+"vram_mb": 1024,
+"base_mhz": 775,
+"boost_mhz": 775,
+"shaders": 400,
+"bandwidth_gbs": 57.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"ATI FirePro V7800": {
+"vram_mb": 2000,
+"base_mhz": 700,
+"boost_mhz": 700,
+"shaders": 1440,
+"bandwidth_gbs": 128,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"ATI Mobility Radeon HD 4530": {
+"vram_mb": 512,
+"base_mhz": 500,
+"boost_mhz": 500,
+"shaders": 80,
+"bandwidth_gbs": 11.2,
+"bus_bit": 64,
+"process_nm": 55,
+"architecture": "TeraScale",
+"memory_type": "GDDR3"
+},
+"ATI Mobility Radeon HD 545v": {
+"vram_mb": 512,
+"base_mhz": 720,
+"boost_mhz": 720,
+"shaders": 80,
+"bandwidth_gbs": 12.8,
+"bus_bit": 64,
+"process_nm": 55,
+"architecture": "TeraScale",
+"memory_type": "GDDR3"
+},
+"ATI Mobility Radeon HD 5470": {
+"vram_mb": 512,
+"base_mhz": 750,
+"boost_mhz": 750,
+"shaders": 80,
+"bandwidth_gbs": 25.6,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"ATI Radeon 2100 IGP": {
+"base_mhz": 400,
+"boost_mhz": 400,
+"process_nm": 55,
+"architecture": "R400"
+},
+"ATI Radeon HD 2600 XT Mac Edition": {
+"vram_mb": 256,
+"base_mhz": 700,
+"boost_mhz": 700,
+"shaders": 120,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 65,
+"architecture": "TeraScale",
+"memory_type": "GDDR3"
+},
+"ATI Radeon HD 3200 IGP": {
+"base_mhz": 494,
+"boost_mhz": 494,
+"shaders": 40,
+"process_nm": 65,
+"architecture": "TeraScale"
+},
+"ATI Radeon HD 3300 IGP": {
+"base_mhz": 494,
+"boost_mhz": 695,
+"shaders": 40,
+"process_nm": 65,
+"architecture": "TeraScale"
+},
+"ATI Radeon HD 3450 AGP": {
+"vram_mb": 512,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 40,
+"bandwidth_gbs": 8,
+"bus_bit": 64,
+"process_nm": 55,
+"architecture": "TeraScale",
+"memory_type": "DDR2"
+},
+"ATI Radeon HD 3650": {
+"vram_mb": 256,
+"base_mhz": 725,
+"boost_mhz": 725,
+"shaders": 120,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 55,
+"architecture": "TeraScale",
+"memory_type": "GDDR3"
+},
+"ATI Radeon HD 4200 IGP": {
+"base_mhz": 500,
+"boost_mhz": 500,
+"shaders": 40,
+"process_nm": 55,
+"architecture": "TeraScale"
+},
+"ATI Radeon HD 4250": {
+"vram_mb": 512,
+"base_mhz": 594,
+"boost_mhz": 594,
+"shaders": 40,
+"bandwidth_gbs": 6.336,
+"bus_bit": 64,
+"process_nm": 55,
+"architecture": "TeraScale",
+"memory_type": "DDR2"
+},
+"ATI Radeon HD 4290 IGP": {
+"base_mhz": 498,
+"boost_mhz": 498,
+"shaders": 40,
+"process_nm": 55,
+"architecture": "TeraScale"
+},
+"ATI Radeon HD 4450": {
+"vram_mb": 512,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 80,
+"bandwidth_gbs": 6.4,
+"bus_bit": 64,
+"process_nm": 55,
+"architecture": "TeraScale",
+"memory_type": "DDR2"
+},
+"ATI Radeon HD 4520": {
+"vram_mb": 512,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 80,
+"bandwidth_gbs": 6.4,
+"bus_bit": 64,
+"process_nm": 55,
+"architecture": "TeraScale",
+"memory_type": "DDR2"
+},
+"ATI Radeon HD 4550": {
+"vram_mb": 256,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 80,
+"bandwidth_gbs": 10.48,
+"bus_bit": 64,
+"process_nm": 55,
+"architecture": "TeraScale",
+"memory_type": "DDR2"
+},
+"ATI Radeon HD 4650": {
+"vram_mb": 256,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 320,
+"bandwidth_gbs": 22.4,
+"bus_bit": 128,
+"process_nm": 55,
+"architecture": "TeraScale",
+"memory_type": "GDDR3"
+},
+"ATI Radeon HD 4670": {
+"vram_mb": 512,
+"base_mhz": 750,
+"boost_mhz": 750,
+"shaders": 320,
+"bandwidth_gbs": 32,
+"bus_bit": 128,
+"process_nm": 55,
+"architecture": "TeraScale",
+"memory_type": "GDDR3"
+},
+"ATI Radeon HD 4730": {
+"vram_mb": 512,
+"base_mhz": 750,
+"boost_mhz": 750,
+"shaders": 640,
+"bandwidth_gbs": 57.6,
+"bus_bit": 128,
+"process_nm": 55,
+"architecture": "TeraScale",
+"memory_type": "GDDR5"
+},
+"ATI Radeon HD 4770": {
+"vram_mb": 512,
+"base_mhz": 750,
+"boost_mhz": 750,
+"shaders": 640,
+"bandwidth_gbs": 51.2,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale",
+"memory_type": "GDDR5"
+},
+"ATI Radeon HD 4850": {
+"vram_mb": 512,
+"base_mhz": 625,
+"boost_mhz": 625,
+"shaders": 800,
+"bandwidth_gbs": 63.55,
+"bus_bit": 256,
+"process_nm": 55,
+"architecture": "TeraScale",
+"memory_type": "GDDR3"
+},
+"ATI Radeon HD 4870": {
+"vram_mb": 512,
+"base_mhz": 750,
+"boost_mhz": 750,
+"shaders": 800,
+"bandwidth_gbs": 115.2,
+"bus_bit": 256,
+"process_nm": 55,
+"architecture": "TeraScale",
+"memory_type": "GDDR5"
+},
+"ATI Radeon HD 5450": {
+"vram_mb": 512,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 80,
+"bandwidth_gbs": 6.4,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "DDR2"
+},
+"ATI Radeon HD 5570 OEM": {
+"vram_mb": 1024,
+"base_mhz": 550,
+"boost_mhz": 550,
+"shaders": 320,
+"bandwidth_gbs": 21.34,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR3"
+},
+"ATI Radeon HD 5670": {
+"vram_mb": 1024,
+"base_mhz": 775,
+"boost_mhz": 775,
+"shaders": 400,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"ATI Radeon HD 5750": {
+"vram_mb": 1024,
+"base_mhz": 700,
+"boost_mhz": 700,
+"shaders": 720,
+"bandwidth_gbs": 73.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"ATI Radeon HD 5770": {
+"vram_mb": 1024,
+"base_mhz": 850,
+"boost_mhz": 850,
+"shaders": 800,
+"bandwidth_gbs": 76.8,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"ATI Radeon HD 5830": {
+"vram_mb": 1024,
+"base_mhz": 800,
+"boost_mhz": 800,
+"shaders": 1120,
+"bandwidth_gbs": 128,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"ATI Radeon HD 5850": {
+"vram_mb": 1024,
+"base_mhz": 725,
+"boost_mhz": 725,
+"shaders": 1440,
+"bandwidth_gbs": 128,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"ATI Radeon HD 5870": {
+"vram_mb": 1024,
+"base_mhz": 850,
+"boost_mhz": 850,
+"shaders": 1600,
+"bandwidth_gbs": 153.6,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "TeraScale 2",
+"memory_type": "GDDR5"
+},
+"Intel HD Graphics 2500": {
+"base_mhz": 650,
+"boost_mhz": 1150,
+"shaders": 48,
+"process_nm": 22,
+"architecture": "Generation 7.0"
+},
+"Intel HD Graphics 5000": {
+"base_mhz": 200,
+"boost_mhz": 1100,
+"shaders": 320,
+"process_nm": 22,
+"architecture": "Generation 7.5"
+},
+"Intel HD Graphics 520": {
+"base_mhz": 300,
+"boost_mhz": 1050,
+"shaders": 192,
+"process_nm": 14,
+"architecture": "Generation 9.0"
+},
+"Intel HD Graphics 5500": {
+"base_mhz": 100,
+"boost_mhz": 950,
+"shaders": 192,
+"process_nm": 14,
+"architecture": "Generation 8.0"
+},
+"Intel HD Graphics 6000": {
+"base_mhz": 300,
+"boost_mhz": 1000,
+"shaders": 384,
+"process_nm": 14,
+"architecture": "Generation 8.0"
+},
+"Intel Iris Graphics 6100": {
+"base_mhz": 300,
+"boost_mhz": 1100,
+"shaders": 384,
+"process_nm": 14,
+"architecture": "Generation 8.0"
+},
+"Intel UHD Graphics 605": {
+"base_mhz": 200,
+"boost_mhz": 800,
+"shaders": 144,
+"process_nm": 14,
+"architecture": "Generation 9.5"
+},
+"NVIDIA GeForce 210": {
+"vram_mb": 512,
+"base_mhz": 520,
+"boost_mhz": 520,
+"shaders": 16,
+"bandwidth_gbs": 6.4,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 310 OEM": {
+"vram_mb": 512,
+"base_mhz": 589,
+"boost_mhz": 589,
+"shaders": 16,
+"bandwidth_gbs": 5.328,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "DDR2"
+},
+"NVIDIA GeForce 315M": {
+"vram_mb": 512,
+"base_mhz": 606,
+"boost_mhz": 606,
+"shaders": 16,
+"bandwidth_gbs": 12.8,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 410M": {
+"vram_mb": 512,
+"base_mhz": 575,
+"boost_mhz": 575,
+"shaders": 48,
+"bandwidth_gbs": 12.8,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 510 OEM": {
+"vram_mb": 1024,
+"base_mhz": 523,
+"boost_mhz": 523,
+"shaders": 48,
+"bandwidth_gbs": 14.37,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 7050 + nForce 620i": {
+"base_mhz": 500,
+"boost_mhz": 630,
+"process_nm": 90,
+"architecture": "Curie"
+},
+"NVIDIA GeForce 7100 + nForce 630i": {
+"base_mhz": 600,
+"boost_mhz": 600,
+"process_nm": 90,
+"architecture": "Curie"
+},
+"NVIDIA GeForce 7100 GS": {
+"vram_mb": 128,
+"base_mhz": 350,
+"boost_mhz": 350,
+"bandwidth_gbs": 4.256,
+"bus_bit": 64,
+"process_nm": 110,
+"architecture": "Curie",
+"memory_type": "DDR2"
+},
+"NVIDIA GeForce 710M": {
+"vram_mb": 1024,
+"base_mhz": 719,
+"boost_mhz": 719,
+"shaders": 192,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Kepler 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 7300 GT": {
+"vram_mb": 128,
+"base_mhz": 350,
+"boost_mhz": 350,
+"bandwidth_gbs": 10.4,
+"bus_bit": 128,
+"process_nm": 90,
+"architecture": "Curie",
+"memory_type": "DDR2"
+},
+"NVIDIA GeForce 7300 LE": {
+"vram_mb": 128,
+"base_mhz": 450,
+"boost_mhz": 450,
+"bandwidth_gbs": 5.184,
+"bus_bit": 64,
+"process_nm": 90,
+"architecture": "Curie",
+"memory_type": "DDR2"
+},
+"NVIDIA GeForce 7300 SE": {
+"vram_mb": 256,
+"base_mhz": 450,
+"boost_mhz": 450,
+"bandwidth_gbs": 4.256,
+"bus_bit": 64,
+"process_nm": 90,
+"architecture": "Curie",
+"memory_type": "DDR2"
+},
+"NVIDIA GeForce 7600 GS": {
+"vram_mb": 256,
+"base_mhz": 400,
+"boost_mhz": 400,
+"bandwidth_gbs": 12.8,
+"bus_bit": 128,
+"process_nm": 90,
+"architecture": "Curie",
+"memory_type": "DDR2"
+},
+"NVIDIA GeForce 7600 GT": {
+"vram_mb": 256,
+"base_mhz": 560,
+"boost_mhz": 560,
+"bandwidth_gbs": 22.4,
+"bus_bit": 128,
+"process_nm": 90,
+"architecture": "Curie",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 7900 GTX": {
+"vram_mb": 512,
+"base_mhz": 650,
+"boost_mhz": 650,
+"bandwidth_gbs": 51.2,
+"bus_bit": 256,
+"process_nm": 90,
+"architecture": "Curie",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 7950 GT": {
+"vram_mb": 512,
+"base_mhz": 550,
+"boost_mhz": 550,
+"bandwidth_gbs": 44.8,
+"bus_bit": 256,
+"process_nm": 90,
+"architecture": "Curie",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 800M": {
+"vram_mb": 1024,
+"base_mhz": 738,
+"boost_mhz": 738,
+"shaders": 48,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Fermi 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 8100 + nForce 720a": {
+"base_mhz": 500,
+"boost_mhz": 500,
+"shaders": 16,
+"process_nm": 80,
+"architecture": "Tesla"
+},
+"NVIDIA GeForce 8200": {
+"base_mhz": 500,
+"boost_mhz": 500,
+"shaders": 16,
+"process_nm": 80,
+"architecture": "Tesla"
+},
+"NVIDIA GeForce 820A": {
+"vram_mb": 1024,
+"base_mhz": 775,
+"boost_mhz": 775,
+"shaders": 96,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Fermi 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 830M": {
+"vram_mb": 2000,
+"base_mhz": 1082,
+"boost_mhz": 1150,
+"shaders": 256,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 8400 GS": {
+"vram_mb": 256,
+"base_mhz": 459,
+"boost_mhz": 459,
+"shaders": 16,
+"bandwidth_gbs": 6.4,
+"bus_bit": 64,
+"process_nm": 80,
+"architecture": "Tesla",
+"memory_type": "DDR2"
+},
+"NVIDIA GeForce 840A": {
+"vram_mb": 2000,
+"base_mhz": 1029,
+"boost_mhz": 1124,
+"shaders": 384,
+"bandwidth_gbs": 16.02,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 840M": {
+"vram_mb": 2000,
+"base_mhz": 1029,
+"boost_mhz": 1124,
+"shaders": 384,
+"bandwidth_gbs": 16.02,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 8500 GT": {
+"vram_mb": 256,
+"base_mhz": 459,
+"boost_mhz": 459,
+"shaders": 16,
+"bandwidth_gbs": 12.8,
+"bus_bit": 128,
+"process_nm": 80,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 8600 GT": {
+"vram_mb": 512,
+"base_mhz": 540,
+"boost_mhz": 540,
+"shaders": 32,
+"bandwidth_gbs": 22.4,
+"bus_bit": 128,
+"process_nm": 80,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 8600 GTS": {
+"vram_mb": 256,
+"base_mhz": 675,
+"boost_mhz": 675,
+"shaders": 32,
+"bandwidth_gbs": 32,
+"bus_bit": 128,
+"process_nm": 80,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 8800 GS": {
+"vram_mb": 384,
+"base_mhz": 550,
+"boost_mhz": 550,
+"shaders": 96,
+"bandwidth_gbs": 38.4,
+"bus_bit": 192,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 8800 GT": {
+"vram_mb": 512,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 112,
+"bandwidth_gbs": 57.6,
+"bus_bit": 256,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 8800 GTS 320": {
+"vram_mb": 320,
+"base_mhz": 513,
+"boost_mhz": 513,
+"shaders": 96,
+"bandwidth_gbs": 63.36,
+"bus_bit": 320,
+"process_nm": 90,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 8800 GTS 512": {
+"vram_mb": 512,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 128,
+"bandwidth_gbs": 52.48,
+"bus_bit": 256,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 8800 GTX": {
+"vram_mb": 768,
+"base_mhz": 576,
+"boost_mhz": 576,
+"shaders": 128,
+"bandwidth_gbs": 86.4,
+"bus_bit": 384,
+"process_nm": 90,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 9100": {
+"base_mhz": 500,
+"boost_mhz": 500,
+"shaders": 16,
+"process_nm": 80,
+"architecture": "Tesla"
+},
+"NVIDIA GeForce 910M": {
+"vram_mb": 2000,
+"base_mhz": 641,
+"boost_mhz": 641,
+"shaders": 384,
+"bandwidth_gbs": 16.02,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Kepler 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 9200": {
+"base_mhz": 450,
+"boost_mhz": 450,
+"shaders": 16,
+"process_nm": 65,
+"architecture": "Tesla"
+},
+"NVIDIA GeForce 920M": {
+"vram_mb": 2000,
+"base_mhz": 954,
+"boost_mhz": 954,
+"shaders": 384,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Kepler 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 9300 GS": {
+"vram_mb": 512,
+"base_mhz": 567,
+"boost_mhz": 567,
+"shaders": 8,
+"bandwidth_gbs": 5.328,
+"bus_bit": 64,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "DDR2"
+},
+"NVIDIA GeForce 9300M GS": {
+"vram_mb": 256,
+"base_mhz": 550,
+"boost_mhz": 550,
+"shaders": 8,
+"bandwidth_gbs": 11.2,
+"bus_bit": 64,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 930A": {
+"vram_mb": 2000,
+"base_mhz": 928,
+"boost_mhz": 941,
+"shaders": 384,
+"bandwidth_gbs": 16.02,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 930M": {
+"vram_mb": 2000,
+"base_mhz": 928,
+"boost_mhz": 941,
+"shaders": 384,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 9500 GS": {
+"vram_mb": 512,
+"base_mhz": 550,
+"boost_mhz": 550,
+"shaders": 32,
+"bandwidth_gbs": 16.13,
+"bus_bit": 128,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "DDR2"
+},
+"NVIDIA GeForce 9500 GT": {
+"vram_mb": 512,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 32,
+"bandwidth_gbs": 32,
+"bus_bit": 128,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 9600 GSO": {
+"vram_mb": 384,
+"base_mhz": 550,
+"boost_mhz": 550,
+"shaders": 96,
+"bandwidth_gbs": 38.4,
+"bus_bit": 192,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 9600 GSO 512": {
+"vram_mb": 512,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 48,
+"bandwidth_gbs": 57.6,
+"bus_bit": 256,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 9600 GT": {
+"vram_mb": 512,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 64,
+"bandwidth_gbs": 57.6,
+"bus_bit": 256,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce 9600M GT": {
+"vram_mb": 512,
+"base_mhz": 500,
+"boost_mhz": 500,
+"shaders": 32,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 55,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce 9800 GTX": {
+"vram_mb": 512,
+"base_mhz": 675,
+"boost_mhz": 675,
+"shaders": 128,
+"bandwidth_gbs": 70.4,
+"bus_bit": 256,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce G100 OEM": {
+"vram_mb": 256,
+"base_mhz": 540,
+"boost_mhz": 540,
+"shaders": 8,
+"bandwidth_gbs": 6.4,
+"bus_bit": 64,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "DDR2"
+},
+"NVIDIA GeForce G102M": {
+"base_mhz": 450,
+"boost_mhz": 450,
+"shaders": 16,
+"process_nm": 65,
+"architecture": "Tesla"
+},
+"NVIDIA GeForce G210 OEM": {
+"vram_mb": 512,
+"base_mhz": 550,
+"boost_mhz": 550,
+"shaders": 16,
+"bandwidth_gbs": 8.064,
+"bus_bit": 64,
+"process_nm": 55,
+"architecture": "Tesla",
+"memory_type": "DDR2"
+},
+"NVIDIA GeForce G210M": {
+"vram_mb": 512,
+"base_mhz": 625,
+"boost_mhz": 625,
+"shaders": 16,
+"bandwidth_gbs": 12.8,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GT 1030": {
+"vram_mb": 2000,
+"base_mhz": 1228,
+"boost_mhz": 1468,
+"shaders": 384,
+"bandwidth_gbs": 48.06,
+"bus_bit": 64,
+"process_nm": 14,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GT 120 OEM": {
+"vram_mb": 512,
+"base_mhz": 738,
+"boost_mhz": 738,
+"shaders": 32,
+"bandwidth_gbs": 16.13,
+"bus_bit": 128,
+"process_nm": 55,
+"architecture": "Tesla",
+"memory_type": "DDR2"
+},
+"NVIDIA GeForce GT 220 OEM": {
+"vram_mb": 512,
+"base_mhz": 506,
+"boost_mhz": 506,
+"shaders": 48,
+"bandwidth_gbs": 22.4,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GT 220M": {
+"vram_mb": 512,
+"base_mhz": 500,
+"boost_mhz": 500,
+"shaders": 32,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 55,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GT 230": {
+"vram_mb": 512,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 48,
+"bandwidth_gbs": 57.6,
+"bus_bit": 256,
+"process_nm": 55,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GT 240": {
+"vram_mb": 1024,
+"base_mhz": 550,
+"boost_mhz": 550,
+"shaders": 96,
+"bandwidth_gbs": 54.4,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GT 240M": {
+"vram_mb": 1024,
+"base_mhz": 550,
+"boost_mhz": 550,
+"shaders": 48,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GT 320 OEM": {
+"vram_mb": 1024,
+"base_mhz": 540,
+"boost_mhz": 540,
+"shaders": 72,
+"bandwidth_gbs": 25.28,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GT 330M": {
+"vram_mb": 1024,
+"base_mhz": 575,
+"boost_mhz": 575,
+"shaders": 48,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GT 340 OEM": {
+"vram_mb": 1024,
+"base_mhz": 550,
+"boost_mhz": 550,
+"shaders": 96,
+"bandwidth_gbs": 27.2,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GT 420 OEM": {
+"vram_mb": 1024,
+"base_mhz": 700,
+"boost_mhz": 700,
+"shaders": 48,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 420M": {
+"vram_mb": 512,
+"base_mhz": 500,
+"boost_mhz": 500,
+"shaders": 96,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 430": {
+"vram_mb": 512,
+"base_mhz": 700,
+"boost_mhz": 700,
+"shaders": 96,
+"bandwidth_gbs": 12.8,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 440": {
+"vram_mb": 1024,
+"base_mhz": 810,
+"boost_mhz": 810,
+"shaders": 96,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 520": {
+"vram_mb": 1024,
+"base_mhz": 810,
+"boost_mhz": 810,
+"shaders": 48,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 520MX": {
+"vram_mb": 1024,
+"base_mhz": 900,
+"boost_mhz": 900,
+"shaders": 48,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 525M": {
+"vram_mb": 1024,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 96,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 530 OEM": {
+"vram_mb": 1024,
+"base_mhz": 700,
+"boost_mhz": 700,
+"shaders": 96,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 540M": {
+"vram_mb": 1024,
+"base_mhz": 672,
+"boost_mhz": 672,
+"shaders": 96,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 545 OEM": {
+"vram_mb": 1024,
+"base_mhz": 871,
+"boost_mhz": 871,
+"shaders": 144,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GT 550M": {
+"vram_mb": 1024,
+"base_mhz": 740,
+"boost_mhz": 740,
+"shaders": 96,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 625 OEM": {
+"vram_mb": 1024,
+"base_mhz": 874,
+"boost_mhz": 874,
+"shaders": 48,
+"bandwidth_gbs": 13.2,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 630 Rev. 2 PCIe x8": {
+"vram_mb": 2000,
+"base_mhz": 902,
+"boost_mhz": 902,
+"shaders": 384,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Kepler 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 635 OEM": {
+"vram_mb": 1024,
+"base_mhz": 967,
+"boost_mhz": 967,
+"shaders": 384,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Kepler 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 640 Rev. 2": {
+"vram_mb": 1024,
+"base_mhz": 1046,
+"boost_mhz": 1046,
+"shaders": 384,
+"bandwidth_gbs": 40.06,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Kepler 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GT 640M Mac Edition": {
+"vram_mb": 512,
+"base_mhz": 745,
+"boost_mhz": 745,
+"shaders": 384,
+"bandwidth_gbs": 40,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GT 705 OEM": {
+"vram_mb": 1024,
+"base_mhz": 874,
+"boost_mhz": 874,
+"shaders": 48,
+"bandwidth_gbs": 13.2,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 710 OEM": {
+"vram_mb": 1024,
+"base_mhz": 797,
+"boost_mhz": 797,
+"shaders": 192,
+"bandwidth_gbs": 7.2,
+"bus_bit": 32,
+"process_nm": 28,
+"architecture": "Kepler 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 710M": {
+"vram_mb": 1024,
+"base_mhz": 775,
+"boost_mhz": 775,
+"shaders": 96,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Fermi 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 730M": {
+"vram_mb": 2000,
+"base_mhz": 719,
+"boost_mhz": 719,
+"shaders": 384,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Kepler 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 735M": {
+"vram_mb": 2000,
+"base_mhz": 575,
+"boost_mhz": 575,
+"shaders": 384,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Kepler 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GT 740": {
+"vram_mb": 1024,
+"base_mhz": 993,
+"boost_mhz": 993,
+"shaders": 384,
+"bandwidth_gbs": 80.19,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GT 750M": {
+"vram_mb": 2000,
+"base_mhz": 941,
+"boost_mhz": 967,
+"shaders": 384,
+"bandwidth_gbs": 64.19,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GT 755M": {
+"vram_mb": 2000,
+"base_mhz": 980,
+"boost_mhz": 980,
+"shaders": 384,
+"bandwidth_gbs": 86.4,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GT 820M": {
+"vram_mb": 1024,
+"base_mhz": 775,
+"boost_mhz": 775,
+"shaders": 96,
+"bandwidth_gbs": 14.4,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Fermi 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GTS 240 OEM": {
+"vram_mb": 1024,
+"base_mhz": 675,
+"boost_mhz": 675,
+"shaders": 112,
+"bandwidth_gbs": 70.4,
+"bus_bit": 256,
+"process_nm": 55,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GTS 450": {
+"vram_mb": 1024,
+"base_mhz": 783,
+"boost_mhz": 783,
+"shaders": 192,
+"bandwidth_gbs": 57.73,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 1050 3 GB": {
+"vram_mb": 3000,
+"base_mhz": 1392,
+"boost_mhz": 1518,
+"shaders": 768,
+"bandwidth_gbs": 84.1,
+"bus_bit": 96,
+"process_nm": 14,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 1050 3 GB Max-Q": {
+"vram_mb": 3000,
+"base_mhz": 1366,
+"boost_mhz": 1442,
+"shaders": 768,
+"bandwidth_gbs": 84.1,
+"bus_bit": 96,
+"process_nm": 14,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 1050 Ti": {
+"vram_mb": 4000,
+"base_mhz": 1291,
+"boost_mhz": 1392,
+"shaders": 768,
+"bandwidth_gbs": 112.1,
+"bus_bit": 128,
+"process_nm": 14,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 1060 5 GB": {
+"vram_mb": 5000,
+"base_mhz": 1506,
+"boost_mhz": 1709,
+"shaders": 1280,
+"bandwidth_gbs": 160.2,
+"bus_bit": 160,
+"process_nm": 16,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 1060 6 GB 9Gbps": {
+"vram_mb": 6000,
+"base_mhz": 1506,
+"boost_mhz": 1709,
+"shaders": 1280,
+"bandwidth_gbs": 216.7,
+"bus_bit": 192,
+"process_nm": 16,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 1060 6 GB GDDR5X": {
+"vram_mb": 6000,
+"base_mhz": 1506,
+"boost_mhz": 1709,
+"shaders": 1280,
+"bandwidth_gbs": 192.2,
+"bus_bit": 192,
+"process_nm": 16,
+"architecture": "Pascal",
+"memory_type": "GDDR5X"
+},
+"NVIDIA GeForce GTX 1070 GDDR5X": {
+"vram_mb": 8000,
+"base_mhz": 1506,
+"boost_mhz": 1683,
+"shaders": 1920,
+"bandwidth_gbs": 256.3,
+"bus_bit": 256,
+"process_nm": 16,
+"architecture": "Pascal",
+"memory_type": "GDDR5X"
+},
+"NVIDIA GeForce GTX 1070 Ti": {
+"vram_mb": 8000,
+"base_mhz": 1607,
+"boost_mhz": 1683,
+"shaders": 2432,
+"bandwidth_gbs": 256.3,
+"bus_bit": 256,
+"process_nm": 16,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 1080 11Gbps": {
+"vram_mb": 8000,
+"base_mhz": 1607,
+"boost_mhz": 1733,
+"shaders": 2560,
+"bandwidth_gbs": 352.3,
+"bus_bit": 256,
+"process_nm": 16,
+"architecture": "Pascal",
+"memory_type": "GDDR5X"
+},
+"NVIDIA GeForce GTX 1080 Ti": {
+"vram_mb": 11000,
+"base_mhz": 1481,
+"boost_mhz": 1582,
+"shaders": 3584,
+"bandwidth_gbs": 484.4,
+"bus_bit": 352,
+"process_nm": 16,
+"architecture": "Pascal",
+"memory_type": "GDDR5X"
+},
+"NVIDIA GeForce GTX 1650": {
+"vram_mb": 4000,
+"base_mhz": 1485,
+"boost_mhz": 1665,
+"shaders": 896,
+"bandwidth_gbs": 128,
+"bus_bit": 128,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 1650 Max-Q": {
+"vram_mb": 4000,
+"base_mhz": 1020,
+"boost_mhz": 1245,
+"shaders": 1024,
+"bandwidth_gbs": 112,
+"bus_bit": 128,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 1650 Mobile": {
+"vram_mb": 4000,
+"base_mhz": 1395,
+"boost_mhz": 1560,
+"shaders": 1024,
+"bandwidth_gbs": 128,
+"bus_bit": 128,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 1660": {
+"vram_mb": 6000,
+"base_mhz": 1530,
+"boost_mhz": 1785,
+"shaders": 1408,
+"bandwidth_gbs": 192.1,
+"bus_bit": 192,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 1660 SUPER": {
+"vram_mb": 6000,
+"base_mhz": 1530,
+"boost_mhz": 1785,
+"shaders": 1408,
+"bandwidth_gbs": 336,
+"bus_bit": 192,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA GeForce GTX 1660 Ti": {
+"vram_mb": 6000,
+"base_mhz": 1500,
+"boost_mhz": 1770,
+"shaders": 1536,
+"bandwidth_gbs": 288,
+"bus_bit": 192,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA GeForce GTX 1660 Ti Max-Q": {
+"vram_mb": 6000,
+"base_mhz": 1140,
+"boost_mhz": 1335,
+"shaders": 1536,
+"bandwidth_gbs": 288,
+"bus_bit": 192,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA GeForce GTX 1660 Ti Mobile": {
+"vram_mb": 6000,
+"base_mhz": 1455,
+"boost_mhz": 1590,
+"shaders": 1536,
+"bandwidth_gbs": 288,
+"bus_bit": 192,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA GeForce GTX 260 OEM": {
+"vram_mb": 1792,
+"base_mhz": 518,
+"boost_mhz": 518,
+"shaders": 192,
+"bandwidth_gbs": 112.9,
+"bus_bit": 448,
+"process_nm": 55,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GTX 275": {
+"vram_mb": 896,
+"base_mhz": 633,
+"boost_mhz": 633,
+"shaders": 240,
+"bandwidth_gbs": 127,
+"bus_bit": 448,
+"process_nm": 55,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GTX 280": {
+"vram_mb": 1024,
+"base_mhz": 602,
+"boost_mhz": 602,
+"shaders": 240,
+"bandwidth_gbs": 141.7,
+"bus_bit": 512,
+"process_nm": 65,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GTX 285": {
+"vram_mb": 1024,
+"base_mhz": 648,
+"boost_mhz": 648,
+"shaders": 240,
+"bandwidth_gbs": 159,
+"bus_bit": 512,
+"process_nm": 55,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GTX 295": {
+"vram_mb": 896,
+"base_mhz": 576,
+"boost_mhz": 576,
+"shaders": 240,
+"bandwidth_gbs": 111.9,
+"bus_bit": 448,
+"process_nm": 55,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA GeForce GTX 460 SE": {
+"vram_mb": 1024,
+"base_mhz": 650,
+"boost_mhz": 650,
+"shaders": 288,
+"bandwidth_gbs": 108.8,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 460 v2": {
+"vram_mb": 1024,
+"base_mhz": 779,
+"boost_mhz": 779,
+"shaders": 336,
+"bandwidth_gbs": 96.19,
+"bus_bit": 192,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 460M": {
+"vram_mb": 1536,
+"base_mhz": 675,
+"boost_mhz": 675,
+"shaders": 192,
+"bandwidth_gbs": 60,
+"bus_bit": 192,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 465": {
+"vram_mb": 1024,
+"base_mhz": 608,
+"boost_mhz": 608,
+"shaders": 352,
+"bandwidth_gbs": 102.7,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 470": {
+"vram_mb": 1280,
+"base_mhz": 608,
+"boost_mhz": 608,
+"shaders": 448,
+"bandwidth_gbs": 133.9,
+"bus_bit": 320,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 480": {
+"vram_mb": 1536,
+"base_mhz": 701,
+"boost_mhz": 701,
+"shaders": 480,
+"bandwidth_gbs": 177.4,
+"bus_bit": 384,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 550 Ti": {
+"vram_mb": 1024,
+"base_mhz": 900,
+"boost_mhz": 900,
+"shaders": 192,
+"bandwidth_gbs": 98.5,
+"bus_bit": 192,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 555 OEM": {
+"vram_mb": 1024,
+"base_mhz": 736,
+"boost_mhz": 736,
+"shaders": 288,
+"bandwidth_gbs": 91.87,
+"bus_bit": 192,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 560": {
+"vram_mb": 1024,
+"base_mhz": 810,
+"boost_mhz": 810,
+"shaders": 336,
+"bandwidth_gbs": 128,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 560 Ti 448": {
+"vram_mb": 1280,
+"base_mhz": 732,
+"boost_mhz": 732,
+"shaders": 448,
+"bandwidth_gbs": 152,
+"bus_bit": 320,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 560M": {
+"vram_mb": 1536,
+"base_mhz": 775,
+"boost_mhz": 775,
+"shaders": 192,
+"bandwidth_gbs": 60,
+"bus_bit": 192,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 570": {
+"vram_mb": 1280,
+"base_mhz": 732,
+"boost_mhz": 732,
+"shaders": 480,
+"bandwidth_gbs": 152,
+"bus_bit": 320,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 570M": {
+"vram_mb": 1536,
+"base_mhz": 575,
+"boost_mhz": 575,
+"shaders": 336,
+"bandwidth_gbs": 72,
+"bus_bit": 192,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 580": {
+"vram_mb": 1536,
+"base_mhz": 772,
+"boost_mhz": 772,
+"shaders": 512,
+"bandwidth_gbs": 192.4,
+"bus_bit": 384,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 590": {
+"vram_mb": 1536,
+"base_mhz": 608,
+"boost_mhz": 608,
+"shaders": 512,
+"bandwidth_gbs": 164,
+"bus_bit": 384,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 645 OEM": {
+"vram_mb": 1024,
+"base_mhz": 824,
+"boost_mhz": 824,
+"shaders": 576,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 650": {
+"vram_mb": 1024,
+"base_mhz": 1058,
+"boost_mhz": 1058,
+"shaders": 384,
+"bandwidth_gbs": 80,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 650 Ti Boost": {
+"vram_mb": 2000,
+"base_mhz": 980,
+"boost_mhz": 1032,
+"shaders": 768,
+"bandwidth_gbs": 144.2,
+"bus_bit": 192,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 650 Ti OEM": {
+"vram_mb": 2000,
+"base_mhz": 928,
+"boost_mhz": 928,
+"shaders": 768,
+"bandwidth_gbs": 86.4,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 660 Rev. 2": {
+"vram_mb": 2000,
+"base_mhz": 980,
+"boost_mhz": 1032,
+"shaders": 960,
+"bandwidth_gbs": 144.2,
+"bus_bit": 192,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 660M Mac Edition": {
+"vram_mb": 512,
+"base_mhz": 950,
+"boost_mhz": 950,
+"shaders": 384,
+"bandwidth_gbs": 80,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 680 Mac Edition": {
+"vram_mb": 2000,
+"base_mhz": 1006,
+"boost_mhz": 1058,
+"shaders": 1536,
+"bandwidth_gbs": 192.3,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 745 OEM": {
+"vram_mb": 4000,
+"base_mhz": 1033,
+"boost_mhz": 1033,
+"shaders": 384,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GTX 750": {
+"vram_mb": 1024,
+"base_mhz": 1020,
+"boost_mhz": 1085,
+"shaders": 512,
+"bandwidth_gbs": 80.19,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 750 Ti OEM": {
+"vram_mb": 2000,
+"base_mhz": 1033,
+"boost_mhz": 1098,
+"shaders": 960,
+"bandwidth_gbs": 192.3,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 760": {
+"vram_mb": 2000,
+"base_mhz": 980,
+"boost_mhz": 1032,
+"shaders": 1152,
+"bandwidth_gbs": 192.3,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 760 OEM": {
+"vram_mb": 1536,
+"base_mhz": 823,
+"boost_mhz": 888,
+"shaders": 1152,
+"bandwidth_gbs": 134.4,
+"bus_bit": 192,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 760 Ti OEM": {
+"vram_mb": 2000,
+"base_mhz": 915,
+"boost_mhz": 980,
+"shaders": 1344,
+"bandwidth_gbs": 192.3,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 760M": {
+"vram_mb": 2000,
+"base_mhz": 628,
+"boost_mhz": 657,
+"shaders": 768,
+"bandwidth_gbs": 64.13,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 765M": {
+"vram_mb": 2000,
+"base_mhz": 797,
+"boost_mhz": 863,
+"shaders": 768,
+"bandwidth_gbs": 64.13,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 770": {
+"vram_mb": 2000,
+"base_mhz": 1046,
+"boost_mhz": 1085,
+"shaders": 1536,
+"bandwidth_gbs": 224.4,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 770M": {
+"vram_mb": 3000,
+"base_mhz": 706,
+"boost_mhz": 797,
+"shaders": 960,
+"bandwidth_gbs": 96.19,
+"bus_bit": 192,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 775M Mac Edition": {
+"vram_mb": 2000,
+"base_mhz": 797,
+"boost_mhz": 797,
+"shaders": 1344,
+"bandwidth_gbs": 160,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 780": {
+"vram_mb": 3000,
+"base_mhz": 863,
+"boost_mhz": 902,
+"shaders": 2304,
+"bandwidth_gbs": 288.4,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 780 Ti": {
+"vram_mb": 3000,
+"base_mhz": 875,
+"boost_mhz": 928,
+"shaders": 2880,
+"bandwidth_gbs": 336.6,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 780M": {
+"vram_mb": 4000,
+"base_mhz": 771,
+"boost_mhz": 797,
+"shaders": 1536,
+"bandwidth_gbs": 160,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 850M": {
+"vram_mb": 2000,
+"base_mhz": 902,
+"boost_mhz": 902,
+"shaders": 640,
+"bandwidth_gbs": 32.03,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GTX 860M OEM": {
+"vram_mb": 2000,
+"base_mhz": 1020,
+"boost_mhz": 1085,
+"shaders": 640,
+"bandwidth_gbs": 80.19,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 870M": {
+"vram_mb": 3000,
+"base_mhz": 941,
+"boost_mhz": 967,
+"shaders": 1344,
+"bandwidth_gbs": 120,
+"bus_bit": 192,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 880M": {
+"vram_mb": 8000,
+"base_mhz": 954,
+"boost_mhz": 993,
+"shaders": 1536,
+"bandwidth_gbs": 160,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 950": {
+"vram_mb": 2000,
+"base_mhz": 1024,
+"boost_mhz": 1188,
+"shaders": 768,
+"bandwidth_gbs": 105.8,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 950A": {
+"vram_mb": 2000,
+"base_mhz": 993,
+"boost_mhz": 1124,
+"shaders": 640,
+"bandwidth_gbs": 32.03,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GTX 950M": {
+"vram_mb": 4000,
+"base_mhz": 993,
+"boost_mhz": 1124,
+"shaders": 640,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "DDR3"
+},
+"NVIDIA GeForce GTX 960A": {
+"vram_mb": 2000,
+"base_mhz": 1029,
+"boost_mhz": 1085,
+"shaders": 640,
+"bandwidth_gbs": 80.19,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 960M": {
+"vram_mb": 4000,
+"base_mhz": 1097,
+"boost_mhz": 1176,
+"shaders": 640,
+"bandwidth_gbs": 80.19,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 970": {
+"vram_mb": 4000,
+"base_mhz": 1050,
+"boost_mhz": 1178,
+"shaders": 1664,
+"bandwidth_gbs": 224.4,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Maxwell 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 980": {
+"vram_mb": 4000,
+"base_mhz": 1127,
+"boost_mhz": 1216,
+"shaders": 2048,
+"bandwidth_gbs": 224.4,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Maxwell 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX 980 Ti": {
+"vram_mb": 6000,
+"base_mhz": 1000,
+"boost_mhz": 1076,
+"shaders": 2816,
+"bandwidth_gbs": 336.6,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "Maxwell 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX TITAN": {
+"vram_mb": 6000,
+"base_mhz": 836,
+"boost_mhz": 876,
+"shaders": 2688,
+"bandwidth_gbs": 288.4,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX TITAN BLACK": {
+"vram_mb": 6000,
+"base_mhz": 889,
+"boost_mhz": 980,
+"shaders": 2880,
+"bandwidth_gbs": 336,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX TITAN X": {
+"vram_mb": 12000,
+"base_mhz": 1000,
+"boost_mhz": 1089,
+"shaders": 3072,
+"bandwidth_gbs": 336.6,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "Maxwell 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce GTX TITAN Z": {
+"vram_mb": 6000,
+"base_mhz": 705,
+"boost_mhz": 876,
+"shaders": 2880,
+"bandwidth_gbs": 336,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce Go 6150 + nForce Go 430": {
+"base_mhz": 425,
+"boost_mhz": 425,
+"process_nm": 90,
+"architecture": "Curie"
+},
+"NVIDIA GeForce MX110": {
+"vram_mb": 2000,
+"base_mhz": 965,
+"boost_mhz": 993,
+"shaders": 384,
+"bandwidth_gbs": 40.1,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce MX130": {
+"vram_mb": 2000,
+"base_mhz": 1122,
+"boost_mhz": 1242,
+"shaders": 384,
+"bandwidth_gbs": 40.1,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce MX230": {
+"vram_mb": 2000,
+"base_mhz": 1519,
+"boost_mhz": 1582,
+"shaders": 256,
+"bandwidth_gbs": 48.06,
+"bus_bit": 64,
+"process_nm": 14,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA GeForce RTX 2060": {
+"vram_mb": 6000,
+"base_mhz": 1365,
+"boost_mhz": 1680,
+"shaders": 1920,
+"bandwidth_gbs": 336,
+"bus_bit": 192,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA GeForce RTX 2060 SUPER": {
+"vram_mb": 8000,
+"base_mhz": 1470,
+"boost_mhz": 1650,
+"shaders": 2176,
+"bandwidth_gbs": 448,
+"bus_bit": 256,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA GeForce RTX 2070": {
+"vram_mb": 8000,
+"base_mhz": 1410,
+"boost_mhz": 1620,
+"shaders": 2304,
+"bandwidth_gbs": 448,
+"bus_bit": 256,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA GeForce RTX 2070 SUPER": {
+"vram_mb": 8000,
+"base_mhz": 1605,
+"boost_mhz": 1770,
+"shaders": 2560,
+"bandwidth_gbs": 448,
+"bus_bit": 256,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA GeForce RTX 2080": {
+"vram_mb": 8000,
+"base_mhz": 1515,
+"boost_mhz": 1710,
+"shaders": 2944,
+"bandwidth_gbs": 448,
+"bus_bit": 256,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA GeForce RTX 2080 SUPER": {
+"vram_mb": 8000,
+"base_mhz": 1650,
+"boost_mhz": 1815,
+"shaders": 3072,
+"bandwidth_gbs": 495.9,
+"bus_bit": 256,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA GeForce RTX 2080 Ti": {
+"vram_mb": 11000,
+"base_mhz": 1350,
+"boost_mhz": 1545,
+"shaders": 4352,
+"bandwidth_gbs": 616,
+"bus_bit": 352,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA NVS 300": {
+"vram_mb": 512,
+"base_mhz": 520,
+"boost_mhz": 520,
+"shaders": 16,
+"bandwidth_gbs": 12.64,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA NVS 3100M": {
+"vram_mb": 512,
+"base_mhz": 606,
+"boost_mhz": 606,
+"shaders": 16,
+"bandwidth_gbs": 12.64,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA NVS 315": {
+"vram_mb": 1024,
+"base_mhz": 523,
+"boost_mhz": 523,
+"shaders": 48,
+"bandwidth_gbs": 14,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA NVS 4200M": {
+"vram_mb": 1024,
+"base_mhz": 810,
+"boost_mhz": 810,
+"shaders": 48,
+"bandwidth_gbs": 12.8,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Fermi 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA NVS 5100M": {
+"vram_mb": 1024,
+"base_mhz": 550,
+"boost_mhz": 550,
+"shaders": 48,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA Quadro 1000M": {
+"vram_mb": 2000,
+"base_mhz": 700,
+"boost_mhz": 700,
+"shaders": 96,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "DDR3"
+},
+"NVIDIA Quadro 2000": {
+"vram_mb": 1024,
+"base_mhz": 625,
+"boost_mhz": 625,
+"shaders": 192,
+"bandwidth_gbs": 41.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro 2000D": {
+"vram_mb": 1024,
+"base_mhz": 625,
+"boost_mhz": 625,
+"shaders": 192,
+"bandwidth_gbs": 41.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro 2000M": {
+"vram_mb": 2000,
+"base_mhz": 550,
+"boost_mhz": 550,
+"shaders": 192,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "DDR3"
+},
+"NVIDIA Quadro 3000M": {
+"vram_mb": 2000,
+"base_mhz": 450,
+"boost_mhz": 450,
+"shaders": 240,
+"bandwidth_gbs": 80,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro 400": {
+"vram_mb": 512,
+"base_mhz": 450,
+"boost_mhz": 450,
+"shaders": 48,
+"bandwidth_gbs": 12.32,
+"bus_bit": 64,
+"process_nm": 40,
+"architecture": "Tesla 2.0",
+"memory_type": "DDR3"
+},
+"NVIDIA Quadro 4000": {
+"vram_mb": 2000,
+"base_mhz": 475,
+"boost_mhz": 475,
+"shaders": 256,
+"bandwidth_gbs": 89.86,
+"bus_bit": 256,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro 4100": {
+"vram_mb": 2000,
+"base_mhz": 797,
+"boost_mhz": 797,
+"shaders": 1344,
+"bandwidth_gbs": 57.02,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "DDR3"
+},
+"NVIDIA Quadro 5000": {
+"vram_mb": 2500,
+"base_mhz": 513,
+"boost_mhz": 513,
+"shaders": 352,
+"bandwidth_gbs": 120,
+"bus_bit": 320,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro 600": {
+"vram_mb": 1024,
+"base_mhz": 640,
+"boost_mhz": 640,
+"shaders": 96,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "DDR3"
+},
+"NVIDIA Quadro 6000": {
+"vram_mb": 6000,
+"base_mhz": 574,
+"boost_mhz": 574,
+"shaders": 448,
+"bandwidth_gbs": 143.4,
+"bus_bit": 384,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro FX 1700": {
+"vram_mb": 512,
+"base_mhz": 460,
+"boost_mhz": 460,
+"shaders": 32,
+"bandwidth_gbs": 25.6,
+"bus_bit": 256,
+"process_nm": 80,
+"architecture": "Tesla",
+"memory_type": "DDR2"
+},
+"NVIDIA Quadro FX 1800": {
+"vram_mb": 768,
+"base_mhz": 550,
+"boost_mhz": 550,
+"shaders": 64,
+"bandwidth_gbs": 38.4,
+"bus_bit": 192,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA Quadro FX 3700": {
+"vram_mb": 512,
+"base_mhz": 500,
+"boost_mhz": 500,
+"shaders": 112,
+"bandwidth_gbs": 51.2,
+"bus_bit": 256,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA Quadro FX 380": {
+"vram_mb": 256,
+"base_mhz": 450,
+"boost_mhz": 450,
+"shaders": 16,
+"bandwidth_gbs": 22.4,
+"bus_bit": 128,
+"process_nm": 65,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA Quadro FX 3800": {
+"vram_mb": 1024,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 192,
+"bandwidth_gbs": 51.2,
+"bus_bit": 256,
+"process_nm": 55,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA Quadro FX 4600": {
+"vram_mb": 768,
+"base_mhz": 500,
+"boost_mhz": 500,
+"shaders": 96,
+"bandwidth_gbs": 67.2,
+"bus_bit": 384,
+"process_nm": 90,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA Quadro FX 4800": {
+"vram_mb": 1536,
+"base_mhz": 602,
+"boost_mhz": 602,
+"shaders": 192,
+"bandwidth_gbs": 76.8,
+"bus_bit": 384,
+"process_nm": 55,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA Quadro FX 5600": {
+"vram_mb": 1536,
+"base_mhz": 600,
+"boost_mhz": 600,
+"shaders": 128,
+"bandwidth_gbs": 76.8,
+"bus_bit": 384,
+"process_nm": 90,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA Quadro FX 570": {
+"vram_mb": 256,
+"base_mhz": 460,
+"boost_mhz": 460,
+"shaders": 16,
+"bandwidth_gbs": 12.8,
+"bus_bit": 128,
+"process_nm": 80,
+"architecture": "Tesla",
+"memory_type": "DDR2"
+},
+"NVIDIA Quadro FX 580": {
+"vram_mb": 512,
+"base_mhz": 450,
+"boost_mhz": 450,
+"shaders": 32,
+"bandwidth_gbs": 25.6,
+"bus_bit": 128,
+"process_nm": 55,
+"architecture": "Tesla",
+"memory_type": "GDDR3"
+},
+"NVIDIA Quadro FX 5800": {
+"vram_mb": 4000,
+"base_mhz": 610,
+"boost_mhz": 610,
+"shaders": 240,
+"bandwidth_gbs": 102.4,
+"bus_bit": 512,
+"process_nm": 55,
+"architecture": "Tesla 2.0",
+"memory_type": "GDDR3"
+},
+"NVIDIA Quadro K1100M": {
+"vram_mb": 2000,
+"base_mhz": 706,
+"boost_mhz": 706,
+"shaders": 384,
+"bandwidth_gbs": 44.8,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro K1200": {
+"vram_mb": 4000,
+"base_mhz": 1058,
+"boost_mhz": 1124,
+"shaders": 512,
+"bandwidth_gbs": 80,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro K2000D": {
+"vram_mb": 2000,
+"base_mhz": 954,
+"boost_mhz": 954,
+"shaders": 384,
+"bandwidth_gbs": 64,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro K2100M": {
+"vram_mb": 2000,
+"base_mhz": 667,
+"boost_mhz": 667,
+"shaders": 576,
+"bandwidth_gbs": 48.13,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro K2200": {
+"vram_mb": 4000,
+"base_mhz": 1046,
+"boost_mhz": 1124,
+"shaders": 640,
+"bandwidth_gbs": 80.19,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro K3100M": {
+"vram_mb": 4000,
+"base_mhz": 706,
+"boost_mhz": 706,
+"shaders": 768,
+"bandwidth_gbs": 102.4,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro K4000": {
+"vram_mb": 3000,
+"base_mhz": 810,
+"boost_mhz": 810,
+"shaders": 768,
+"bandwidth_gbs": 134.8,
+"bus_bit": 192,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro K420": {
+"vram_mb": 1024,
+"base_mhz": 876,
+"boost_mhz": 876,
+"shaders": 192,
+"bandwidth_gbs": 28.51,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "DDR3"
+},
+"NVIDIA Quadro K4200": {
+"vram_mb": 4000,
+"base_mhz": 771,
+"boost_mhz": 784,
+"shaders": 1344,
+"bandwidth_gbs": 172.8,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro K600": {
+"vram_mb": 1024,
+"base_mhz": 876,
+"boost_mhz": 876,
+"shaders": 192,
+"bandwidth_gbs": 28.51,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "DDR3"
+},
+"NVIDIA Quadro K6000": {
+"vram_mb": 12000,
+"base_mhz": 797,
+"boost_mhz": 902,
+"shaders": 2880,
+"bandwidth_gbs": 288.4,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "Kepler",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro K610M": {
+"vram_mb": 1024,
+"base_mhz": 980,
+"boost_mhz": 980,
+"shaders": 192,
+"bandwidth_gbs": 20.8,
+"bus_bit": 64,
+"process_nm": 28,
+"architecture": "Kepler 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro K620": {
+"vram_mb": 2000,
+"base_mhz": 1058,
+"boost_mhz": 1124,
+"shaders": 384,
+"bandwidth_gbs": 28.8,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "DDR3"
+},
+"NVIDIA Quadro M2000M": {
+"vram_mb": 4000,
+"base_mhz": 1029,
+"boost_mhz": 1098,
+"shaders": 640,
+"bandwidth_gbs": 80.19,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro M4000": {
+"vram_mb": 8000,
+"base_mhz": 773,
+"boost_mhz": 773,
+"shaders": 1664,
+"bandwidth_gbs": 192.3,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Maxwell 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro M5000": {
+"vram_mb": 8000,
+"base_mhz": 861,
+"boost_mhz": 1038,
+"shaders": 2048,
+"bandwidth_gbs": 211.6,
+"bus_bit": 256,
+"process_nm": 28,
+"architecture": "Maxwell 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro M6000": {
+"vram_mb": 12000,
+"base_mhz": 988,
+"boost_mhz": 1114,
+"shaders": 3072,
+"bandwidth_gbs": 317.4,
+"bus_bit": 384,
+"process_nm": 28,
+"architecture": "Maxwell 2.0",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro M620 Mobile": {
+"vram_mb": 2000,
+"base_mhz": 756,
+"boost_mhz": 977,
+"shaders": 512,
+"bandwidth_gbs": 80.19,
+"bus_bit": 128,
+"process_nm": 28,
+"architecture": "Maxwell",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro NVS 290": {
+"vram_mb": 256,
+"base_mhz": 459,
+"boost_mhz": 459,
+"shaders": 16,
+"bandwidth_gbs": 6.4,
+"bus_bit": 64,
+"process_nm": 80,
+"architecture": "Tesla",
+"memory_type": "DDR2"
+},
+"NVIDIA Quadro P1000": {
+"vram_mb": 4000,
+"base_mhz": 1266,
+"boost_mhz": 1480,
+"shaders": 640,
+"bandwidth_gbs": 80.19,
+"bus_bit": 128,
+"process_nm": 14,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro P2000": {
+"vram_mb": 5000,
+"base_mhz": 1076,
+"boost_mhz": 1480,
+"shaders": 1024,
+"bandwidth_gbs": 140.2,
+"bus_bit": 160,
+"process_nm": 16,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro P400": {
+"vram_mb": 2000,
+"base_mhz": 1228,
+"boost_mhz": 1252,
+"shaders": 256,
+"bandwidth_gbs": 32.06,
+"bus_bit": 64,
+"process_nm": 14,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro P4000": {
+"vram_mb": 8000,
+"base_mhz": 1202,
+"boost_mhz": 1480,
+"shaders": 1792,
+"bandwidth_gbs": 243.3,
+"bus_bit": 256,
+"process_nm": 16,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro P4200 Mobile": {
+"vram_mb": 8000,
+"base_mhz": 1227,
+"boost_mhz": 1647,
+"shaders": 2304,
+"bandwidth_gbs": 192.3,
+"bus_bit": 256,
+"process_nm": 16,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro P5000 Mobile": {
+"vram_mb": 16000,
+"base_mhz": 1278,
+"boost_mhz": 1582,
+"shaders": 2048,
+"bandwidth_gbs": 192.3,
+"bus_bit": 256,
+"process_nm": 16,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro P600": {
+"vram_mb": 2000,
+"base_mhz": 1329,
+"boost_mhz": 1557,
+"shaders": 384,
+"bandwidth_gbs": 64.13,
+"bus_bit": 128,
+"process_nm": 14,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro P620": {
+"vram_mb": 2000,
+"base_mhz": 1266,
+"boost_mhz": 1354,
+"shaders": 512,
+"bandwidth_gbs": 80.13,
+"bus_bit": 128,
+"process_nm": 14,
+"architecture": "Pascal",
+"memory_type": "GDDR5"
+},
+"NVIDIA Quadro RTX 4000": {
+"vram_mb": 8000,
+"base_mhz": 1005,
+"boost_mhz": 1545,
+"shaders": 2304,
+"bandwidth_gbs": 416,
+"bus_bit": 256,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA Quadro RTX 5000": {
+"vram_mb": 16000,
+"base_mhz": 1620,
+"boost_mhz": 1815,
+"shaders": 3072,
+"bandwidth_gbs": 448,
+"bus_bit": 256,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA Quadro RTX 6000": {
+"vram_mb": 24000,
+"base_mhz": 1440,
+"boost_mhz": 1770,
+"shaders": 4608,
+"bandwidth_gbs": 672,
+"bus_bit": 384,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA TITAN RTX": {
+"vram_mb": 24000,
+"base_mhz": 1350,
+"boost_mhz": 1770,
+"shaders": 4608,
+"bandwidth_gbs": 672,
+"bus_bit": 384,
+"process_nm": 12,
+"architecture": "Turing",
+"memory_type": "GDDR6"
+},
+"NVIDIA TITAN V": {
+"vram_mb": 12000,
+"base_mhz": 1200,
+"boost_mhz": 1455,
+"shaders": 5120,
+"bandwidth_gbs": 651.3,
+"bus_bit": 3072,
+"process_nm": 12,
+"architecture": "Volta",
+"memory_type": "HBM2"
+},
+"NVIDIA TITAN Xp": {
+"vram_mb": 12000,
+"base_mhz": 1405,
+"boost_mhz": 1582,
+"shaders": 3840,
+"bandwidth_gbs": 547.6,
+"bus_bit": 384,
+"process_nm": 16,
+"architecture": "Pascal",
+"memory_type": "GDDR5X"
+},
+"NVIDIA Tesla C2050": {
+"vram_mb": 3000,
+"base_mhz": 574,
+"boost_mhz": 574,
+"shaders": 448,
+"bandwidth_gbs": 144,
+"bus_bit": 384,
+"process_nm": 40,
+"architecture": "Fermi",
+"memory_type": "GDDR5"
+}
+}
+}

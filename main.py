@@ -25,6 +25,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
+import community
 import factors
 import predictions
 from db import (
@@ -781,11 +782,20 @@ def estimates_for(version: int, c: DB, u: User):
     rows = c.execute(
         estimates.select().where(estimates.c.version == version)
     ).mappings()
+    library = c.execute(
+        s.select(games.c.id, games.c.title).where(visible_games(u))
+    ).mappings()
     return {
         "enabled": predictions.enabled(),
         "items": [dict(row) for row in rows],
         "matches": matches(c, spec),
+        "community": community.estimates(spec, library),
     }
+
+
+@app.get("/api/method")
+def method(u: User):
+    return community.method()
 
 
 @app.post("/api/estimates")
@@ -806,6 +816,15 @@ def estimate(data: EstimateRequest, c: DB, u: User):
     ids.difference_update(
         r["game"] for r in matches(c, spec) if r["preset"] == data.preset
     )
+    if data.game is None:
+        # Library requests keep AI for games without player reports. Selecting one
+        # game still asks for a second opinion.
+        rows = c.execute(
+            s.select(games.c.id, games.c.title).where(games.c.id.in_(ids))
+        ).all()
+        ids.difference_update(
+            r.id for r in rows if community.estimate(spec, r.title, data.preset)
+        )
     existing = c.execute(
         estimates.select().where(
             estimates.c.version == data.version,

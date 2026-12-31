@@ -283,5 +283,45 @@
     "title": "Assassin's Creed Shadows",
     "url": "https://store.steampowered.com/search/?term=Assassins+Creed+Shadows",
     "category": "Far Cry & Assassin's Creed"
+  },
+  {
+    "title": "League of Legends",
+    "url": "https://www.leagueoflegends.com/",
+    "category": "Competitive Multiplayer & Shooters"
+  },
+  {
+    "title": "Dota 2",
+    "url": "https://store.steampowered.com/app/570/Dota_2/",
+    "category": "Competitive Multiplayer & Shooters"
+  },
+  {
+    "title": "PUBG: BATTLEGROUNDS",
+    "url": "https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/",
+    "category": "Competitive Multiplayer & Shooters"
+  },
+  {
+    "title": "World of Tanks",
+    "url": "https://worldoftanks.com/",
+    "category": "Competitive Multiplayer & Shooters"
+  },
+  {
+    "title": "Rocket League",
+    "url": "https://www.rocketleague.com/",
+    "category": "Competitive Multiplayer & Shooters"
+  },
+  {
+    "title": "Battlefield 1",
+    "url": "https://store.steampowered.com/app/1238840/Battlefield_1/",
+    "category": "Competitive Multiplayer & Shooters"
+  },
+  {
+    "title": "Battlefield 4",
+    "url": "https://store.steampowered.com/app/1238860/Battlefield_4/",
+    "category": "Competitive Multiplayer & Shooters"
+  },
+  {
+    "title": "ARK: Survival Evolved",
+    "url": "https://store.steampowered.com/app/346110/ARK_Survival_Evolved/",
+    "category": "Competitive Multiplayer & Shooters"
   }
 ]

@@ -85,8 +85,8 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [5. Hardware and PC management](#5-hardware-and-pc-management) | 39 | 11 |
 | [6. Hardware database](#6-hardware-database) | 20 | 0 |
 | [7. Game database and universal game URL importer](#7-game-database-and-universal-game-url-importer) | 29 | 0 |
-| [8. Automated benchmark research engine](#8-automated-benchmark-research-engine) | 41 | 0 |
-| [9. FPS estimation engine](#9-fps-estimation-engine) | 20 | 16 |
+| [8. Automated benchmark research engine](#8-automated-benchmark-research-engine) | 37 | 4 |
+| [9. FPS estimation engine](#9-fps-estimation-engine) | 13 | 23 |
 | [10. Advanced dashboard](#10-advanced-dashboard) | 28 | 4 |
 | [11. Advanced graphs and visualisations](#11-advanced-graphs-and-visualisations) | 22 | 0 |
 | [12. Admin dashboard](#12-admin-dashboard) | 30 | 7 |
@@ -99,7 +99,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [19. Security and reliability](#19-security-and-reliability) | 11 | 4 |
 | [20. Performance and scalability](#20-performance-and-scalability) | 12 | 0 |
 | [21. Initial hardware and game data](#21-initial-hardware-and-game-data) | 3 | 35 |
-| [22. Testing and quality assurance](#22-testing-and-quality-assurance) | 9 | 6 |
+| [22. Testing and quality assurance](#22-testing-and-quality-assurance) | 8 | 7 |
 | [23. Development workflow and deliverables](#23-development-workflow-and-deliverables) | 22 | 2 |
 | [24. Advanced security, privacy and protection requirements](#24-advanced-security-privacy-and-protection-requirements) | 56 | 17 |
 | [25. Data integrity, provenance and benchmark trust](#25-data-integrity-provenance-and-benchmark-trust) | 42 | 0 |
@@ -417,7 +417,7 @@ Records can be entered manually. Automated source discovery and verification are
 - [ ] Published benchmark articles. <!-- plan:300 -->
 - [ ] Hardware review websites. <!-- plan:301 -->
 - [ ] Gaming performance databases. <!-- plan:302 -->
-- [ ] Public benchmark datasets. <!-- plan:303 -->
+- [x] Public benchmark datasets. <!-- plan:303 -->
 - [ ] Community benchmark submissions. <!-- plan:304 -->
 - [ ] Official system requirements. <!-- plan:305 -->
 - [ ] Independent hardware testing. <!-- plan:306 -->
@@ -458,11 +458,11 @@ Records can be entered manually. Automated source discovery and verification are
 - [ ] Source publication date. <!-- plan:348 -->
 - [ ] Research date. <!-- plan:349 -->
 - [ ] Benchmark methodology. <!-- plan:350 -->
-- [ ] Confidence rating. <!-- plan:351 -->
-- [ ] Whether the result is measured or estimated. <!-- plan:352 -->
+- [x] Confidence rating. <!-- plan:351 -->
+- [x] Whether the result is measured or estimated. <!-- plan:352 -->
 - [ ] Any important hardware differences. <!-- plan:353 -->
 - [ ] Never fabricate benchmark measurements. <!-- plan:355 -->
-- [ ] Never present an estimated FPS value as an actual measured result. <!-- plan:357 -->
+- [x] Never present an estimated FPS value as an actual measured result. <!-- plan:357 -->
 - [ ] If no reliable data exists, display "Insufficient benchmark data". <!-- plan:359 -->
 
 <!-- plan:363 -->
@@ -471,13 +471,13 @@ Records can be entered manually. Automated source discovery and verification are
 
 Matching admin-reviewed tests take precedence. The AI fallback estimates separate CPU and GPU ceilings for the selected game, memory, resolution and preset. Automated evidence retrieval, calibrated confidence, percentile lows and independent accuracy validation remain open.
 
-- [ ] Build a modular performance estimation engine. <!-- plan:365 -->
+- [x] Build a modular performance estimation engine. <!-- plan:365 -->
 
 **Estimation inputs** <!-- plan:367 -->
 
 - [x] CPU performance. <!-- plan:368 -->
 - [x] GPU performance. <!-- plan:369 -->
-- [ ] VRAM capacity. <!-- plan:370 -->
+- [x] VRAM capacity. <!-- plan:370 -->
 - [x] System RAM. <!-- plan:371 -->
 - [ ] RAM configuration. <!-- plan:372 -->
 - [ ] Game engine. <!-- plan:373 -->
@@ -514,11 +514,11 @@ Matching admin-reviewed tests take precedence. The AI fallback estimates separat
 - [ ] Frame generation. <!-- plan:401 -->
 - [ ] Ray tracing. <!-- plan:402 -->
 - [ ] Path tracing. <!-- plan:403 -->
-- [ ] The engine should use real benchmark data as its foundation. <!-- plan:405 -->
-- [ ] Where actual data is unavailable, estimates must be explicitly labelled and have a confidence score. <!-- plan:407 -->
-- [ ] Do not simply multiply GPU benchmark scores to calculate FPS. <!-- plan:409 -->
-- [ ] Do not claim that a CPU/GPU combination has been physically tested when it has not. <!-- plan:411 -->
-- [ ] Keep estimation methodology modular so better algorithms and datasets can be integrated later. <!-- plan:413 -->
+- [x] The engine should use real benchmark data as its foundation. <!-- plan:405 -->
+- [x] Where actual data is unavailable, estimates must be explicitly labelled and have a confidence score. <!-- plan:407 -->
+- [x] Do not simply multiply GPU benchmark scores to calculate FPS. <!-- plan:409 -->
+- [x] Do not claim that a CPU/GPU combination has been physically tested when it has not. <!-- plan:411 -->
+- [x] Keep estimation methodology modular so better algorithms and datasets can be integrated later. <!-- plan:413 -->
 
 <!-- plan:417 -->
 
@@ -954,7 +954,7 @@ Checked PC fields describe the available preset. No personal account data is req
 - [ ] Hardware management. <!-- plan:848 -->
 - [ ] Exercise platform URL import and metadata extraction beyond the tested JSON batch path. <!-- plan:849 -->
 - [x] Benchmark creation. <!-- plan:850 -->
-- [ ] Benchmark confidence. <!-- plan:851 -->
+- [x] Benchmark confidence. <!-- plan:851 -->
 - [ ] Research job scheduling. <!-- plan:852 -->
 - [ ] SSRF protection. <!-- plan:853 -->
 - [ ] Cover API routes and validation failures beyond the existing smoke and isolation tests. <!-- plan:854 -->

@@ -144,18 +144,18 @@ def test_publication_and_private_results(client):
     assert not load()["results"] and not load()["pending"]
     assert post("admin/games", {"title": " sample "}).status_code == 409
     assert post("admin/games", {"title": "New"}).is_success
-    assert post("admin/import", batch).json()["added"] == 57
-    assert post("admin/import", batch).json()["skipped"] == 57
+    assert post("admin/import", batch).json()["added"] == len(batch)
+    assert post("admin/import", batch).json()["skipped"] == len(batch)
     assert post(
         "auth/register", {"username": "third", "password": secrets.token_hex()}
     ).is_success
-    assert len(load()["games"]) == 59 and not load()["results"]
+    assert len(load()["games"]) == len(batch) + 2 and not load()["results"]
     result["version"] = post("pcs", build).json()["version"]
     assert post("results", {**result, "game": second}).status_code == 404
     assert post("results", result).is_success
     assert post("auth/login", alice).is_success
     assert len(load()["results"]) == 1
-    assert len(load()["games"]) == 60
+    assert len(load()["games"]) == len(batch) + 3
 
 
 def test_estimate_queue(client, monkeypatch):
@@ -572,3 +572,34 @@ def test_admin_access_audit(client):
     assert post("admin/users/2/restore", current=owner["password"]).is_success
     assert post("auth/login", **member).is_success
     assert dash()["audit"] == [] and not dash()["admin"]
+
+
+def test_community_estimates_api(client, monkeypatch):
+    def post(path, **body):
+        return client.post("/api/" + path, json=body)
+
+    assert client.get("/api/method").status_code == 401
+    assert post(
+        "auth/register", username="owner", password=secrets.token_hex()
+    ).is_success
+    version = post(
+        "pcs",
+        name="PC",
+        status="Current",
+        cpu="Intel Core i7-6700",
+        gpu="NVIDIA GeForce RTX 2060 6GB",
+        memory="16GB",
+        storage="SSD",
+        motherboard="board",
+        resolution="1920x1080",
+    ).json()["version"]
+    known = post("games", title="Grand Theft Auto V (Legacy)").json()
+    post("games", title="Something New")
+    rows = client.get(f"/api/estimates/{version}").json()["community"]
+    assert {r["game"] for r in rows} == {known} and len(rows) == 4
+    assert client.get("/api/method").json()["validation"]["held_out_pairs"]
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1")
+    monkeypatch.setenv("LLM_API_KEY", secrets.token_hex())
+    # The library request skips covered games. Choosing one still asks the provider.
+    assert post("estimates", version=version).json() == {"queued": 1}
+    assert post("estimates", version=version, game=known).json() == {"queued": 1}
