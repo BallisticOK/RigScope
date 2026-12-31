@@ -13,6 +13,7 @@ import sqlalchemy as s
 from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, Field, StringConstraints
 
+import notices
 from core import DB, Text, User, digest, limit, log_action
 from db import devices, pcs, users, versions
 from portability import Build, Parts
@@ -180,6 +181,13 @@ def sync(
             pending=hardware if changed else s.null(),
         )
     )
+    if changed:
+        parts = ", ".join(
+            f"{k.upper() if len(k) == 3 else k} from {row.hardware[k]} to {hardware[k]}"
+            for k in changed
+        )
+        text = f"{latest(c, row.pc)['name']} has new hardware to confirm: {parts}"
+        notices.tell(c, [row.owner], "devices", f"device:{row.id}", text, "profile")
     return {"changed": changed}
 
 

@@ -10,6 +10,7 @@ import sqlalchemy as s
 from fastapi import HTTPException
 from pydantic import BaseModel, Field, HttpUrl
 
+import notices
 import predictions
 from core import Text, digest, log_action
 from db import benchmarks, changes, findings, games
@@ -123,6 +124,7 @@ def publish(c, u, data, submitter=None):
             409, "This source already covers that game and configuration"
         ) from None
     log_action(c, u, "benchmark.publish", bid)
+    notices.benchmark_published(c, bid, data.game, details, signature, submitter)
     return bid
 
 
@@ -134,6 +136,14 @@ def settle(c, u, fid, state):
     )
     if not changed.rowcount:
         raise HTTPException(409, "Already reviewed")
+    row = c.execute(
+        s.select(findings.c.submitter, findings.c.details, games.c.title)
+        .join(games)
+        .where(findings.c.id == fid)
+    ).one()
+    if row.submitter:
+        text = f"Your {row.title} result of {row.details['fps']:g} FPS was {state}"
+        notices.tell(c, [row.submitter], "library", f"finding:{fid}", text)
 
 
 def approve_automatically(c, fid, game, details):

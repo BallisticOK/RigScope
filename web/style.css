@@ -937,3 +937,77 @@ blockquote {
     scroll-behavior: smooth;
   }
 }
+
+/* Notifications, favourites and removal */
+.bell {
+  position: relative;
+  padding: 12px;
+}
+.bell span {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 22px;
+  padding: 0 4px;
+  color: #111;
+  font: 700 15px/22px var(--display);
+  text-align: center;
+  background: var(--signal);
+}
+.notices {
+  width: min(460px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 24px;
+}
+.notices ul {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.notices li button {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-left: 4px solid transparent;
+}
+.notices li.new button {
+  border-left-color: var(--signal);
+}
+.notices li button:hover {
+  background: var(--page);
+}
+.notices small {
+  display: block;
+  color: var(--muted);
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  color: var(--ink);
+}
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--signal);
+}
+.danger {
+  color: var(--warn);
+  border-color: var(--warn);
+}
+.starred {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 8px;
+  color: #111;
+  line-height: 0;
+  background: var(--signal);
+}

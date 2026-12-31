@@ -9,6 +9,7 @@ import {
   Lock,
   Monitor,
   Search,
+  Star,
   Tags,
   X,
 } from "lucide-react";
@@ -27,6 +28,8 @@ type Props = {
   query: string;
   search: (text: string) => void;
   request: (path: string) => Promise<Feed>;
+  favourites: number[];
+  star: (id: number, on: boolean) => void;
   add: ReactNode;
 };
 const presets = ["Low", "Medium", "High", "Ultra"];
@@ -71,6 +74,8 @@ export function Library({
   query,
   search,
   request,
+  favourites,
+  star,
   add,
 }: Props) {
   const [feed, set] = useState<Feed>();
@@ -113,9 +118,11 @@ export function Library({
         (!category ||
           (category === "private"
             ? g.status !== "global"
-            : category === "steam"
-              ? !!played(g)
-              : g.category === category)) &&
+            : category === "favourite"
+              ? favourites.includes(g.id)
+              : category === "steam"
+                ? !!played(g)
+                : g.category === category)) &&
         `${g.title} ${g.category} ${g.details?.genre ?? ""}`
           .toLowerCase()
           .includes(typed),
@@ -168,6 +175,15 @@ export function Library({
           <Gamepad2 size={16} />
           All
         </button>
+        {favourites.length > 0 && (
+          <button
+            aria-pressed={category === "favourite"}
+            onClick={() => pick("favourite")}
+          >
+            <Star size={16} />
+            Favourites
+          </button>
+        )}
         {categories.map((c) => {
           const { Icon } = look(c);
           return (
@@ -229,6 +245,15 @@ export function Library({
             return (
               <button className="tile" key={g.id} onClick={() => show(g.id)}>
                 <Cover game={g} />
+                {favourites.includes(g.id) && (
+                  <span className="starred">
+                    <Star
+                      size={16}
+                      fill="currentColor"
+                      aria-label="Favourite"
+                    />
+                  </span>
+                )}
                 <div className="fps">
                   {v ? (
                     <>
@@ -295,6 +320,8 @@ export function Library({
           speeds={presets.map((p) => [p, speed(chosen.id, p, own, feed)])}
           pc={build?.spec.name}
           played={played(chosen)}
+          favourite={favourites.includes(chosen.id)}
+          star={(on) => star(chosen.id, on)}
           close={() => show(0)}
         />
       )}
@@ -307,12 +334,16 @@ function GameDialog({
   speeds,
   pc,
   played,
+  favourite,
+  star,
   close,
 }: {
   game: GameRow;
   speeds: [string, Speed | undefined][];
   pc?: string;
   played?: SteamInfo["owned"][string];
+  favourite: boolean;
+  star: (on: boolean) => void;
   close: () => void;
 }) {
   const d = g.details ?? {};
@@ -345,6 +376,10 @@ function GameDialog({
       </button>
       <div className="body">
         <h2>{g.title}</h2>
+        <button aria-pressed={favourite} onClick={() => star(!favourite)}>
+          <Star size={16} fill={favourite ? "currentColor" : "none"} />
+          Favourite
+        </button>
         {d.description && <p>{d.description}</p>}
         <div className="facts">
           {facts.map(

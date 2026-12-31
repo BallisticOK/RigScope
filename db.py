@@ -54,6 +54,8 @@ users = table(
     s.Column("steam_id", s.String),
     s.Column("steam_name", s.String),
     s.Column("steam_synced", s.BigInteger),
+    # Muted notices and favourites. notices.change() is the only writer.
+    field("prefs", s.JSON, server_default="{}"),
     s.Index("uq_users_steam_id", "steam_id", unique=True),
 )
 sessions = table(
@@ -88,6 +90,18 @@ owned = table(
     field("recent", s.BigInteger),
     field("played", s.BigInteger),
     s.UniqueConstraint("owner", "app"),
+)
+notices = table(
+    "notices",
+    ref("owner", "users"),
+    field("kind"),
+    field("key"),
+    field("mark"),
+    field("text"),
+    field("page"),
+    field("created", s.BigInteger),
+    field("seen", s.Boolean, server_default=s.false()),
+    s.UniqueConstraint("owner", "key"),
 )
 pcs = table("pcs", ref("owner", "users"))
 shares = table(

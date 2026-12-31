@@ -20,12 +20,14 @@ from pydantic import (
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
+import accounts
 import analytics
 import community
 import devices
 import evidence
 import factors
 import importer
+import notices
 import portability
 import predictions
 import research
@@ -78,6 +80,7 @@ app.include_router(devices.router)
 app.include_router(submissions.router)
 app.include_router(search.router)
 app.include_router(steam.router)
+app.include_router(notices.router)
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 hasher = PasswordHasher()
 dummy = hasher.hash(secrets.token_hex())
@@ -341,6 +344,51 @@ def change_password(
     return replace_password(request, response, c, account, data.password)
 
 
+def signed_in_recently(c, u, request):
+    expires = c.scalar(
+        s.select(sessions.c.expires).where(
+            sessions.c.owner == u,
+            sessions.c.digest == digest(request.cookies.get(cookie, "")),
+        )
+    )
+    return bool(expires) and expires - 86400 >= time.time() - 900
+
+
+class Farewell(FactorInput):
+    username: str = Field(max_length=64)
+    current: SecretStr | None = Field(default=None, max_length=128)
+
+
+@app.post("/api/account/delete")
+@limit.limit("5/minute")
+def delete_account(
+    request: Request, response: Response, c: DB, u: User, data: Farewell
+):
+    # Administrators wait for each other, so two cannot both leave as the last one.
+    admins = c.scalars(
+        s.select(users.c.id)
+        .where(users.c.admin, users.c.suspended.is_(False))
+        .order_by(users.c.id)
+        .with_for_update()
+    ).all()
+    account = c.execute(users.select().where(users.c.id == u).with_for_update()).one()
+    if data.username.strip().lower() != account.username:
+        raise HTTPException(422, "Type your username to confirm")
+    if account.password:
+        if not data.current:
+            raise HTTPException(422, "Enter your current password")
+        factors.check(c, verify_current(c, u, data, request), data.factor)
+    elif not signed_in_recently(c, u, request):
+        raise HTTPException(
+            403, "Sign out and in with Steam again, then delete the account"
+        )
+    if admins == [u]:
+        raise HTTPException(409, "Make someone else an administrator first")
+    accounts.erase(c, u)
+    response.delete_cookie(cookie, secure=secure, httponly=True)
+    return {"ok": True}
+
+
 class FirstPassword(BaseModel):
     password: SecretStr = Field(min_length=12, max_length=128)
 
@@ -352,15 +400,9 @@ def first_password(
 ):
     """For accounts made with Steam. A recent sign-in replaces the current password."""
     account = c.execute(users.select().where(users.c.id == u).with_for_update()).one()
-    expires = c.scalar(
-        s.select(sessions.c.expires).where(
-            sessions.c.owner == u,
-            sessions.c.digest == digest(request.cookies.get(cookie, "")),
-        )
-    )
     if account.password:
         raise HTTPException(409, "This account already has a password")
-    if not expires or expires - 86400 < time.time() - 900:
+    if not signed_in_recently(c, u, request):
         raise HTTPException(
             403, "Sign out and in with Steam again, then set the password"
         )
@@ -431,6 +473,27 @@ def save(data: portability.Build, c: DB, u: User, pc: int | None = None):
     return {"pc": pc, "version": version}
 
 
+class PcName(BaseModel):
+    name: str = Field(max_length=200)
+
+
+@app.post("/api/pcs/{pc}/delete")
+def delete_pc(pc: int, data: PcName, c: DB, u: User):
+    row = c.execute(
+        s.select(versions.c.spec)
+        .join(pcs)
+        .where(pcs.c.id == pc, pcs.c.owner == u)
+        .order_by(versions.c.id.desc())
+    ).first()
+    if not row:
+        raise HTTPException(404, "PC unavailable")
+    if data.name.strip() != row.spec["name"].strip():
+        raise HTTPException(422, "Type the PC's name to confirm")
+    accounts.remove_pcs(c, u, [pc])
+    log_action(c, u, "pc.delete", pc)
+    return {"ok": True}
+
+
 class Game(BaseModel):
     title: Text
     url: str = Field(default="", max_length=2048)
@@ -472,6 +535,8 @@ def manage_user(
         raise HTTPException(403, "Administrator required")
     factors.check(c, actor, data.factor)
     member = next(r for r in locked if r.id == target)
+    if member.username.startswith(accounts.GONE):
+        raise HTTPException(404, "Account unavailable")
     if action in ("suspend", "restore"):
         if member.suspended == (action == "suspend"):
             raise HTTPException(409, "Account status already changed")
@@ -509,7 +574,9 @@ def create_game(c, u, data, publish=False):
 
 @app.post("/api/games")
 def add_game(data: Game, c: DB, u: User):
-    return create_game(c, u, data)
+    gid = create_game(c, u, data)
+    notices.waiting(c, "games")
+    return gid
 
 
 @app.post("/api/admin/games")
@@ -576,6 +643,11 @@ def review(gid: int, action: Literal["approve", "decline"], c: DB, u: Admin):
     if not changed.rowcount:
         raise HTTPException(409, "Already reviewed")
     log_action(c, u, "game." + action, gid)
+    text = f"{title} is now in the global games list"
+    if not approve:
+        text = f"{title} was not added to the global list. Your private copy stays."
+    owner = c.scalar(s.select(games.c.owner).where(games.c.id == gid))
+    notices.tell(c, [owner], "library", f"game:{gid}", text, "library")
     return {"ok": True}
 
 
@@ -652,7 +724,9 @@ def dashboard(c: DB, u: User, request: Request):
                 users.c.admin,
                 users.c.suspended,
                 (users.c.id == u).label("self"),
-            ).order_by(users.c.username)
+            )
+            .where(~users.c.username.startswith(accounts.GONE))
+            .order_by(users.c.username)
         )
         if admin
         else [],
@@ -706,6 +780,9 @@ def dashboard(c: DB, u: User, request: Request):
         )
         if admin
         else [],
+        "favourites": notices.favourites(
+            c.scalar(s.select(users.c.prefs).where(users.c.id == u))
+        ),
         "display": c.scalar(s.select(users.c.display).where(users.c.id == u)),
         "versions": saved_versions(c, u),
         "games": rows(game_fields.where(visible_games(u)).order_by(games.c.title)),

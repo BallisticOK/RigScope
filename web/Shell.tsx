@@ -7,7 +7,7 @@ import {
 } from "react";
 
 /** The page is kept in the address, so refresh and Back work. */
-const slugs = [
+export const slugs = [
   "overview",
   "library",
   "history",

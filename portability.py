@@ -83,9 +83,9 @@ def export_json(c: DB, u: User, response: Response):
         )
     response.headers["Content-Disposition"] = 'attachment; filename="rigscope.json"'
     account = c.execute(
-        s.select(users.c.username, users.c.display, users.c.steam_id).where(
-            users.c.id == u
-        )
+        s.select(
+            users.c.username, users.c.display, users.c.steam_id, users.c.prefs
+        ).where(users.c.id == u)
     ).one()
     return {
         "format": 1,

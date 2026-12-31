@@ -10,7 +10,7 @@ Snapshot of past work only. Current user instructions and newer commits take pre
 - [plan.md](plan.md) is the 39-section specification. [TODO.md](TODO.md) is the public checklist with a phase overview, per-section counts and source line comments. Keep the counts and checkboxes in sync. Entries overlap and include optional requirements. Counts do not measure product completion.
 - Phase 1 is incomplete despite some later features being live. The user wants continued implementation, frequent progress updates, working deployments and an accurate public TODO. Their highest recent priority is trustworthy FPS estimates for each CPU and GPU combination without requiring users to run tests.
 - FPS accuracy now has a measured baseline. See README and data/README.md. Next steps for accuracy: collect reviewed results for hardware newer than mid-2020, then recalibrate against them. The AI ranges themselves have never been validated.
-- Other major gaps: admin editing of hardware, 4K and upscaling estimates, notifications, PDF reports, agent telemetry and code signing, encrypted off-host backups and the release security review.
+- Other major gaps: admin editing of hardware, 4K and upscaling estimates, saved views, PDF reports, agent telemetry and code signing, encrypted off-host backups and the release security review.
 - Tick items with `uv run tools/todo.py LINE...`, which also refreshes the counts.
 
 ## What works
@@ -35,11 +35,13 @@ Snapshot of past work only. Current user instructions and newer commits take pre
 - steam.py handles Steam OpenID sign-in, linking and owned games. Attempts live in steam_logins, are single use and bound to one browser by a Lax cookie, and return addresses come only from PUBLIC_URL. An empty users.password means Steam-only. The key goes in a header and must never appear in a URL or log. apps holds each title's review state and owned holds private playtime. Admins see owner counts, never names.
 - The interface uses web/style.css with square corners, hairlines, Barlow fonts and one yellow accent. The operator asked for no glass, bubble or generic AI look. web/Shell.tsx has page addresses, the section index and the Ctrl+K menu. Games are shown as cover grids.
 - search.py builds one list of items from everything the account may see and filters it in Python. A filter hides items without that attribute. New kinds must apply reachable() or visible_games(). Keys of sibling React components need a prefix, because PC and version ids can be equal.
+- notices.py holds in-app notifications and users.prefs (muted kinds, favourites). Call notices.tell() with a stable key. The same mark is never repeated, and a new mark replaces the text and makes it unread. Only notices.change() writes prefs. New release dates and app versions are not covered yet.
+- accounts.py deletes PCs and accounts. Published games, approved results and audit entries stay and point at an emptied `deleted#ID` user row. A new table with a user or PC reference must be added there, because SQLite does not enforce foreign keys and PostgreSQL will refuse the deletion.
 - sharing.py manages shared PCs. Use core.owned(..., edit=True) for writes and core.usable_games() when attaching a game to a build, so private titles never cross accounts.
 
 ## Verification
 
-Last local run passed 88 pytest tests, Ruff, build and SQLite migrations. CI repeats them, adds the 7 Playwright tests and PostgreSQL, builds the Compose stack and rehearses a backup and restore. Extraction ran against the real provider in a read-only check. No real article has been published through it yet.
+Last local run passed 98 pytest tests, Ruff, build and SQLite migrations. CI repeats them, adds the 7 Playwright tests and PostgreSQL, builds the Compose stack and rehearses a backup and restore. Extraction ran against the real provider in a read-only check. No real article has been published through it yet.
 
 Run in PowerShell from the repository root. Use a fresh terminal without production variables. The migration check below uses a fresh ignored database.
 

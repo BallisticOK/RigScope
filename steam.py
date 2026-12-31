@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field, SecretStr
 import db
 import evidence
 import factors
+import notices
 import research
 from core import (
     DB,
@@ -395,7 +396,11 @@ def fetch_library(uid):
         ).first()
         if not account:
             raise HTTPException(409, "Connect Steam first")
+        newest = s.select(s.func.max(apps.c.id))
+        before = c.scalar(newest)
         add_apps(c, found.values())
+        if c.scalar(newest) != before:
+            notices.waiting(c, "apps")
         c.execute(owned.delete().where(owned.c.owner == uid))
         rows = [
             {"owner": uid, **{k: v for k, v in g.items() if k != "name"}}
@@ -539,6 +544,7 @@ def review(action: Literal["approve", "decline"], data: Choice, c: DB, u: Admin)
         .with_for_update()
     ).all()
     done = skipped = 0
+    added = []
     for row in rows:
         if action == "approve":
             gid = publish(c, u, row, main.key(row.name))
@@ -548,13 +554,33 @@ def review(action: Literal["approve", "decline"], data: Choice, c: DB, u: Admin)
             url = f"https://store.steampowered.com/app/{row.app}/"
             research.enqueue(c, gid, "metadata", url, delay=done * 2)
             log_action(c, u, "game.steam", gid)
+            added.append(row)
         c.execute(
             apps.update()
             .where(apps.c.id == row.id)
             .values(state="approved" if action == "approve" else "declined")
         )
         done += 1
+    tell_owners(c, added)
     return {"done": done, "skipped": skipped}
+
+
+def tell_owners(c, added):
+    """One notice per account for a whole review, however many titles it covered."""
+    names = {row.app: row.name for row in added}
+    mine = {}
+    for row in c.execute(
+        s.select(owned.c.owner, owned.c.app)
+        .where(owned.c.app.in_(names))
+        .order_by(owned.c.minutes.desc())
+    ):
+        mine.setdefault(row.owner, []).append(row.app)
+    for owner, found in mine.items():
+        text = f"{names[found[0]]} from your Steam library is now in the games list"
+        if len(found) > 1:
+            more = notices.count(len(found) - 1, "more Steam game")
+            text = f"{names[found[0]]} and {more} of yours are now in the games list"
+        notices.tell(c, [owner], "library", f"steam:{min(found)}", text, "library")
 
 
 def publish(c, u, row, key):

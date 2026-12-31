@@ -117,6 +117,8 @@ Pages are fetched only from public addresses. Every redirect is resolved and che
 
 **Profile → Your data** exports everything as JSON or results as CSV, and imports PCs from an export.
 
+The same page deletes an account after you type your username and password. Published games and approved results stay without your name, and server backups keep a copy until they are replaced. **Overview → Delete this PC** removes one PC. The bell in the header lists news, and **Profile → Notifications** chooses which kinds you get.
+
 See TODO.md for outstanding requirements.
 
 ## Game administration

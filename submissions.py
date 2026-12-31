@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field, StringConstraints
 
 import community
 import evidence
+import notices
 from core import DB, Text, User, limit
 from db import findings, games, pcs, results, versions
 
@@ -118,6 +119,7 @@ def submit(request: Request, data: Submission, c: DB, u: User):
             kind="Reported measurement",
         )
     )
+    notices.waiting(c, "findings")
     return {"id": fid}
 
 

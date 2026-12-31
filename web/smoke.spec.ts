@@ -25,8 +25,12 @@ test("save and reopen build", async ({ page }) => {
   await page.getByRole("button", { name: /^42 FPS.*Rust/ }).click();
   const details = page.getByRole("dialog", { name: "Rust" });
   await expect(details.getByText("Your result")).toBeVisible();
+  await details.getByRole("button", { name: "Favourite" }).click();
   await details.getByRole("button", { name: "Close" }).click();
   await expect(details).toHaveCount(0);
+  await page.getByRole("button", { name: "Favourites", exact: true }).click();
+  await expect(page.getByText(/^1 game,/)).toBeVisible();
+  await page.getByRole("button", { name: "All", exact: true }).click();
   await page.getByLabel("Search games").fill("nothing");
   await expect(page.getByText("No games match this view.")).toBeVisible();
   await page.getByRole("button", { name: "Search", exact: true }).click();
@@ -131,7 +135,9 @@ test("change password and recover with a saved code", async ({ page }) => {
   await fill("Confirm new password", second);
   await click("Change password");
   await expect(page.getByRole("status")).toContainText("Password changed");
-  await page.locator("input[name=current]").last().fill(second);
+  await page
+    .locator('form[data-path="account/recovery"] input[name=current]')
+    .fill(second);
   await click("Generate recovery code");
   const code = await page.locator(".recovery code").innerText();
   await click("I saved my code");
@@ -283,9 +289,10 @@ test("share a PC and revoke access", async ({ page, browser }) => {
   const headers = { "X-RigScope": "1" };
   const guest = await (await browser.newContext()).newPage();
   const names = [0, 1].map(() => randomUUID().slice(0, 16));
+  const password = randomUUID();
   for (const [i, tab] of [page, guest].entries())
     await tab.request.post(root + "/api/auth/register", {
-      data: { username: names[i], password: randomUUID() },
+      data: { username: names[i], password },
       headers,
     });
   await page.goto(root);
@@ -298,6 +305,15 @@ test("share a PC and revoke access", async ({ page, browser }) => {
   await expect(page.getByRole("status").first()).toContainText("Access saved");
   await guest.goto(root);
   await expect(guest.getByText("Shared by " + names[0])).toBeVisible();
+  await guest.getByRole("button", { name: "Notifications, 1 new" }).click();
+  await expect(
+    guest.getByText(`${names[0]} lets you view Main Gaming PC`),
+  ).toBeVisible();
+  await guest.screenshot({ path: "test-results/notices.png" });
+  await guest.getByRole("button", { name: "Close" }).click();
+  await expect(
+    guest.getByRole("button", { name: "Notifications", exact: true }),
+  ).toBeVisible();
   await expect(guest.getByRole("button", { name: "Upgrade PC" })).toHaveCount(
     0,
   );
@@ -305,6 +321,16 @@ test("share a PC and revoke access", async ({ page, browser }) => {
   await expect(page.getByText("Share this PC (0)")).toBeVisible();
   await guest.reload();
   await expect(guest.getByText("Start with your PC")).toBeVisible();
+  await page.getByText("Delete this PC").click();
+  await page.getByLabel(/to confirm/).fill("Main Gaming PC");
+  await page.getByRole("button", { name: "Delete PC", exact: true }).click();
+  await expect(page.getByText("Start with your PC")).toBeVisible();
+  await page.getByRole("button", { name: "Profile", exact: true }).click();
+  await page.getByText("Permanently delete my account").click();
+  await page.getByLabel(/to confirm/).fill(names[0]);
+  await page.getByLabel("Password for account deletion").fill(password);
+  await page.getByRole("button", { name: "Delete my account" }).click();
+  await expect(page.getByText("Welcome back")).toBeVisible();
 });
 
 test("connect a PC with the companion app", async ({ page }) => {

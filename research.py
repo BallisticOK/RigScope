@@ -23,6 +23,7 @@ import evidence
 import fetch
 import importer
 import lookup
+import notices
 import predictions
 from db import benchmarks, findings, games, runs, settings
 
@@ -309,6 +310,8 @@ async def read_page(run, options):
                 kept += 1
                 if options["auto"] and found[1] >= AUTO_SCORE:
                     evidence.approve_automatically(c, fid, run.game, found[0])
+            if kept:
+                notices.waiting(c, "findings")
     return f"{kept} new results kept from {seen} proposed"
 
 
@@ -459,6 +462,15 @@ def finish(run, state, note, delay):
             .where(runs.c.id == run.id, runs.c.state == "running")
             .values(state=state, progress=note[:300], updated=t, due=t + delay)
         )
+        # Sites that refuse to be read are normal, so single pages stay quiet.
+        if state != "failed" or run.kind == "page":
+            return
+        text = f"Research for {run.title} failed: {note[:200]}"
+        key = f"run:{run.kind}:{run.game}"
+        if run.requester:
+            notices.tell(c, [run.requester], "research", key, text, "library", run.id)
+        else:
+            notices.tell(c, notices.administrators(c), "research", key, text, "admin")
 
 
 def schedule():

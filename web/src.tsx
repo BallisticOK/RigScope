@@ -21,6 +21,7 @@ import {
   ChartColumn,
   MemoryStick,
   HardDrive,
+  Star,
 } from "lucide-react";
 import "@fontsource/barlow/400.css";
 import "@fontsource/barlow/600.css";
@@ -28,7 +29,7 @@ import "@fontsource/barlow-condensed/500.css";
 import "@fontsource/barlow-condensed/700.css";
 import "./style.css";
 import { Forecast, BenchmarkAdmin, type Reviewed } from "./Forecast";
-import { Palette, Sections, usePage, type Command } from "./Shell";
+import { Palette, Sections, slugs, usePage, type Command } from "./Shell";
 import {
   outcomes,
   SteamAdmin,
@@ -38,6 +39,8 @@ import {
 } from "./Steam";
 import type { SteamInfo } from "./steamInfo";
 import { Library } from "./Library";
+import { Announce, Notices, NoticeSettings } from "./Notices";
+import { DeleteAccount, DeletePc } from "./Removal";
 import { SearchPage } from "./Search";
 import { Submissions } from "./Submissions";
 import {
@@ -342,6 +345,7 @@ type Member = {
   suspended: boolean;
   self: boolean;
 };
+type Favourites = { games: number[]; pcs: number[] };
 type Dashboard = {
   members: Member[];
   audit: {
@@ -361,6 +365,7 @@ type Dashboard = {
   admin: boolean;
   pending: Game[];
   display: string;
+  favourites: Favourites;
   versions: Snapshot[];
   games: Game[];
   hardware: { model: string; category: string }[];
@@ -1056,8 +1061,21 @@ function App() {
       })
       .catch(() => {});
   }, [data?.username]);
-  const current =
-    data?.versions.find((v) => v.id === chosen) ?? data?.versions[0];
+  // Favourite PCs come first, so one of them opens by default.
+  const latest = latestOf(data?.versions ?? []).sort(
+    (a, b) =>
+      Number(data!.favourites.pcs.includes(b.pc)) -
+      Number(data!.favourites.pcs.includes(a.pc)),
+  );
+  const current = data?.versions.find((v) => v.id === chosen) ?? latest[0];
+  const star = async (kind: keyof Favourites, id: number, on: boolean) => {
+    try {
+      const favourites = await request("favourites", { kind, id, on });
+      set((old) => old && { ...old, favourites });
+    } catch (e) {
+      warn((e as Error).message);
+    }
+  };
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -1219,7 +1237,6 @@ function App() {
         </section>
       </main>
     );
-  const latest = latestOf(data.versions);
   const history = data.versions.filter((v) => v.pc === current?.pc);
   const records = data.results.filter((r) => r.version === current?.id);
   const visible = records.filter((r) => filter === "All" || r.kind === filter);
@@ -1323,6 +1340,14 @@ function App() {
             ))}
           </select>
           {add("Add PC")}
+          <Notices
+            key={data.username}
+            request={request}
+            visit={(slug) => {
+              reload().catch((e) => warn(e.message));
+              go(Math.max(0, slugs.indexOf(slug)));
+            }}
+          />
         </div>
       </header>
       <main>
@@ -1362,6 +1387,26 @@ function App() {
                           Return to latest
                         </button>
                       )}
+                      <button
+                        aria-pressed={data.favourites.pcs.includes(current.pc)}
+                        onClick={() =>
+                          star(
+                            "pcs",
+                            current.pc,
+                            !data.favourites.pcs.includes(current.pc),
+                          )
+                        }
+                      >
+                        <Star
+                          size={16}
+                          fill={
+                            data.favourites.pcs.includes(current.pc)
+                              ? "currentColor"
+                              : "none"
+                          }
+                        />
+                        Favourite PC
+                      </button>
                       {history.length > 1 && (
                         <button onClick={() => go(2)}>Compare versions</button>
                       )}
@@ -1463,6 +1508,18 @@ function App() {
                     reload={async () => {
                       choose(0);
                       set(await request("dashboard"));
+                    }}
+                  />
+                )}
+                {current && !current.shared && (
+                  <DeletePc
+                    key={`delete-${current.pc}`}
+                    pc={current.pc}
+                    name={history[0].spec.name}
+                    request={request}
+                    done={async () => {
+                      choose(0);
+                      await reload();
                     }}
                   />
                 )}
@@ -1576,6 +1633,7 @@ function App() {
                   "Members",
                   <AccessPanel data={data} request={request} reload={reload} />,
                 ],
+                ["Announcement", <Announce request={request} />],
               ]}
             />
           )}
@@ -1588,6 +1646,8 @@ function App() {
               query={query}
               search={search}
               request={request}
+              favourites={data.favourites.games}
+              star={(id, on) => star("games", id, on)}
               add={add("Add game")}
             />
           )}
@@ -1707,9 +1767,23 @@ function App() {
                       reload={reload}
                     />,
                   ],
+                  ["Notifications", <NoticeSettings request={request} />],
                   [
                     "Your data",
-                    <DataTools request={request} reload={reload} />,
+                    <>
+                      <DataTools request={request} reload={reload} />
+                      <DeleteAccount
+                        username={data.username}
+                        password={data.password}
+                        factor={data.mfa && <FactorField />}
+                        request={request}
+                        done={async () => {
+                          go(0);
+                          choose(0);
+                          await reload();
+                        }}
+                      />
+                    </>,
                   ],
                 ].filter(Boolean) as [string, ReactNode][]
               }

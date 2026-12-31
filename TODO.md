@@ -107,11 +107,11 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | [26. Windows RigScope Agent](#26-windows-rigscope-agent) | 9 | 44 |
 | [27. Optional real benchmark collection](#27-optional-real-benchmark-collection) | 6 | 18 |
 | [28. Smart hardware upgrade recommendations](#28-smart-hardware-upgrade-recommendations) | 19 | 1 |
-| [29. Smart notifications and alerts](#29-smart-notifications-and-alerts) | 16 | 0 |
+| [29. Smart notifications and alerts](#29-smart-notifications-and-alerts) | 5 | 11 |
 | [30. Backup, recovery and disaster protection](#30-backup-recovery-and-disaster-protection) | 14 | 0 |
 | [31. Monitoring and operational health](#31-monitoring-and-operational-health) | 19 | 0 |
 | [32. External integration and plugin architecture](#32-external-integration-and-plugin-architecture) | 17 | 1 |
-| [33. Advanced search, saved views and personalisation](#33-advanced-search-saved-views-and-personalisation) | 16 | 0 |
+| [33. Advanced search, saved views and personalisation](#33-advanced-search-saved-views-and-personalisation) | 14 | 2 |
 | [34. Future feature architecture](#34-future-feature-architecture) | 20 | 1 |
 | [35. UI/UX finishing requirements](#35-uiux-finishing-requirements) | 25 | 1 |
 | [36. Final security and delivery requirements](#36-final-security-and-delivery-requirements) | 33 | 0 |
@@ -1323,28 +1323,28 @@ These checks apply to current features and must be repeated for new endpoints. C
 
 ## 29. Smart notifications and alerts
 
-- [ ] Create a notification system. <!-- plan:1261 -->
+- [x] Create a notification system. <!-- plan:1261 -->
 
 **Notify users about** <!-- plan:1263 -->
 
-- [ ] New benchmark discoveries. <!-- plan:1264 -->
-- [ ] Updated FPS estimates. <!-- plan:1265 -->
+- [x] New benchmark discoveries. <!-- plan:1264 -->
+- [x] Updated FPS estimates. <!-- plan:1265 -->
 - [ ] New game releases. <!-- plan:1266 -->
-- [ ] Failed research jobs. <!-- plan:1267 -->
-- [ ] Hardware changes detected by RigScope Agent. <!-- plan:1268 -->
-- [ ] Shared PC access changes. <!-- plan:1269 -->
+- [x] Failed research jobs. <!-- plan:1267 -->
+- [x] Hardware changes detected by RigScope Agent. <!-- plan:1268 -->
+- [x] Shared PC access changes. <!-- plan:1269 -->
 - [ ] New application versions. <!-- plan:1270 -->
-- [ ] Scheduled maintenance. <!-- plan:1271 -->
-- [ ] Allow users to configure notification preferences. <!-- plan:1273 -->
-- [ ] Support in-app notifications first. <!-- plan:1275 -->
+- [x] Scheduled maintenance. <!-- plan:1271 -->
+- [x] Allow users to configure notification preferences. <!-- plan:1273 -->
+- [x] Support in-app notifications first. <!-- plan:1275 -->
 
 **Optional future integrations** <!-- plan:1277 -->
 
 - [ ] Discord webhooks. <!-- plan:1278 -->
 - [ ] Email. <!-- plan:1279 -->
 - [ ] Other notification providers. <!-- plan:1280 -->
-- [ ] Allow users to disable individual notification categories. <!-- plan:1282 -->
-- [ ] Do not send repeated notifications for unchanged information. <!-- plan:1284 -->
+- [x] Allow users to disable individual notification categories. <!-- plan:1282 -->
+- [x] Do not send repeated notifications for unchanged information. <!-- plan:1284 -->
 
 <!-- plan:1288 -->
 
@@ -1443,8 +1443,8 @@ These checks apply to current features and must be repeated for new endpoints. C
 **Support** <!-- plan:1390 -->
 
 - [ ] Saved filters. <!-- plan:1391 -->
-- [ ] Favourite games. <!-- plan:1392 -->
-- [ ] Favourite PCs. <!-- plan:1393 -->
+- [x] Favourite games. <!-- plan:1392 -->
+- [x] Favourite PCs. <!-- plan:1393 -->
 - [ ] Custom dashboard layouts. <!-- plan:1394 -->
 - [ ] Configurable chart preferences. <!-- plan:1395 -->
 - [ ] Light and dark themes. <!-- plan:1396 -->

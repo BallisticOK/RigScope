@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 import db
 import lookup
+import notices
 from db import estimates as jobs
 from db import games, pcs, versions
 
@@ -404,6 +405,35 @@ def save_batch(rows, predictions, prior):
                 .where(jobs.c.id == row.id, jobs.c.state == "queued")
                 .values(state=state, prediction=value or {}, updated=int(time.time()))
             )
+        report(c, rows)
+
+
+def report(c, rows):
+    """Tell the owner once nothing of the request is left in the queue."""
+    batch = s.select(jobs.c.version, jobs.c.preset).where(
+        jobs.c.id.in_([r.id for r in rows])
+    )
+    for version, preset in c.execute(batch.distinct()).all():
+        states = dict(
+            c.execute(
+                s.select(jobs.c.state, s.func.count())
+                .where(jobs.c.version == version, jobs.c.preset == preset)
+                .group_by(jobs.c.state)
+            ).all()
+        )
+        build = c.execute(
+            s.select(versions.c.spec, pcs.c.owner)
+            .join(pcs)
+            .where(versions.c.id == version)
+        ).first()
+        if states.get("queued") or not states or not build:
+            continue
+        ready = notices.count(states.get("ready", 0), "FPS estimate")
+        text = f"{build.spec['name']} at {preset}: {ready} ready"
+        if missing := states.get("unknown", 0) + states.get("failed", 0):
+            text += f", {notices.count(missing, 'game')} without one"
+        key = f"estimates:{version}:{preset}"
+        notices.tell(c, [build.owner], "estimates", key, text, "library")
 
 
 async def worker():
