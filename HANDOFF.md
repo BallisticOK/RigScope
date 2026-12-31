@@ -1,15 +1,16 @@
 # RigScope handoff for Claude and Codex
 
-Development snapshot from 2026-12-30.
+Development snapshot from 2026-12-31.
 Snapshot of past work only. Current user instructions and newer commits take precedence.
 
 ## Resume here
 
-- Last verified application release [e25d35e](https://github.com/BallisticOK/RigScope/commit/e25d35e4c4a5fac48ce055e62c4681b2fac44caa). Check the current branch and recent commits before resuming.
+- Last **deployed** release is [e25d35e](https://github.com/BallisticOK/RigScope/commit/e25d35e4c4a5fac48ce055e62c4681b2fac44caa). Everything after it on main is tested but not deployed, including migration 5c1f0a7be934 and a new `worker` service. Deploying needs operator approval for sudo.
 - [plan.md](plan.md) is the 39-section specification. [TODO.md](TODO.md) is the public checklist with a phase overview, per-section counts and source line comments. Keep the counts and checkboxes in sync. Entries overlap and include optional requirements. Counts do not measure product completion.
 - Phase 1 is incomplete despite some later features being live. The user wants continued implementation, frequent progress updates, working deployments and an accurate public TODO. Their highest recent priority is trustworthy FPS estimates for each CPU and GPU combination without requiring users to run tests.
-- Recommended next work is measured benchmark research and validation, especially sections 7-9, 13 and 25. Start with a small, legally reusable, independently verifiable dataset. Preserve citations, dates, test conditions and revisions. Measure error on held-out tests by game and hardware, report sample size, median absolute percentage error and range coverage. Do not claim near-perfect accuracy from passing software tests.
-- Other major gaps include shared PCs and permissions, structured hardware and aliases, URL import, background research schedules, analytics, desktop agent and pairing, recovery drills and release security checks. Consult the detailed checklist.
+- FPS accuracy now has a measured baseline. See README and data/README.md. Next steps for accuracy: configure SEARCH_PROVIDER, collect reviewed results for hardware newer than mid-2020, then recalibrate against them. The AI ranges themselves have never been validated.
+- Other major gaps: shared PCs and permissions, structured PC fields beyond CPU and GPU lookup, admin editing of hardware, 4K and upscaling estimates, notifications, PDF reports, global search, desktop agent, encrypted off-host backups and the release security review.
+- Tick items with `uv run tools/todo.py LINE...`, which also refreshes the counts.
 
 ## What works
 
@@ -21,9 +22,13 @@ Snapshot of past work only. Current user instructions and newer commits take pre
 - Native rendering with RT, upscaling and frame generation off. Revision 2 takes the lower endpoint of each CPU/RAM and GPU ceiling range. Overlap means uncertainty. Same-account component estimates are reused for matching inputs across upgrades. Legacy ranges refresh on request. An unchanged CPU previously got contradictory predictions across GPU changes. Reuse improves consistency but can also preserve inaccurate inputs.
 - Admin-reviewed matching benchmark records take priority. Several matches use the median. Links are manually supplied and not automatically verified. No external benchmark dataset was imported. Previous source search failed. There is no validated percentage accuracy, live research crawler or automated evidence calibration. Do not present AI predictions as measurements.
 
+- community.py estimates FPS from bundled parameters that tools/train_model.py fits to OpenML 42737. Rows labelled fpsbenchmark in that dataset are calculator output and must stay excluded. Hardware matching returns nothing when a name is ambiguous. Keep it that way.
+- fetch.py is the only client for untrusted URLs. It checks every hop and pins the connection. importer.py reads store pages. research.py runs the queue inline, or alone in the worker service when the app has RESEARCH=worker. Claims are atomic. The AI estimate queue in predictions.py is still single consumer.
+- research.check() rejects any proposed result whose quote is not on the page. evidence.py owns publication, matching and change history. analytics.py ranks evidence per cell. portability.py exports and imports account data.
+
 ## Verification
 
-Last run passed 9 pytest tests, 3 Playwright tests, Ruff, frontend build, clean SQLite migration and deployed PostgreSQL schema check. The deployed proxy ran in an isolated database with two builds and three games. All three CPU ceilings remained stable after a GPU change. These were consistency checks only. Some dependency deprecation warnings remain.
+Last local run passed 61 pytest and 4 Playwright tests, Ruff, build and SQLite migrations. CI repeats them, adds PostgreSQL, builds the Compose stack and rehearses a backup and restore. Page reading was tested with a fake AI provider. It has not yet run against the real one.
 
 Run in PowerShell from the repository root. Use a fresh terminal without production variables. The migration check below uses a fresh ignored database.
 

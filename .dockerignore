@@ -6,3 +6,10 @@
 **/*.db*
 **/__pycache__
 **/test-results
+test_*.py
+conftest.py
+backups
+scripts
+tools
+.github
+*.md

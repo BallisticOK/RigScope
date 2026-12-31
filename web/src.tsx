@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, type FormEvent } from "react";
+﻿import { lazy, Suspense, useState, useEffect, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ShieldCheck,
@@ -18,6 +18,17 @@ import {
 import "./style.css";
 import { Forecast, BenchmarkAdmin, type Reviewed } from "./Forecast";
 import { Gpu } from "./Gpu";
+import {
+  GameAdmin,
+  GameDetail,
+  ResearchAdmin,
+  type GameDetails,
+} from "./Research";
+
+// Charts load on first use so sign-in stays light.
+const Analytics = lazy(() =>
+  import("./Analytics").then((m) => ({ default: m.Analytics })),
+);
 
 const sample = {
   name: "Main Gaming PC",
@@ -46,6 +57,8 @@ type Game = {
   url: string;
   category: string;
   status: "global" | "pending" | "private";
+  store_id?: string | null;
+  details?: GameDetails;
 };
 function GameInfo({ game: g }: { game: Game }) {
   return (
@@ -67,7 +80,114 @@ function GameInfo({ game: g }: { game: Game }) {
             : "Private"}
         {g.category && " · " + g.category}
       </small>
+      <GameDetail game={g} />
     </div>
+  );
+}
+function HardwareInput({
+  name,
+  value,
+  starters,
+  request,
+}: {
+  name: string;
+  value?: string;
+  starters: string[];
+  request: (path: string) => Promise<{ model: string }[]>;
+}) {
+  const [found, show] = useState<string[]>(starters);
+  const [text, type] = useState("");
+  const searchable = name === "cpu" || name === "gpu";
+  useEffect(() => {
+    if (!searchable || text.trim().length < 2) return;
+    let closed = false;
+    const timer = window.setTimeout(() => {
+      request(`hardware?kind=${name}&q=${encodeURIComponent(text)}`)
+        .then((rows) => !closed && show(rows.map((r) => r.model)))
+        .catch(() => {});
+    }, 200);
+    return () => {
+      closed = true;
+      window.clearTimeout(timer);
+    };
+  }, [text]);
+  return (
+    <>
+      <input
+        name={name}
+        list={name}
+        defaultValue={value}
+        required={name !== "notes"}
+        maxLength={name === "notes" ? 2000 : 160}
+        autoComplete="off"
+        placeholder={searchable ? "Type a model, or enter your own" : undefined}
+        onChange={(e) => type(e.target.value)}
+      />
+      <datalist id={name}>
+        {found.map((m) => (
+          <option key={m}>{m}</option>
+        ))}
+      </datalist>
+    </>
+  );
+}
+function DataTools({
+  request,
+  reload,
+}: {
+  request: (path: string, body?: object) => Promise<{ added: number }>;
+  reload: () => Promise<void>;
+}) {
+  const [notice, tell] = useState("");
+  return (
+    <section>
+      <h2>Your data</h2>
+      <p>
+        Exports contain your PCs, results and estimates. Importing adds the PCs
+        from an export as new entries and leaves existing ones alone.
+      </p>
+      <div className="filters">
+        <a className="button" href="/api/export.json" download>
+          Export everything (JSON)
+        </a>
+        <a className="button" href="/api/export.csv" download>
+          Export results (CSV)
+        </a>
+      </div>
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          const form = e.currentTarget;
+          tell("");
+          try {
+            const file = new FormData(form).get("file") as File;
+            const { pcs } = JSON.parse(await file.text());
+            const { added } = await request("import", { pcs });
+            tell(`${added} ${added === 1 ? "PC" : "PCs"} imported.`);
+            form.reset();
+            await reload();
+          } catch (error) {
+            tell(
+              error instanceof SyntaxError
+                ? "That file is not a RigScope JSON export."
+                : (error as Error).message,
+            );
+          }
+        }}
+      >
+        <label>
+          Import PCs from a JSON export
+          <input
+            type="file"
+            name="file"
+            accept="application/json,.json"
+            required
+          />
+        </label>
+        <button>Import PCs</button>
+      </form>
+      {notice && <p role="status">{notice}</p>}
+    </section>
   );
 }
 type Member = {
@@ -132,8 +252,17 @@ const source = (
     <ArrowUpRight size={15} />
   </a>
 );
-const tabs = ["Overview", "Game library", "Build history", "Profile", "Admin"];
-const icons = [Monitor, Gamepad2, History, User, ShieldCheck];
+const tabs = [
+  "Overview",
+  "Game library",
+  "Build history",
+  "Profile",
+  "Admin",
+  "Analytics",
+];
+const icons = [Monitor, Gamepad2, History, User, ShieldCheck, ChartColumn];
+// Navigation order. Admin only appears for administrators.
+const order = [0, 5, 1, 2, 3, 4];
 function NewPassword() {
   return (
     <>
@@ -868,7 +997,9 @@ function App() {
       <aside>
         {logo}
         <nav>
-          {tabs.slice(0, data.admin ? 5 : 4).map((t, i) => {
+          {order.map((i) => {
+            if (i === 4 && !data.admin) return null;
+            const t = tabs[i];
             const Icon = icons[i];
             return (
               <button
@@ -1030,8 +1161,36 @@ function App() {
                 </section>
               </>
             ))}
+          {tab === 5 &&
+            (current ? (
+              <Suspense fallback={<section className="skeleton" />}>
+                <Analytics
+                  versions={data.versions}
+                  current={current.id}
+                  games={data.games}
+                  results={data.results}
+                  request={request}
+                />
+              </Suspense>
+            ) : (
+              <section>
+                <h2>Nothing to compare yet</h2>
+                <p>Add a PC to see charts for its games and hardware.</p>
+                {add("Add PC")}
+              </section>
+            ))}
           {tab === 4 && data.admin && (
             <>
+              <ResearchAdmin
+                games={data.games.filter((g) => g.status === "global")}
+                request={request}
+                reload={async () => set(await request("dashboard"))}
+              />
+              <GameAdmin
+                games={data.games.filter((g) => g.status === "global")}
+                request={request}
+                reload={async () => set(await request("dashboard"))}
+              />
               <AccessPanel
                 data={data}
                 request={request}
@@ -1157,6 +1316,10 @@ function App() {
               </section>
               <AccountSecurity
                 data={data}
+                request={request}
+                reload={async () => set(await request("dashboard"))}
+              />
+              <DataTools
                 request={request}
                 reload={async () => set(await request("dashboard"))}
               />
@@ -1297,19 +1460,14 @@ function App() {
                         </select>
                       ) : (
                         <>
-                          <input
+                          <HardwareInput
                             name={k}
-                            list={k}
-                            defaultValue={initial?.[k]}
-                            required={k !== "notes"}
-                          />
-                          <datalist id={k}>
-                            {data.hardware
+                            value={initial?.[k]}
+                            starters={data.hardware
                               .filter((h) => h.category === k)
-                              .map((h) => (
-                                <option key={h.model}>{h.model}</option>
-                              ))}
-                          </datalist>
+                              .map((h) => h.model)}
+                            request={request}
+                          />
                         </>
                       )}
                     </label>

@@ -1,16 +1,12 @@
-import hashlib
-import json
 import os
-import re
 import secrets
 import time
-from datetime import UTC, date, datetime
 from typing import Annotated, Literal
 
 import sqlalchemy as s
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
-from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import (
@@ -18,20 +14,37 @@ from pydantic import (
     Field,
     HttpUrl,
     SecretStr,
-    StringConstraints,
     field_validator,
 )
-from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
-from slowapi.util import get_remote_address
 
+import analytics
 import community
+import evidence
 import factors
+import importer
+import portability
 import predictions
+import research_api
+from core import (
+    DB,
+    Admin,
+    Text,
+    User,
+    cookie,
+    digest,
+    identity,
+    is_admin,
+    limit,
+    log_action,
+    owned,
+    secure,
+    visible_games,
+)
 from db import (
     audit,
     benchmarks,
-    engine,
     estimates,
     games,
     hardware,
@@ -45,28 +58,40 @@ from db import (
 app = FastAPI(
     lifespan=predictions.lifespan, docs_url=None, redoc_url=None, openapi_url=None
 )
-limit = Limiter(key_func=get_remote_address)
 app.state.limiter = limit
+# Registered first so its fixed paths win over /games/{gid}/{action}.
+app.include_router(research_api.router)
+app.include_router(analytics.router)
+app.include_router(portability.router)
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 hasher = PasswordHasher()
 dummy = hasher.hash(secrets.token_hex())
-secure = os.getenv("COOKIE_SECURE", "true") == "true"
-cookie = "__Host-rig" if secure else "rig"
-Text = Annotated[
-    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)
-]
 
 
 @app.middleware("http")
 async def headers(request: Request, call_next):
     if request.method == "POST" and request.headers.get("x-rigscope") != "1":
         return JSONResponse({"detail": "Missing request header"}, 403)
+    size = request.headers.get("content-length", "0")
+    if request.method == "POST" and (
+        not size.isdigit()
+        or int(size) > 1_000_000
+        or "transfer-encoding" in request.headers
+    ):
+        return JSONResponse({"detail": "Request too large"}, 413)
     response = await call_next(request)
     response.headers["Cache-Control"] = "no-store"
     response.headers["Content-Security-Policy"] = (
-        "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+        "default-src 'self'; img-src 'self' data: "
+        + " ".join("https://" + h for h in importer.IMAGES)
+        + "; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
     )
     response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    if secure:
+        response.headers["Strict-Transport-Security"] = "max-age=31536000"
     return response
 
 
@@ -82,36 +107,6 @@ async def invalid(request, exc):
         },
         422,
     )
-
-
-def digest(value):
-    return hashlib.sha256(value.encode()).hexdigest()
-
-
-def connection():
-    with engine.begin() as conn:
-        yield conn
-
-
-DB = Annotated[s.Connection, Depends(connection, scope="function")]
-
-
-def identity(request: Request, c: DB):
-    uid = c.scalar(
-        s.select(sessions.c.owner)
-        .join(users)
-        .where(
-            users.c.suspended.is_(False),
-            sessions.c.digest == digest(request.cookies.get(cookie, "")),
-            sessions.c.expires > time.time(),
-        )
-    )
-    if not uid:
-        raise HTTPException(401, "Sign in required")
-    return uid
-
-
-User = Annotated[int, Depends(identity)]
 
 
 class FactorInput(BaseModel):
@@ -370,20 +365,15 @@ def profile(data: Profile, c: DB, u: User):
     c.execute(users.update().where(users.c.id == u).values(display=data.display))
 
 
-class Build(BaseModel):
-    name: Text
-    status: Literal["Current", "Previous", "Planned", "Archived"]
-    cpu: Text
-    gpu: Text
-    memory: Text
-    storage: Text
-    motherboard: Text
-    resolution: Text
-    notes: str = Field(default="", max_length=2000)
+@app.get("/api/hardware")
+def find_hardware(
+    u: User, kind: Literal["cpu", "gpu"], q: Annotated[str, Query(max_length=80)] = ""
+):
+    return community.search(kind, q)
 
 
 @app.post("/api/pcs")
-def save(data: Build, c: DB, u: User, pc: int | None = None):
+def save(data: portability.Build, c: DB, u: User, pc: int | None = None):
     if pc is None:
         pc = c.execute(pcs.insert().values(owner=u)).inserted_primary_key[0]
     elif not c.scalar(s.select(pcs.c.id).where(pcs.c.owner == u, pcs.c.id == pc)):
@@ -408,31 +398,6 @@ class Game(BaseModel):
         if url.scheme != "https" or url.username or url.password:
             raise ValueError("Use HTTPS without credentials")
         return str(url)
-
-
-def visible_games(u):
-    return s.or_(games.c.owner == u, games.c.status == "global")
-
-
-def is_admin(c, u):
-    return bool(c.scalar(s.select(users.c.admin).where(users.c.id == u)))
-
-
-def administrator(c: DB, u: User):
-    if not is_admin(c, u):
-        raise HTTPException(403, "Administrator required")
-    return u
-
-
-Admin = Annotated[int, Depends(administrator)]
-
-
-def log_action(c, u, event, target):
-    c.execute(
-        audit.insert().values(
-            actor=u, event=event, target=target, created=int(time.time())
-        )
-    )
 
 
 @app.post("/api/admin/users/{target}/{action}")
@@ -579,7 +544,13 @@ def dashboard(c: DB, u: User, request: Request):
         return [dict(row) for row in c.execute(query).mappings()]
 
     game_fields = s.select(
-        games.c.id, games.c.title, games.c.status, games.c.url, games.c.category
+        games.c.id,
+        games.c.title,
+        games.c.status,
+        games.c.url,
+        games.c.category,
+        games.c.details,
+        games.c.store_id,
     )
     admin = is_admin(c, u)
     return {
@@ -615,6 +586,8 @@ def dashboard(c: DB, u: User, request: Request):
                 benchmarks.c.details,
                 benchmarks.c.created,
                 benchmarks.c.withdrawn,
+                benchmarks.c.trust,
+                benchmarks.c.checked,
             ).order_by(benchmarks.c.id.desc())
         )
         if admin
@@ -660,75 +633,9 @@ def dashboard(c: DB, u: User, request: Request):
     }
 
 
-Preset = Literal["Low", "Medium", "High", "Ultra"]
-
-
-def signature(spec):
-    return digest(json.dumps(predictions.hardware_key(spec)))
-
-
-def validate_spec(spec):
-    for field in ("cpu", "gpu"):
-        if not re.search(r"\d{3,}|\bm[1-9]\b", spec[field], re.IGNORECASE):
-            raise HTTPException(
-                422,
-                "Edit the PC and enter the full " + field.upper() + " model number.",
-            )
-    if not re.search(r"\d", spec["memory"]) or not re.search(r"\d", spec["resolution"]):
-        raise HTTPException(
-            422, "Enter the RAM capacity and display resolution in your PC profile."
-        )
-
-
-class Reference(BaseModel):
-    game: int
-    cpu: Text
-    gpu: Text
-    memory: Text
-    resolution: Text
-    preset: Preset
-    fps: float = Field(gt=0, le=2000)
-    source: HttpUrl
-    published: date
-    method: Text
-    native: Literal["confirmed"]
-
-
 @app.post("/api/admin/benchmarks")
-def publish_reference(data: Reference, c: DB, u: Admin):
-    if not c.scalar(
-        s.select(games.c.id).where(games.c.id == data.game, games.c.status == "global")
-    ):
-        raise HTTPException(404, "Choose a global game")
-    if (
-        data.published > datetime.now(UTC).date()
-        or data.source.scheme != "https"
-        or data.source.username
-        or data.source.password
-    ):
-        raise HTTPException(422, "Check the source URL and publication date")
-    details = data.model_dump(mode="json")
-    validate_spec(details)
-    sig = signature(details)
-    unique = digest(
-        json.dumps([data.game, sig, data.preset, str(data.source).split("#")[0]])
-    )
-    try:
-        inserted = c.execute(
-            benchmarks.insert().values(
-                game=data.game,
-                reviewer=u,
-                signature=sig,
-                details=details,
-                active_key=unique,
-                created=int(time.time()),
-            )
-        )
-    except s.exc.IntegrityError:
-        raise HTTPException(
-            409, "This source already covers that game and configuration"
-        )
-    log_action(c, u, "benchmark.publish", inserted.inserted_primary_key[0])
+def publish_reference(data: evidence.Reference, c: DB, u: Admin):
+    evidence.publish(c, u, data)
     return {"ok": True}
 
 
@@ -745,35 +652,10 @@ def withdraw_reference(bid: int, c: DB, u: Admin):
     return {"ok": True}
 
 
-def matches(c, spec):
-    return [
-        r.details
-        for r in c.execute(
-            s.select(benchmarks.c.details)
-            .where(
-                benchmarks.c.signature == signature(spec),
-                benchmarks.c.active_key.is_not(None),
-            )
-            .order_by(benchmarks.c.created.desc())
-        )
-    ]
-
-
 class EstimateRequest(BaseModel):
     version: int
     game: int | None = None
-    preset: Preset = "High"
-
-
-def owned(version, u, c):
-    spec = c.scalar(
-        s.select(versions.c.spec)
-        .join(pcs)
-        .where(versions.c.id == version, pcs.c.owner == u)
-    )
-    if not spec:
-        raise HTTPException(404, "Build unavailable")
-    return spec
+    preset: evidence.Preset = "High"
 
 
 @app.get("/api/estimates/{version}")
@@ -788,8 +670,11 @@ def estimates_for(version: int, c: DB, u: User):
     return {
         "enabled": predictions.enabled(),
         "items": [dict(row) for row in rows],
-        "matches": matches(c, spec),
+        "matches": evidence.matches(c, spec),
         "community": community.estimates(spec, library),
+        "comparable": evidence.comparable(
+            c, spec, s.select(games.c.id).where(visible_games(u))
+        ),
     }
 
 
@@ -801,7 +686,7 @@ def method(u: User):
 @app.post("/api/estimates")
 def estimate(data: EstimateRequest, c: DB, u: User):
     spec = owned(data.version, u, c)
-    validate_spec(spec)
+    evidence.validate_spec(spec)
     if not predictions.enabled():
         raise HTTPException(503, "AI estimates are disabled")
     # Serialize quota checks per account on PostgreSQL.
@@ -814,7 +699,7 @@ def estimate(data: EstimateRequest, c: DB, u: User):
     if not ids:
         raise HTTPException(404, "Game unavailable")
     ids.difference_update(
-        r["game"] for r in matches(c, spec) if r["preset"] == data.preset
+        r["game"] for r in evidence.matches(c, spec) if r["preset"] == data.preset
     )
     if data.game is None:
         # Library requests keep AI for games without player reports. Selecting one

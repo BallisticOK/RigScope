@@ -66,12 +66,8 @@ class Prediction(BaseModel):
         }
 
 
-async def predict(spec, titles, preset, model):
-    payload = {
-        "hardware": {k: spec[k] for k in ("cpu", "gpu", "memory", "resolution")},
-        "games": titles,
-        "preset": preset,
-    }
+async def chat(system, user, model=None):
+    """Ask the configured provider and parse its JSON answer."""
     async with httpx.AsyncClient(
         timeout=45, follow_redirects=False, trust_env=False
     ) as client:
@@ -79,18 +75,31 @@ async def predict(spec, titles, preset, model):
             os.environ["LLM_BASE_URL"].rstrip("/") + "/chat/completions",
             headers={"Authorization": "Bearer " + os.environ["LLM_API_KEY"]},
             json={
-                "model": model,
+                "model": model or os.getenv("LLM_MODEL") or "auto",
                 "messages": [
-                    {"role": "system", "content": PROMPT},
-                    {"role": "user", "content": json.dumps(payload)},
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
                 ],
             },
         )
         r.raise_for_status()
         raw = r.json()["choices"][0]["message"]["content"].strip()
-    data = json.loads(
+    return json.loads(
         raw.removeprefix("```json").removeprefix("```").removesuffix("```")
     )
+
+
+def setting(c, name):
+    return c.scalar(s.select(db.settings.c.value).where(db.settings.c.name == name))
+
+
+async def predict(spec, titles, preset, model):
+    payload = {
+        "hardware": {k: spec[k] for k in ("cpu", "gpu", "memory", "resolution")},
+        "games": titles,
+        "preset": preset,
+    }
+    data = await chat(PROMPT, json.dumps(payload), model)
     if not isinstance(data, dict) or set(data) != set(titles):
         raise ValueError("Unexpected game IDs")
     result = {}
@@ -239,10 +248,14 @@ async def worker():
 
 @asynccontextmanager
 async def lifespan(app):
-    task = asyncio.create_task(worker()) if enabled() else None
+    import research
+
+    tasks = [asyncio.create_task(worker())] if enabled() else []
+    if os.getenv("RESEARCH", "inline") == "inline":
+        tasks.append(asyncio.create_task(research.loop()))
     try:
         yield
     finally:
-        if task:
+        for task in tasks:
             task.cancel()
-            await asyncio.gather(task, return_exceptions=True)
+        await asyncio.gather(*tasks, return_exceptions=True)

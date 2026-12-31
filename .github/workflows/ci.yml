@@ -1,0 +1,65 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: rigscope
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: rigscope
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U rigscope" --health-interval 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: uv sync --frozen
+      - run: uv run ruff check && uv run ruff format --check
+      - run: uv run pytest -q
+      - name: Test against PostgreSQL
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://rigscope:ci-only@localhost/rigscope
+        run: uv run pytest -q
+      - name: Check PostgreSQL migrations
+        env:
+          DATABASE_URL: postgresql+psycopg://rigscope:ci-only@localhost/rigscope
+        run: uv run alembic upgrade head && uv run alembic check
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm test
+        working-directory: web
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack, then back up and rehearse a restore
+        run: |
+          printf 'POSTGRES_PASSWORD=%s\nREGISTRATION=open\n' "$(openssl rand -hex 32)" > .env
+          docker compose up -d --build --wait
+          curl -fsS http://127.0.0.1:18765/api/health
+          curl -fsS http://127.0.0.1:18765/ | grep -q '<title>RigScope</title>'
+          docker compose exec -T app alembic check
+          scripts/backup.sh
+          scripts/restore.sh backups/*.dump
+          docker compose ps
+      - if: failure()
+        run: docker compose logs --tail 100

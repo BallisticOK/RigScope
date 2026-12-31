@@ -28,11 +28,37 @@ services:
       LLM_BASE_URL: ${LLM_BASE_URL:-}
       LLM_MODEL: ${LLM_MODEL:-auto}
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      RESEARCH: worker
+      SEARCH_PROVIDER: ${SEARCH_PROVIDER:-}
+      SEARCH_URL: ${SEARCH_URL:-}
+      SEARCH_KEY: ${SEARCH_KEY:-}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=4)"]
       interval: 30s
       timeout: 6s
       retries: 3
+      start_period: 40s
+  worker:
+    build: .
+    restart: unless-stopped
+    command: ["python", "research.py"]
+    depends_on:
+      db:
+        condition: service_healthy
+      app:
+        # The app applies migrations before it reports healthy.
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://rigscope:${POSTGRES_PASSWORD}@db/rigscope
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-auto}
+      SEARCH_PROVIDER: ${SEARCH_PROVIDER:-}
+      SEARCH_URL: ${SEARCH_URL:-}
+      SEARCH_KEY: ${SEARCH_KEY:-}
+    mem_limit: ${WORKER_MEMORY:-384m}
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
 volumes:
   data: {}
 

@@ -160,3 +160,53 @@ test("enroll an authenticator and sign in with a backup", async ({ page }) => {
   await click("Profile");
   await expect(page.getByText("Enabled", { exact: true })).toBeVisible();
 });
+
+test("compare an upgrade in analytics", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error" && !m.text().includes("401"))
+      errors.push(m.text());
+  });
+  const api = (path: string, data: object) =>
+    page.request.post("http://127.0.0.1:8764/api/" + path, {
+      data,
+      headers: { "X-RigScope": "1" },
+    });
+  await page.goto("http://127.0.0.1:8764");
+  await api("auth/register", {
+    username: randomUUID().slice(0, 16),
+    password: randomUUID(),
+  });
+  const build = {
+    name: "Desk",
+    status: "Current",
+    cpu: "Intel Core i7-6700",
+    gpu: "GTX 970",
+    memory: "16GB",
+    storage: "SSD",
+    motherboard: "Board",
+    resolution: "1920×1080",
+  };
+  const { pc } = await (await api("pcs", build)).json();
+  await api("pcs?pc=" + pc, { ...build, gpu: "RTX 2060 6GB" });
+  for (const title of ["Fortnite", "Apex Legends", "Unlisted game"])
+    await api("games", { title });
+  await page.reload();
+  await expect(page.getByText(/around \d+ FPS/).first()).toBeVisible();
+  await page.getByRole("button", { name: "Analytics" }).click();
+  await expect(page.getByText("Baseline", { exact: true })).toBeVisible();
+  await expect(page.getByText(/^\+\d+%$/)).toBeVisible();
+  await expect(page.getByText("Strongest here")).toBeVisible();
+  await expect(page.locator(".recharts-surface").first()).toBeVisible();
+  await page.getByText("View as table").click();
+  await expect(page.getByRole("cell", { name: /Player reports/ })).toHaveCount(
+    4,
+  );
+  await page.getByRole("combobox", { name: /^Preset/ }).selectOption("Ultra");
+  await page.setViewportSize({ width: 375, height: 812 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(375);
+  expect(errors).toEqual([]);
+});

@@ -31,12 +31,18 @@ type Reference = {
   method: string;
   published: string;
   source: string;
+  low1?: number | null;
+  low01?: number | null;
+  trust?: string;
+  differences?: string[];
 };
 export type Reviewed = {
   id: number;
   details: Reference;
   withdrawn: number | null;
   created: number;
+  trust?: string;
+  checked?: number | null;
 };
 export type Community = {
   game: number;
@@ -56,6 +62,7 @@ type Feed = {
   enabled: boolean;
   matches?: Reference[];
   community?: Community[];
+  comparable?: Reference[];
   items: Item[];
 };
 type Props = {
@@ -132,7 +139,8 @@ export function Forecast({
     !feed.enabled &&
     !feed.items.length &&
     !references.length &&
-    !community.length
+    !community.length &&
+    !feed.comparable?.length
   )
     return null;
   const results = new Map(
@@ -149,6 +157,9 @@ export function Forecast({
       r.preset === preset &&
       (!selection || selection === r.game) &&
       !matchedGames.some((g) => g.id === r.game),
+  );
+  const similar = (feed?.comparable ?? []).filter(
+    (r) => r.preset === preset && (!selection || selection === r.game),
   );
   const visible = games.filter(
     (g) =>
@@ -239,6 +250,30 @@ export function Forecast({
           prior={results.get(g.id)}
         />
       ))}
+      {similar.length > 0 && (
+        <details className="reference">
+          <summary>
+            {similar.length} reviewed {similar.length === 1 ? "test" : "tests"}{" "}
+            on similar hardware
+          </summary>
+          <p>
+            These share your CPU or GPU. The listed differences can change FPS a
+            lot, so they are not used as your estimate.
+          </p>
+          {similar.map((r) => (
+            <p key={r.source + r.cpu + r.gpu + r.game}>
+              <strong>{games.find((g) => g.id === r.game)?.title}</strong> ·{" "}
+              {r.fps} FPS{r.low1 ? ` · 1% low ${r.low1}` : ""} · {r.published}
+              <br />
+              Different {r.differences?.join(" · ")}
+              <br />
+              <a href={r.source} target="_blank" rel="noopener noreferrer">
+                {new URL(r.source).hostname} ↗
+              </a>
+            </p>
+          ))}
+        </details>
+      )}
       {reported.map((r) => (
         <CommunityCard
           key={r.game}
@@ -413,6 +448,9 @@ function ReferenceCard({
               {new URL(r.source).hostname} ↗
             </a>{" "}
             · {r.published} · {r.fps} FPS
+            {r.low1 ? ` · 1% low ${r.low1}` : ""}
+            {r.low01 ? ` · 0.1% low ${r.low01}` : ""}
+            {r.trust === "Questionable" && " · Source needs rechecking"}
             <br />
             {r.cpu} · {r.gpu} · {r.memory} · {r.resolution} · {r.preset}
             <br />
@@ -461,7 +499,7 @@ export function BenchmarkAdmin({
       await reload();
       tell(
         form.dataset.action
-          ? "Source withdrawn. Review history retained."
+          ? "Source updated. Review history retained."
           : "Published a matching benchmark.",
       );
     } catch (e) {
@@ -546,11 +584,12 @@ export function BenchmarkAdmin({
         </form>
       </details>
       <p role="status">{notice}</p>
-      {records.map(({ id, details: r, withdrawn }) => (
+      {records.map(({ id, details: r, withdrawn, trust }) => (
         <details key={id}>
           <summary>
             {games.find((g) => g.id === r.game)?.title} · {r.preset} · {r.fps}{" "}
             FPS {withdrawn ? "· Withdrawn" : ""}
+            {!withdrawn && trust === "Questionable" ? "· Questionable" : ""}
           </summary>
           <p>
             {r.cpu} · {r.gpu} · {r.memory} · {r.resolution}
@@ -564,6 +603,20 @@ export function BenchmarkAdmin({
           {!withdrawn && (
             <form onSubmit={act} data-action={"/" + id + "/withdraw"}>
               <button disabled={busy}>Withdraw from forecasts</button>
+            </form>
+          )}
+          {!withdrawn && (
+            <form onSubmit={act} data-action={"/" + id + "/trust"}>
+              <input
+                type="hidden"
+                name="trust"
+                value={trust === "Questionable" ? "Verified" : "Questionable"}
+              />
+              <button disabled={busy}>
+                {trust === "Questionable"
+                  ? "Mark as verified"
+                  : "Flag as questionable"}
+              </button>
             </form>
           )}
         </details>

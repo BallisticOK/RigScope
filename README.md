@@ -46,11 +46,46 @@ In **Profile → Two-factor authentication**, enter the current password and cho
 
 When prompted after entering your credentials, use a fresh app code or one unused backup code. A backup code replaces the authenticator code only. Password reset still requires the separate password recovery code and the second factor. If a phone is lost, use a backup code to sign in and another to disable the old authenticator before enrolling the replacement. Keep the server clock synchronised.
 
-## Compose and Dockge staging
+## Compose and Dockge deployment
 
-Copy sources including both lockfiles into the stack directory. Use compose.yaml and set POSTGRES_PASSWORD in Dockge's .env to a fresh 32-byte random hex string. The app uses DATABASE_URL assembled by Compose. The data volume persists PostgreSQL. Build and start with Dockge or docker compose up -d --build. Check /api/health on loopback port 18765.
+Needs Docker with Compose on Debian or Ubuntu, and a reverse proxy with HTTPS. Services are `app`, `worker` and `db`. Only `app` publishes a port, on loopback by default.
 
-REGISTRATION defaults to closed. Set it to open temporarily for signup, then recreate the app with registration closed. COOKIE_SECURE defaults to true and requires HTTPS. For local HTTP testing only set it to false. Keep the port private. Before wider testing configure TLS, request size limits and rate limiting at a trusted reverse proxy. The app ignores forwarded addresses so clients behind a proxy share a throttle. Do not expose this build publicly.
+1. Copy the repository into the stack directory, for example `/opt/stacks/rigscope`.
+2. Copy `.env.example` to `.env`, run `chmod 600 .env` and set `POSTGRES_PASSWORD`. The comments in the file explain every variable.
+3. Start with Dockge or `docker compose up -d --build --wait`. The app applies migrations, then the worker starts.
+4. Check `http://127.0.0.1:18765/api/health`.
+5. In Nginx Proxy Manager add a proxy host such as `rigscope.example.com`, forward it to the host address and port 18765, request a certificate and turn on Force SSL. Set `BIND_IP` if the proxy cannot reach loopback, and firewall that address.
+6. Set `REGISTRATION=open`, recreate the app, create your account, then set it back to `closed`. See Game administration below to make that account an administrator.
+
+The app ignores forwarded client addresses, so everyone behind the proxy shares one login throttle. Add rate limiting at the proxy before wider use.
+
+### Backup, restore and update
+
+```sh
+BACKUP_DIR=/srv/rigscope-backups scripts/backup.sh
+scripts/restore.sh /srv/rigscope-backups/rigscope-DATE.dump          # rehearsal, live data untouched
+scripts/restore.sh /srv/rigscope-backups/rigscope-DATE.dump --live   # asks before replacing live data
+```
+
+Backups are not encrypted and do not contain `MFA_KEY`. Copy both off the host separately. A live restore keeps the replaced database under a new name.
+
+To update, take a backup, copy the new source over the old one while keeping `.env`, then run `docker compose up -d --build --wait`.
+
+## Benchmark research
+
+**Admin → Benchmark research** reads a benchmark article and lists the results it can support. An AI provider proposes results. RigScope then drops any result unless its quote appears word for word on the page, contains the FPS value and names that exact CPU or GPU model, and the other part, game and resolution also appear on the page. Remaining results wait for review with a 0 to 100 evidence score and the reasons behind it. The score measures how completely the test is described. It is not a probability.
+
+Turn on the schedule to recheck published sources, refresh store details and search for new articles, weekly by default. Search needs `SEARCH_PROVIDER`. Without it, paste addresses by hand. Sources that vanish or no longer show their number are flagged as questionable and leave comparisons until an admin verifies them. The page reader identifies itself as `RigScopeBot/1.0` and follows robots.txt.
+
+Pages are fetched only from public addresses. Every redirect is resolved and checked again, and the connection goes to the checked address. Credentials, unusual ports, large pages and other content types are refused.
+
+**Admin → Import and edit games** fills in details from a store page. Steam uses its public details endpoint. Other sites use the metadata they publish, so some fields can be missing. RigScope lists missing fields instead of guessing. Fields you correct by hand are never overwritten by a refresh.
+
+## Analytics and your data
+
+**Analytics** compares up to four build versions by game, preset and resolution. Each value uses the best available evidence in this order: your own measurement, reviewed test, player reports, AI estimate. Averages between builds only use games where every build has the same kind of evidence.
+
+**Profile → Your data** exports everything as JSON or results as CSV, and imports PCs from an export.
 
 See TODO.md for outstanding requirements.
 
@@ -78,7 +113,7 @@ In **Admin → Manage users**, search for a login name. Promoting, demoting, sus
 
 ## Reviewed benchmark sources
 
-Use **Admin → Benchmark sources** to enter a published, measured average for a global game. Verify the source and record its publication date, test scene, patch, CPU, GPU including VRAM, memory, resolution and preset. Only native tests with ray tracing, upscaling and frame generation off qualify. RigScope stores the link without fetching it. Withdraw bad records and submit corrections to preserve the original review history.
+Use **Admin → Benchmark sources** to enter a published, measured average for a global game. Verify the source and record its publication date, test scene, patch, CPU, GPU including VRAM, memory, resolution and preset. Only native tests with ray tracing, upscaling and frame generation off qualify. Results you enter by hand are stored without fetching the link until a scheduled recheck. Withdraw bad records and submit corrections to preserve the original review history.
 
 Matching uses the global game ID, CPU model, GPU variant, memory description, resolution and preset. Some vendor prefixes, whitespace and common resolution aliases are normalised. Include laptop and VRAM suffixes. Unspecified details, patches, scenes, cooling, power limits and driver differences can affect comparisons. Matching tests appear automatically on Overview even without AI. A single result is shown as published and multiple matches use the median. Links and individual results remain visible. No public benchmark dataset is bundled.
 

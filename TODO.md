@@ -21,7 +21,7 @@ A checked box describes a working feature. Open boxes include unfinished portion
 - [ ] Replace the three-model starter set with searchable hardware specifications, aliases and deduplication. Add hardware administration.
 - [ ] Add game metadata editing, artwork, platforms, store IDs, aliases and duplicate merging that preserves results.
 - [x] Publish or withdraw reviewed native benchmarks with source URL, date, hardware, preset and test notes.
-- [ ] Add source reliability flags, job controls and system settings to Admin.
+- [x] Add source reliability flags, job controls and research settings to Admin.
 - [ ] Document versioned API contracts, validation errors, permissions, limits and pagination. Add integration tests for external clients.
 - [ ] Complete deployment examples, environment template, proxy configuration, registration controls and operator documentation.
 
@@ -36,12 +36,13 @@ A checked box describes a working feature. Open boxes include unfinished portion
 
 ## Phase 3 · Benchmark intelligence (§§7–13, 25)
 
-- [ ] Resolve supported game URLs to canonical IDs and metadata. Validate every redirect, block private destinations and bound download sizes and timeouts.
-- [ ] Add Redis, background workers and configurable weekly schedules with retry, cancellation, run history and failure reports.
+- [x] Resolve supported game URLs to canonical IDs and metadata. Validate every redirect, block private destinations and bound download sizes and timeouts.
+- [x] Run a separate research worker with configurable schedules, retry, cancellation, run history and failure reports. The queue lives in PostgreSQL.
+- [ ] Decide whether Redis is still needed. Nothing currently requires it.
 - [ ] Research comparable CPU, GPU, resolution, preset and game-version combinations. Store citations, dates, methods and source snapshots.
-- [ ] Separate measured, reported, inferred and AI-assisted data. Score reliability, flag conflicts and let admins verify or reject sources.
+- [x] Separate measured, reported, inferred and AI-assisted data. Score reliability, flag conflicts and let admins verify or reject sources.
 - [ ] Estimate FPS ranges with confidence and explicit assumptions for graphics settings, ray tracing, upscaling and frame generation. Show insufficient evidence when appropriate.
-- [ ] Compare builds side by side, including historical performance, percentage changes and likely bottlenecks. Validate against held-out measurements.
+- [x] Compare builds side by side with percentage changes and likely bottlenecks. Validate player-report estimates on held-out hardware pairs.
 - [ ] Build PC and game detail pages with interactive charts, accessible tables and drill-down to supporting evidence.
 
 ## Phase 4 · Advanced features (§§14–16, 27–29, 32–35, 37)
@@ -78,30 +79,30 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 | Section | Open | Checked |
 | --- | ---: | ---: |
 | [Product acceptance](#product-acceptance) | 5 | 0 |
-| [1. Main concept](#1-main-concept) | 16 | 4 |
-| [2. Technology stack](#2-technology-stack) | 8 | 12 |
-| [3. Design and appearance](#3-design-and-appearance) | 11 | 5 |
+| [1. Main concept](#1-main-concept) | 12 | 8 |
+| [2. Technology stack](#2-technology-stack) | 7 | 13 |
+| [3. Design and appearance](#3-design-and-appearance) | 10 | 6 |
 | [4. User accounts and permissions](#4-user-accounts-and-permissions) | 8 | 8 |
-| [5. Hardware and PC management](#5-hardware-and-pc-management) | 39 | 11 |
-| [6. Hardware database](#6-hardware-database) | 20 | 0 |
-| [7. Game database and universal game URL importer](#7-game-database-and-universal-game-url-importer) | 29 | 0 |
-| [8. Automated benchmark research engine](#8-automated-benchmark-research-engine) | 37 | 4 |
+| [5. Hardware and PC management](#5-hardware-and-pc-management) | 38 | 12 |
+| [6. Hardware database](#6-hardware-database) | 4 | 16 |
+| [7. Game database and universal game URL importer](#7-game-database-and-universal-game-url-importer) | 9 | 20 |
+| [8. Automated benchmark research engine](#8-automated-benchmark-research-engine) | 21 | 20 |
 | [9. FPS estimation engine](#9-fps-estimation-engine) | 13 | 23 |
-| [10. Advanced dashboard](#10-advanced-dashboard) | 28 | 4 |
-| [11. Advanced graphs and visualisations](#11-advanced-graphs-and-visualisations) | 22 | 0 |
-| [12. Admin dashboard](#12-admin-dashboard) | 30 | 7 |
-| [13. Automated research and weekly updates](#13-automated-research-and-weekly-updates) | 22 | 0 |
-| [14. AI-assisted research](#14-ai-assisted-research) | 10 | 5 |
+| [10. Advanced dashboard](#10-advanced-dashboard) | 19 | 13 |
+| [11. Advanced graphs and visualisations](#11-advanced-graphs-and-visualisations) | 3 | 19 |
+| [12. Admin dashboard](#12-admin-dashboard) | 16 | 21 |
+| [13. Automated research and weekly updates](#13-automated-research-and-weekly-updates) | 3 | 19 |
+| [14. AI-assisted research](#14-ai-assisted-research) | 8 | 7 |
 | [15. Search and filtering](#15-search-and-filtering) | 18 | 0 |
-| [16. Export and import](#16-export-and-import) | 8 | 0 |
-| [17. API](#17-api) | 10 | 6 |
-| [18. Docker and Dockge deployment](#18-docker-and-dockge-deployment) | 19 | 17 |
-| [19. Security and reliability](#19-security-and-reliability) | 11 | 4 |
-| [20. Performance and scalability](#20-performance-and-scalability) | 12 | 0 |
+| [16. Export and import](#16-export-and-import) | 2 | 6 |
+| [17. API](#17-api) | 7 | 9 |
+| [18. Docker and Dockge deployment](#18-docker-and-dockge-deployment) | 9 | 27 |
+| [19. Security and reliability](#19-security-and-reliability) | 8 | 7 |
+| [20. Performance and scalability](#20-performance-and-scalability) | 9 | 3 |
 | [21. Initial hardware and game data](#21-initial-hardware-and-game-data) | 3 | 35 |
-| [22. Testing and quality assurance](#22-testing-and-quality-assurance) | 8 | 7 |
+| [22. Testing and quality assurance](#22-testing-and-quality-assurance) | 5 | 10 |
 | [23. Development workflow and deliverables](#23-development-workflow-and-deliverables) | 22 | 2 |
-| [24. Advanced security, privacy and protection requirements](#24-advanced-security-privacy-and-protection-requirements) | 56 | 17 |
+| [24. Advanced security, privacy and protection requirements](#24-advanced-security-privacy-and-protection-requirements) | 53 | 20 |
 | [25. Data integrity, provenance and benchmark trust](#25-data-integrity-provenance-and-benchmark-trust) | 42 | 0 |
 | [26. Windows RigScope Agent](#26-windows-rigscope-agent) | 53 | 0 |
 | [27. Optional real benchmark collection](#27-optional-real-benchmark-collection) | 24 | 0 |
@@ -137,13 +138,13 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 - [x] Create accounts and personal profiles with editable display names. <!-- plan:19 -->
 - [x] Allow multiple builds per account without a fixed application limit. <!-- plan:20 -->
 - [x] Maintain historical, current, and planned future PC configurations. <!-- plan:21 -->
-- [ ] Add games from virtually any gaming platform using URLs. <!-- plan:22 -->
+- [x] Add games from virtually any gaming platform using URLs. <!-- plan:22 -->
 - [ ] Automatically research game requirements and real-world benchmarks. <!-- plan:23 -->
 - [x] Estimate FPS for each game against each saved PC configuration. <!-- plan:24 -->
-- [ ] Compare multiple PCs against each other. <!-- plan:25 -->
-- [ ] Track performance changes over time. <!-- plan:26 -->
+- [x] Compare multiple PCs against each other. <!-- plan:25 -->
+- [x] Track performance changes over time. <!-- plan:26 -->
 - [ ] Monitor new game releases and benchmark information. <!-- plan:27 -->
-- [ ] Maintain sources and confidence ratings for every performance estimate. <!-- plan:28 -->
+- [x] Maintain sources and confidence ratings for every performance estimate. <!-- plan:28 -->
 - [ ] View everything through an advanced, modern analytics dashboard. <!-- plan:29 -->
 - [ ] The platform should support individual accounts with isolated personal data, alongside optional shared PCs and builds. <!-- plan:31 -->
 
@@ -185,7 +186,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 - [x] Vite <!-- plan:65 -->
 - [ ] Tailwind CSS <!-- plan:66 -->
 - [ ] shadcn/ui <!-- plan:67 -->
-- [ ] Recharts or Apache ECharts <!-- plan:68 -->
+- [x] Recharts or Apache ECharts <!-- plan:68 -->
 - [ ] Framer Motion <!-- plan:69 -->
 
 **Additional infrastructure** <!-- plan:71 -->
@@ -213,7 +214,7 @@ Each entry carries a source line reference in a Markdown comment for comparison 
 - [ ] Modern typography. <!-- plan:93 -->
 - [ ] Smooth animations. <!-- plan:94 -->
 - [x] Adapt the current dashboard and sign-in layout to mobile widths. <!-- plan:95 -->
-- [ ] Professional data visualisations. <!-- plan:96 -->
+- [x] Professional data visualisations. <!-- plan:96 -->
 - [ ] Excellent desktop experience, while remaining mobile-friendly. <!-- plan:97 -->
 
 **Visual references** <!-- plan:99 -->
@@ -308,7 +309,7 @@ Profile includes password changes, offline recovery codes and session management
 - [ ] Power supply. <!-- plan:186 -->
 - [ ] Case. <!-- plan:187 -->
 - [x] Notes. <!-- plan:188 -->
-- [ ] Extend the starter hardware suggestions into component search across the full database. <!-- plan:190 -->
+- [x] Extend the starter hardware suggestions into component search across the full database. <!-- plan:190 -->
 - [x] Allow manual entries for unknown or custom hardware. <!-- plan:192 -->
 
 **PC status** <!-- plan:194 -->
@@ -335,44 +336,44 @@ Profile includes password changes, offline recovery codes and session management
 
 The starter database has three models. Full manufacturer coverage and structured specifications remain open.
 
-- [ ] Build a reusable hardware database. <!-- plan:217 -->
+- [x] Build a reusable hardware database. <!-- plan:217 -->
 
 **Support** <!-- plan:219 -->
 
-- [ ] Intel CPUs. <!-- plan:220 -->
-- [ ] AMD CPUs. <!-- plan:221 -->
-- [ ] NVIDIA GPUs. <!-- plan:222 -->
-- [ ] AMD GPUs. <!-- plan:223 -->
-- [ ] Intel GPUs. <!-- plan:224 -->
-- [ ] Desktop hardware. <!-- plan:225 -->
-- [ ] Laptop hardware. <!-- plan:226 -->
-- [ ] Store hardware specifications and aliases. <!-- plan:228 -->
+- [x] Intel CPUs. <!-- plan:220 -->
+- [x] AMD CPUs. <!-- plan:221 -->
+- [x] NVIDIA GPUs. <!-- plan:222 -->
+- [x] AMD GPUs. <!-- plan:223 -->
+- [x] Intel GPUs. <!-- plan:224 -->
+- [x] Desktop hardware. <!-- plan:225 -->
+- [x] Laptop hardware. <!-- plan:226 -->
+- [x] Store hardware specifications and aliases. <!-- plan:228 -->
 - [ ] Prevent duplicate hardware entries through manufacturer/model normalization. <!-- plan:230 -->
 - [ ] Allow administrators to add, edit, merge, and correct hardware records. <!-- plan:232 -->
-- [ ] Include a hardware comparison engine. <!-- plan:234 -->
+- [x] Include a hardware comparison engine. <!-- plan:234 -->
 
 **Allow users to compare two or more PC configurations and see** <!-- plan:236 -->
 
-- [ ] CPU performance differences. <!-- plan:237 -->
-- [ ] GPU performance differences. <!-- plan:238 -->
-- [ ] VRAM differences. <!-- plan:239 -->
+- [x] CPU performance differences. <!-- plan:237 -->
+- [x] GPU performance differences. <!-- plan:238 -->
+- [x] VRAM differences. <!-- plan:239 -->
 - [ ] Memory differences. <!-- plan:240 -->
-- [ ] Estimated gaming performance differences. <!-- plan:241 -->
-- [ ] Bottleneck analysis. <!-- plan:242 -->
+- [x] Estimated gaming performance differences. <!-- plan:241 -->
+- [x] Bottleneck analysis. <!-- plan:242 -->
 - [ ] Upgrade recommendations. <!-- plan:243 -->
-- [ ] Never treat synthetic benchmark scores as direct gaming FPS measurements. <!-- plan:245 -->
+- [x] Never treat synthetic benchmark scores as direct gaming FPS measurements. <!-- plan:245 -->
 
 <!-- plan:249 -->
 
 ## 7. Game database and universal game URL importer
 
-- [ ] Let administrators import a game by pasting a URL from a supported platform. The current link field only stores the supplied URL. <!-- plan:251 -->
+- [x] Let administrators import a game by pasting a URL from a supported platform. The current link field only stores the supplied URL. <!-- plan:251 -->
 
 **Example platforms for import** <!-- plan:253 -->
 
-- [ ] Steam. <!-- plan:254 -->
+- [x] Steam. <!-- plan:254 -->
 - [ ] Epic Games Store. <!-- plan:255 -->
-- [ ] GOG. <!-- plan:256 -->
+- [x] GOG. <!-- plan:256 -->
 - [ ] Ubisoft Connect. <!-- plan:257 -->
 - [ ] EA App. <!-- plan:258 -->
 - [ ] Microsoft Store. <!-- plan:259 -->
@@ -380,27 +381,27 @@ The starter database has three models. Full manufacturer coverage and structured
 - [ ] PlayStation. <!-- plan:261 -->
 - [ ] Battle.net. <!-- plan:262 -->
 - [ ] itch.io. <!-- plan:263 -->
-- [ ] Official game websites. <!-- plan:264 -->
+- [x] Official game websites. <!-- plan:264 -->
 - [ ] Other gaming storefronts. <!-- plan:265 -->
 
 **The importer should attempt to identify** <!-- plan:267 -->
 
-- [ ] Game title. <!-- plan:268 -->
-- [ ] Developer. <!-- plan:269 -->
-- [ ] Publisher. <!-- plan:270 -->
-- [ ] Release date. <!-- plan:271 -->
-- [ ] Store/platform. <!-- plan:272 -->
-- [ ] Game description. <!-- plan:273 -->
-- [ ] Cover image. <!-- plan:274 -->
-- [ ] Genre. <!-- plan:275 -->
-- [ ] System requirements. <!-- plan:276 -->
-- [ ] Supported operating systems. <!-- plan:277 -->
-- [ ] Store identifiers. <!-- plan:278 -->
-- [ ] Create a flexible importer architecture using individual platform adapters. <!-- plan:280 -->
-- [ ] If a platform is not recognized, attempt generic page metadata extraction. <!-- plan:282 -->
-- [ ] Provide a manual correction interface when automatic extraction fails. <!-- plan:284 -->
-- [ ] Do not assume every URL can be accessed or scraped. Respect website terms, robots policies, authentication restrictions, and rate limits. <!-- plan:286 -->
-- [ ] Never silently invent game information. <!-- plan:288 -->
+- [x] Game title. <!-- plan:268 -->
+- [x] Developer. <!-- plan:269 -->
+- [x] Publisher. <!-- plan:270 -->
+- [x] Release date. <!-- plan:271 -->
+- [x] Store/platform. <!-- plan:272 -->
+- [x] Game description. <!-- plan:273 -->
+- [x] Cover image. <!-- plan:274 -->
+- [x] Genre. <!-- plan:275 -->
+- [x] System requirements. <!-- plan:276 -->
+- [x] Supported operating systems. <!-- plan:277 -->
+- [x] Store identifiers. <!-- plan:278 -->
+- [x] Create a flexible importer architecture using individual platform adapters. <!-- plan:280 -->
+- [x] If a platform is not recognized, attempt generic page metadata extraction. <!-- plan:282 -->
+- [x] Provide a manual correction interface when automatic extraction fails. <!-- plan:284 -->
+- [x] Do not assume every URL can be accessed or scraped. Respect website terms, robots policies, authentication restrictions, and rate limits. <!-- plan:286 -->
+- [x] Never silently invent game information. <!-- plan:288 -->
 
 <!-- plan:292 -->
 
@@ -414,8 +415,8 @@ Records can be entered manually. Automated source discovery and verification are
 **Research** <!-- plan:298 -->
 
 - [ ] YouTube benchmark videos. <!-- plan:299 -->
-- [ ] Published benchmark articles. <!-- plan:300 -->
-- [ ] Hardware review websites. <!-- plan:301 -->
+- [x] Published benchmark articles. <!-- plan:300 -->
+- [x] Hardware review websites. <!-- plan:301 -->
 - [ ] Gaming performance databases. <!-- plan:302 -->
 - [x] Public benchmark datasets. <!-- plan:303 -->
 - [ ] Community benchmark submissions. <!-- plan:304 -->
@@ -447,23 +448,23 @@ Records can be entered manually. Automated source discovery and verification are
 
 **Every result must include** <!-- plan:339 -->
 
-- [ ] Game. <!-- plan:340 -->
-- [ ] PC configuration. <!-- plan:341 -->
-- [ ] Resolution. <!-- plan:342 -->
-- [ ] Graphics preset. <!-- plan:343 -->
-- [ ] Average FPS. <!-- plan:344 -->
-- [ ] 1% low FPS. <!-- plan:345 -->
-- [ ] 0.1% low FPS when available. <!-- plan:346 -->
-- [ ] Source URL. <!-- plan:347 -->
-- [ ] Source publication date. <!-- plan:348 -->
-- [ ] Research date. <!-- plan:349 -->
-- [ ] Benchmark methodology. <!-- plan:350 -->
+- [x] Game. <!-- plan:340 -->
+- [x] PC configuration. <!-- plan:341 -->
+- [x] Resolution. <!-- plan:342 -->
+- [x] Graphics preset. <!-- plan:343 -->
+- [x] Average FPS. <!-- plan:344 -->
+- [x] 1% low FPS. <!-- plan:345 -->
+- [x] 0.1% low FPS when available. <!-- plan:346 -->
+- [x] Source URL. <!-- plan:347 -->
+- [x] Source publication date. <!-- plan:348 -->
+- [x] Research date. <!-- plan:349 -->
+- [x] Benchmark methodology. <!-- plan:350 -->
 - [x] Confidence rating. <!-- plan:351 -->
 - [x] Whether the result is measured or estimated. <!-- plan:352 -->
-- [ ] Any important hardware differences. <!-- plan:353 -->
-- [ ] Never fabricate benchmark measurements. <!-- plan:355 -->
+- [x] Any important hardware differences. <!-- plan:353 -->
+- [x] Never fabricate benchmark measurements. <!-- plan:355 -->
 - [x] Never present an estimated FPS value as an actual measured result. <!-- plan:357 -->
-- [ ] If no reliable data exists, display "Insufficient benchmark data". <!-- plan:359 -->
+- [x] If no reliable data exists, display "Insufficient benchmark data". <!-- plan:359 -->
 
 <!-- plan:363 -->
 
@@ -542,11 +543,11 @@ Matching admin-reviewed tests take precedence. The AI fallback estimates separat
 
 - [ ] Expand the CPU and GPU model labels to detailed specifications. <!-- plan:433 -->
 - [ ] Show structured RAM configuration beyond the saved memory text. <!-- plan:434 -->
-- [ ] Estimated performance summary. <!-- plan:435 -->
-- [ ] Gaming performance charts. <!-- plan:436 -->
+- [x] Estimated performance summary. <!-- plan:435 -->
+- [x] Gaming performance charts. <!-- plan:436 -->
 - [ ] Performance distribution. <!-- plan:437 -->
-- [ ] Hardware bottleneck indicators. <!-- plan:438 -->
-- [ ] Upgrade comparison. <!-- plan:439 -->
+- [x] Hardware bottleneck indicators. <!-- plan:438 -->
+- [x] Upgrade comparison. <!-- plan:439 -->
 - [x] Historical changes. <!-- plan:440 -->
 
 **Game dashboard** <!-- plan:442 -->
@@ -562,44 +563,44 @@ Matching admin-reviewed tests take precedence. The AI fallback estimates separat
 
 **Build comparison dashboard** <!-- plan:452 -->
 
-- [ ] Select multiple PCs. <!-- plan:453 -->
-- [ ] Compare hardware. <!-- plan:454 -->
-- [ ] Compare FPS. <!-- plan:455 -->
+- [x] Select multiple PCs. <!-- plan:453 -->
+- [x] Compare hardware. <!-- plan:454 -->
+- [x] Compare FPS. <!-- plan:455 -->
 - [ ] Compare 1% lows. <!-- plan:456 -->
-- [ ] Compare performance per resolution. <!-- plan:457 -->
-- [ ] Highlight the strongest configuration. <!-- plan:458 -->
+- [x] Compare performance per resolution. <!-- plan:457 -->
+- [x] Highlight the strongest configuration. <!-- plan:458 -->
 
 <!-- plan:462 -->
 
 ## 11. Advanced graphs and visualisations
 
-- [ ] Provide interactive data visualisations. <!-- plan:464 -->
+- [x] Provide interactive data visualisations. <!-- plan:464 -->
 
 **Implement** <!-- plan:466 -->
 
-- [ ] FPS comparison bar charts. <!-- plan:467 -->
-- [ ] Average FPS versus 1% low charts. <!-- plan:468 -->
-- [ ] Performance over time line charts. <!-- plan:469 -->
-- [ ] CPU/GPU comparison charts. <!-- plan:470 -->
-- [ ] Hardware upgrade impact charts. <!-- plan:471 -->
-- [ ] Resolution scaling charts. <!-- plan:472 -->
-- [ ] Graphics preset comparisons. <!-- plan:473 -->
+- [x] FPS comparison bar charts. <!-- plan:467 -->
+- [x] Average FPS versus 1% low charts. <!-- plan:468 -->
+- [x] Performance over time line charts. <!-- plan:469 -->
+- [x] CPU/GPU comparison charts. <!-- plan:470 -->
+- [x] Hardware upgrade impact charts. <!-- plan:471 -->
+- [x] Resolution scaling charts. <!-- plan:472 -->
+- [x] Graphics preset comparisons. <!-- plan:473 -->
 - [ ] Performance distribution graphs. <!-- plan:474 -->
-- [ ] Radar charts for hardware comparisons. <!-- plan:475 -->
-- [ ] Historical benchmark timelines. <!-- plan:476 -->
+- [x] Radar charts for hardware comparisons. <!-- plan:475 -->
+- [x] Historical benchmark timelines. <!-- plan:476 -->
 
 **Charts should support** <!-- plan:478 -->
 
-- [ ] Tooltips. <!-- plan:479 -->
-- [ ] Legends. <!-- plan:480 -->
-- [ ] Filtering. <!-- plan:481 -->
+- [x] Tooltips. <!-- plan:479 -->
+- [x] Legends. <!-- plan:480 -->
+- [x] Filtering. <!-- plan:481 -->
 - [ ] Zooming where useful. <!-- plan:482 -->
-- [ ] Multiple PC selections. <!-- plan:483 -->
-- [ ] Multiple games. <!-- plan:484 -->
-- [ ] Different resolutions. <!-- plan:485 -->
-- [ ] Different presets. <!-- plan:486 -->
-- [ ] Make all charts responsive and readable. <!-- plan:488 -->
-- [ ] Never use fake sample data in the production dashboard. <!-- plan:490 -->
+- [x] Multiple PC selections. <!-- plan:483 -->
+- [x] Multiple games. <!-- plan:484 -->
+- [x] Different resolutions. <!-- plan:485 -->
+- [x] Different presets. <!-- plan:486 -->
+- [x] Make all charts responsive and readable. <!-- plan:488 -->
+- [x] Never use fake sample data in the production dashboard. <!-- plan:490 -->
 - [ ] Use clearly labelled demo data only in development mode. <!-- plan:492 -->
 
 <!-- plan:496 -->
@@ -615,11 +616,11 @@ Admin includes game approvals, account roles and suspension, recent actions, and
 **Games** <!-- plan:502 -->
 
 - [x] Publish games manually and moderate private submissions. <!-- plan:503 -->
-- [ ] Import games using URLs. <!-- plan:504 -->
-- [ ] Edit game information. <!-- plan:505 -->
-- [ ] Merge duplicates. <!-- plan:506 -->
+- [x] Import games using URLs. <!-- plan:504 -->
+- [x] Edit game information. <!-- plan:505 -->
+- [x] Merge duplicates. <!-- plan:506 -->
 - [ ] Manage artwork. <!-- plan:507 -->
-- [ ] Manage platform identifiers. <!-- plan:508 -->
+- [x] Manage platform identifiers. <!-- plan:508 -->
 
 **Hardware** <!-- plan:510 -->
 
@@ -632,20 +633,20 @@ Admin includes game approvals, account roles and suspension, recent actions, and
 **Benchmark sources** <!-- plan:517 -->
 
 - [x] View sources. <!-- plan:518 -->
-- [ ] Verify sources. <!-- plan:519 -->
-- [ ] Flag unreliable sources. <!-- plan:520 -->
+- [x] Verify sources. <!-- plan:519 -->
+- [x] Flag unreliable sources. <!-- plan:520 -->
 - [ ] Correct benchmark records. <!-- plan:521 -->
 - [ ] Delete incorrect records. <!-- plan:522 -->
 - [ ] Review confidence ratings. <!-- plan:523 -->
 
 **Research jobs** <!-- plan:525 -->
 
-- [ ] View queued jobs. <!-- plan:526 -->
-- [ ] View running jobs. <!-- plan:527 -->
-- [ ] Retry failed jobs. <!-- plan:528 -->
-- [ ] Cancel jobs. <!-- plan:529 -->
-- [ ] Inspect errors. <!-- plan:530 -->
-- [ ] See source discovery progress. <!-- plan:531 -->
+- [x] View queued jobs. <!-- plan:526 -->
+- [x] View running jobs. <!-- plan:527 -->
+- [x] Retry failed jobs. <!-- plan:528 -->
+- [x] Cancel jobs. <!-- plan:529 -->
+- [x] Inspect errors. <!-- plan:530 -->
+- [x] See source discovery progress. <!-- plan:531 -->
 
 **Users** <!-- plan:533 -->
 
@@ -657,9 +658,9 @@ Admin includes game approvals, account roles and suspension, recent actions, and
 
 **System** <!-- plan:540 -->
 
-- [ ] Database status. <!-- plan:541 -->
+- [x] Database status. <!-- plan:541 -->
 - [ ] Redis status. <!-- plan:542 -->
-- [ ] Worker status. <!-- plan:543 -->
+- [x] Worker status. <!-- plan:543 -->
 - [ ] API health. <!-- plan:544 -->
 - [ ] Storage usage. <!-- plan:545 -->
 - [ ] Scheduled tasks. <!-- plan:546 -->
@@ -670,37 +671,37 @@ Admin includes game approvals, account roles and suspension, recent actions, and
 
 ## 13. Automated research and weekly updates
 
-- [ ] Build an automated scheduler. <!-- plan:555 -->
+- [x] Build an automated scheduler. <!-- plan:555 -->
 
 **Default** <!-- plan:557 -->
 
-- [ ] Weekly benchmark research. <!-- plan:558 -->
-- [ ] Weekly game database refresh. <!-- plan:559 -->
+- [x] Weekly benchmark research. <!-- plan:558 -->
+- [x] Weekly game database refresh. <!-- plan:559 -->
 - [ ] Weekly hardware database refresh. <!-- plan:560 -->
 - [ ] New game discovery. <!-- plan:561 -->
-- [ ] Recheck outdated benchmark sources. <!-- plan:562 -->
+- [x] Recheck outdated benchmark sources. <!-- plan:562 -->
 
 **Allow administrators to configure** <!-- plan:564 -->
 
-- [ ] Research frequency. <!-- plan:565 -->
-- [ ] Research limits. <!-- plan:566 -->
-- [ ] Maximum concurrent jobs. <!-- plan:567 -->
-- [ ] Websites and sources to prioritize. <!-- plan:568 -->
-- [ ] Websites and sources to exclude. <!-- plan:569 -->
-- [ ] Automatic approval versus manual approval. <!-- plan:570 -->
-- [ ] New information should not overwrite good existing benchmark records without preserving history. <!-- plan:572 -->
+- [x] Research frequency. <!-- plan:565 -->
+- [x] Research limits. <!-- plan:566 -->
+- [x] Maximum concurrent jobs. <!-- plan:567 -->
+- [x] Websites and sources to prioritize. <!-- plan:568 -->
+- [x] Websites and sources to exclude. <!-- plan:569 -->
+- [x] Automatic approval versus manual approval. <!-- plan:570 -->
+- [x] New information should not overwrite good existing benchmark records without preserving history. <!-- plan:572 -->
 
 **Record** <!-- plan:574 -->
 
-- [ ] What changed. <!-- plan:575 -->
-- [ ] Previous value. <!-- plan:576 -->
-- [ ] New value. <!-- plan:577 -->
-- [ ] Source. <!-- plan:578 -->
-- [ ] Research date. <!-- plan:579 -->
+- [x] What changed. <!-- plan:575 -->
+- [x] Previous value. <!-- plan:576 -->
+- [x] New value. <!-- plan:577 -->
+- [x] Source. <!-- plan:578 -->
+- [x] Research date. <!-- plan:579 -->
 - [ ] Confidence change. <!-- plan:580 -->
-- [ ] Allow users to manually trigger research for a particular game and PC. <!-- plan:582 -->
-- [ ] Use background workers so research never blocks the main web application. <!-- plan:584 -->
-- [ ] Include retry handling and rate limiting. <!-- plan:586 -->
+- [x] Allow users to manually trigger research for a particular game and PC. <!-- plan:582 -->
+- [x] Use background workers so research never blocks the main web application. <!-- plan:584 -->
+- [x] Include retry handling and rate limiting. <!-- plan:586 -->
 
 <!-- plan:590 -->
 
@@ -720,12 +721,12 @@ The server operator can configure an HTTPS endpoint and model through the enviro
 
 **AI may help** <!-- plan:602 -->
 
-- [ ] Extract information from sources. <!-- plan:603 -->
+- [x] Extract information from sources. <!-- plan:603 -->
 - [ ] Summarise benchmark findings. <!-- plan:604 -->
 - [ ] Identify hardware differences. <!-- plan:605 -->
 - [ ] Classify benchmark relevance. <!-- plan:606 -->
 - [ ] Explain performance limitations. <!-- plan:607 -->
-- [ ] AI must never invent a source or turn an unsupported guess into a measured benchmark. <!-- plan:609 -->
+- [x] AI must never invent a source or turn an unsupported guess into a measured benchmark. <!-- plan:609 -->
 - [x] Keep the application usable without an AI provider. <!-- plan:611 -->
 - [ ] Allow administrators to choose the provider and model. <!-- plan:613 -->
 - [x] Store API keys securely in environment variables or an appropriate secret store. <!-- plan:615 -->
@@ -764,14 +765,14 @@ The server operator can configure an HTTPS endpoint and model through the enviro
 
 **Support** <!-- plan:648 -->
 
-- [ ] CSV export. <!-- plan:649 -->
-- [ ] JSON export. <!-- plan:650 -->
-- [ ] PC configuration export. <!-- plan:651 -->
+- [x] CSV export. <!-- plan:649 -->
+- [x] JSON export. <!-- plan:650 -->
+- [x] PC configuration export. <!-- plan:651 -->
 - [ ] Benchmark report export. <!-- plan:652 -->
 - [ ] PDF benchmark reports. <!-- plan:653 -->
-- [ ] Full user data export. <!-- plan:654 -->
-- [ ] Allow importing existing hardware configurations. <!-- plan:656 -->
-- [ ] Make backups straightforward. <!-- plan:658 -->
+- [x] Full user data export. <!-- plan:654 -->
+- [x] Allow importing existing hardware configurations. <!-- plan:656 -->
+- [x] Make backups straightforward. <!-- plan:658 -->
 
 <!-- plan:662 -->
 
@@ -792,11 +793,11 @@ The server operator can configure an HTTPS endpoint and model through the enviro
 
 - [x] Complete user management endpoints beyond login and profile editing. <!-- plan:675 -->
 - [x] Create PCs and save new configuration versions. <!-- plan:676 -->
-- [ ] Hardware. <!-- plan:677 -->
+- [x] Hardware. <!-- plan:677 -->
 - [x] Add games, import a JSON catalogue and moderate global publication. <!-- plan:678 -->
 - [ ] Complete benchmark API coverage beyond manual result creation and dashboard reads. <!-- plan:679 -->
-- [ ] Research. <!-- plan:680 -->
-- [ ] Comparisons. <!-- plan:681 -->
+- [x] Research. <!-- plan:680 -->
+- [x] Comparisons. <!-- plan:681 -->
 - [ ] Provide dashboard statistics endpoints beyond the current client-side counts. <!-- plan:682 -->
 - [ ] Include API documentation through FastAPI Swagger UI. <!-- plan:684 -->
 
@@ -813,7 +814,7 @@ The current stack has two services. Recheck persistence, startup and health poli
 
 - [x] Dockerfile <!-- plan:696 -->
 - [ ] Supply the requested docker-compose.yml entry point or document the equivalent compose.yaml for all planned services. <!-- plan:697 -->
-- [ ] .env.example <!-- plan:698 -->
+- [x] .env.example <!-- plan:698 -->
 - [x] .dockerignore <!-- plan:699 -->
 - [x] README.md <!-- plan:700 -->
 - [x] Alembic configuration <!-- plan:701 -->
@@ -826,7 +827,7 @@ The current stack has two services. Recheck persistence, startup and health poli
 **Services** <!-- plan:708 -->
 
 - [x] Map rigscope-web to the deployed app service. <!-- plan:709 -->
-- [ ] rigscope-worker <!-- plan:710 -->
+- [x] rigscope-worker <!-- plan:710 -->
 - [ ] rigscope-scheduler <!-- plan:711 -->
 - [x] Map rigscope-postgres to the deployed db service. <!-- plan:712 -->
 - [ ] rigscope-redis <!-- plan:713 -->
@@ -839,18 +840,18 @@ The current stack has two services. Recheck persistence, startup and health poli
 - [ ] Make the internal listening port configurable while keeping the existing 8000 default. <!-- plan:727 -->
 - [x] Support reverse proxy deployment through Nginx Proxy Manager. <!-- plan:729 -->
 - [x] Support HTTPS termination at the reverse proxy. <!-- plan:731 -->
-- [ ] Document domain configuration using rigscope.example.com as an example. <!-- plan:733,735 -->
+- [x] Document domain configuration using rigscope.example.com as an example. <!-- plan:733,735 -->
 
 **Include instructions for** <!-- plan:737 -->
 
-- [ ] Uploading the project to the server. <!-- plan:738 -->
-- [ ] Creating the Dockge stack. <!-- plan:739 -->
-- [ ] Configuring environment variables. <!-- plan:740 -->
-- [ ] Starting the services. <!-- plan:741 -->
+- [x] Uploading the project to the server. <!-- plan:738 -->
+- [x] Creating the Dockge stack. <!-- plan:739 -->
+- [x] Configuring environment variables. <!-- plan:740 -->
+- [x] Starting the services. <!-- plan:741 -->
 - [x] Document how to promote the first verified account to administrator. <!-- plan:742 -->
-- [ ] Configuring the reverse proxy. <!-- plan:743 -->
-- [ ] Backing up the database. <!-- plan:744 -->
-- [ ] Updating the application. <!-- plan:745 -->
+- [x] Configuring the reverse proxy. <!-- plan:743 -->
+- [x] Backing up the database. <!-- plan:744 -->
+- [x] Updating the application. <!-- plan:745 -->
 
 <!-- plan:749 -->
 
@@ -862,7 +863,7 @@ The current stack has two services. Recheck persistence, startup and health poli
 - [ ] CSRF protection where applicable. <!-- plan:753 -->
 - [ ] XSS protection. <!-- plan:754 -->
 - [ ] SQL injection protection. <!-- plan:755 -->
-- [ ] SSRF protection for URL importers. <!-- plan:756 -->
+- [x] SSRF protection for URL importers. <!-- plan:756 -->
 - [ ] File upload validation. <!-- plan:757 -->
 - [ ] Extend authentication throttling to other sensitive APIs and verify client attribution behind the proxy. <!-- plan:758 -->
 - [x] Secure cookie settings. <!-- plan:759 -->
@@ -871,8 +872,8 @@ The current stack has two services. Recheck persistence, startup and health poli
 - [ ] Audit logging. <!-- plan:762 -->
 - [ ] Secrets management. <!-- plan:763 -->
 - [ ] Database backups. <!-- plan:764 -->
-- [ ] URL importing is particularly important. Block private IP ranges, localhost, internal network addresses, cloud metadata endpoints, unsafe redirects, and DNS rebinding attempts. <!-- plan:766 -->
-- [ ] Do not allow users to use the URL importer as an unrestricted proxy. <!-- plan:768 -->
+- [x] URL importing is particularly important. Block private IP ranges, localhost, internal network addresses, cloud metadata endpoints, unsafe redirects, and DNS rebinding attempts. <!-- plan:766 -->
+- [x] Do not allow users to use the URL importer as an unrestricted proxy. <!-- plan:768 -->
 
 <!-- plan:772 -->
 
@@ -885,11 +886,11 @@ The current stack has two services. Recheck persistence, startup and health poli
 - [ ] Efficient database queries. <!-- plan:777 -->
 - [ ] Paginate library, history and result queries on the server. <!-- plan:778 -->
 - [ ] Caching. <!-- plan:779 -->
-- [ ] Background jobs. <!-- plan:780 -->
+- [x] Background jobs. <!-- plan:780 -->
 - [ ] Review query plans and add indexes beyond current foreign keys and uniqueness constraints. <!-- plan:781 -->
 - [ ] Avoid loading entire benchmark datasets into memory. <!-- plan:782 -->
-- [ ] Limit research concurrency. <!-- plan:783 -->
-- [ ] Configurable worker counts. <!-- plan:784 -->
+- [x] Limit research concurrency. <!-- plan:783 -->
+- [x] Configurable worker counts. <!-- plan:784 -->
 - [ ] Graceful shutdown. <!-- plan:785 -->
 - [ ] Structured logging. <!-- plan:786 -->
 - [ ] Make CPU and memory usage configurable. <!-- plan:788 -->
@@ -952,11 +953,11 @@ Checked PC fields describe the available preset. No personal account data is req
 - [x] User isolation. <!-- plan:846 -->
 - [ ] Shared PC permissions. <!-- plan:847 -->
 - [ ] Hardware management. <!-- plan:848 -->
-- [ ] Exercise platform URL import and metadata extraction beyond the tested JSON batch path. <!-- plan:849 -->
+- [x] Exercise platform URL import and metadata extraction beyond the tested JSON batch path. <!-- plan:849 -->
 - [x] Benchmark creation. <!-- plan:850 -->
 - [x] Benchmark confidence. <!-- plan:851 -->
-- [ ] Research job scheduling. <!-- plan:852 -->
-- [ ] SSRF protection. <!-- plan:853 -->
+- [x] Research job scheduling. <!-- plan:852 -->
+- [x] SSRF protection. <!-- plan:853 -->
 - [ ] Cover API routes and validation failures beyond the existing smoke and isolation tests. <!-- plan:854 -->
 - [x] Run migrations on an empty SQLite database in the automated suite. <!-- plan:855 -->
 - [x] Exercise Compose startup on the existing deployment. <!-- plan:857 -->
@@ -1063,11 +1064,11 @@ These checks apply to current features and must be repeated for new endpoints. C
 
 **Implement** <!-- plan:980 -->
 
-- [ ] HTTPS deployment documentation. <!-- plan:981 -->
+- [x] HTTPS deployment documentation. <!-- plan:981 -->
 - [ ] Strict CORS allowlists. <!-- plan:982 -->
-- [ ] Security headers. <!-- plan:983 -->
+- [x] Security headers. <!-- plan:983 -->
 - [x] Send a restrictive Content Security Policy. <!-- plan:984 -->
-- [ ] HSTS when HTTPS is correctly configured. <!-- plan:985 -->
+- [x] HSTS when HTTPS is correctly configured. <!-- plan:985 -->
 - [ ] Request size limits. <!-- plan:986 -->
 - [ ] API rate limiting. <!-- plan:987 -->
 - [ ] Input validation. <!-- plan:988 -->

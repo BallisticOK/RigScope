@@ -53,6 +53,8 @@ games = table(
     field("category", server_default=""),
     field("status", server_default="private"),
     s.Column("global_key", s.String),
+    s.Column("store_id", s.String),
+    field("details", s.JSON, server_default="{}"),
     s.Index("uq_games_global_key", "global_key", unique=True),
     s.UniqueConstraint("owner", "title"),
 )
@@ -92,6 +94,8 @@ benchmarks = table(
     s.Column("active_key", s.String, unique=True),
     s.Column("withdrawn", s.BigInteger),
     s.Column("withdrawn_by", s.ForeignKey("users.id")),
+    field("trust", server_default="Verified"),
+    s.Column("checked", s.BigInteger),
 )
 
 audit = table(
@@ -101,3 +105,44 @@ audit = table(
     field("target", s.Integer),
     field("created", s.BigInteger),
 )
+
+# Background research. A run fetches pages. A finding is one candidate measurement that
+# stays out of forecasts until it is approved into benchmarks.
+runs = table(
+    "runs",
+    ref("game", "games"),
+    s.Column("requester", s.ForeignKey("users.id"), index=True),
+    field("kind"),
+    field("target"),
+    field("state"),
+    field("attempts", s.Integer, server_default="0"),
+    field("due", s.BigInteger),
+    field("created", s.BigInteger),
+    field("updated", s.BigInteger),
+    field("progress", server_default=""),
+    s.Column("benchmark", s.ForeignKey("benchmarks.id")),
+    s.Index("ix_runs_queue", "state", "due"),
+)
+findings = table(
+    "findings",
+    ref("run", "runs"),
+    ref("game", "games"),
+    field("state", index=True),
+    field("fingerprint", unique=True),
+    field("details", s.JSON),
+    field("score", s.Integer),
+    field("reasons", s.JSON),
+    field("created", s.BigInteger),
+    s.Column("reviewer", s.ForeignKey("users.id")),
+    s.Column("reviewed", s.BigInteger),
+)
+changes = table(
+    "changes",
+    field("entity"),
+    field("target", s.Integer),
+    field("changed", s.JSON),
+    field("source"),
+    field("created", s.BigInteger),
+    s.Index("ix_changes_target", "entity", "target"),
+)
+settings = table("settings", field("name", unique=True), field("value", s.JSON))

@@ -93,6 +93,18 @@ def match(kind, text):
     return names[0] if len(names) == 1 else None
 
 
+def search(kind, text, most=12):
+    """Catalogue entries containing every typed word, shortest names first."""
+    wanted = re.findall(r"[a-z0-9]+", text.casefold())
+    found = [
+        name
+        for name in hardware()[kind]
+        if all(w in re.sub(r"[^a-z0-9 ]", " ", name.casefold()) for w in wanted)
+    ]
+    found.sort(key=lambda n: (len(n), n))
+    return [{"model": n, "specs": hardware()[kind][n]} for n in found[:most]]
+
+
 def resolution(text):
     value = text.casefold().replace("×", "x").replace(" ", "")
     short = {"720p": "1280x720", "1080p": "1920x1080", "1440p": "2560x1440"}
